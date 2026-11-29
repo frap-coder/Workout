@@ -141,3 +141,5 @@ body:has(.training-input-dock) #toast{bottom:calc(var(--training-dock-space,180p
 /* Long translations and enlarged text must wrap in progress controls. */
 .week-goal{flex-wrap:wrap}.week-goal>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.week-goal button{white-space:normal;overflow-wrap:anywhere}.calendar-toggle{flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere}.calendar-toggle>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .challenge-badge{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.workout-compact-list .compact-exercise{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(0,88px);overflow-wrap:anywhere}.workout-compact-list .compact-level{min-width:0;max-width:100%}.compact-level small,.compact-copy strong,.compact-copy small{overflow-wrap:anywhere}
+.empty,.eyebrow{overflow-wrap:anywhere}.week-goal strong{white-space:normal;overflow-wrap:anywhere}nav button{min-width:0;white-space:normal;overflow-wrap:anywhere}nav button span{min-width:0;max-width:100%;overflow-wrap:anywhere}
