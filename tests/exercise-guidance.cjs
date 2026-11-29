@@ -7,11 +7,12 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
   h.context.id=id;
   assert(run('!!exerciseGuideData(MOVES[id])'),id);
   const html=run('movementGuide(MOVES[id])');
+  assert(!html.includes('<h4>Variant notes</h4>'),id+': no redundant variant introduction');
   for(const heading of ['Starting position','Three steps','Watch for these mistakes','Target & counting','Weight & progression','Easier option'])assert(html.includes(heading),id+': '+heading);
   assert(html.includes(run('countingHint(MOVES[id])')));
  }
- // Untailored and custom exercises keep their own specific instructions and escaping.
- assert(run('movementGuide(MOVES.halo).includes(esc(MOVES.halo.description))'));
+ // Structured guides omit the old description intro; custom coaching remains intact.
+ assert(run('movementGuide(MOVES.halo).includes(esc(exerciseGuideData(MOVES.halo).start))'));
  assert.equal(run('exerciseGuideData({...MOVES.rdl,description:"My own coaching"})'),null);
  const custom=run('movementGuide({name:"My exercise",description:"<script>alert(1)</script>",equipment:["Bodyweight"],reps:"8"})');
  assert(!custom.includes('<script>'));assert(custom.includes('&lt;script&gt;'));
