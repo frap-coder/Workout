@@ -32,7 +32,6 @@
   "./sw.js",
   ".choice-guide-content",
   ".extra-equipment",
-  ".js?v=20261129-guide3",
   ".json",
   ".option-details[data-guide-name]",
   ".progress",
