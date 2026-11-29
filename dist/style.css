@@ -98,3 +98,45 @@ select.profile{appearance:none;-webkit-appearance:none;padding:9px 30px 9px 10px
 .workout-compact-list>li>.examples-link{min-height:48px;min-width:68px;font-size:12px;align-items:center;justify-content:center;padding:8px 6px}
 
 .round-counter{padding:12px 16px}.round-counter>div{flex-wrap:nowrap}.round-counter>div>span{flex:1;font-size:14px}.round-counter>div>small{white-space:nowrap;border-left:1px solid var(--line);padding-left:12px}.round-help{margin-top:6px}.round-help summary{font-size:12px;color:var(--muted);cursor:pointer}
+/* Fluid training layout: no fixed minimum-content timer columns. */
+.training-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.training-top>*,.training-clock>*,.timer-controls>*,.exercise-copy,.logging-context>*{min-width:0}
+.training-top button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.training-clock{position:relative;top:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;gap:8px;padding:12px}
+.training-clock .timer-controls{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;flex-wrap:initial}
+.training-clock .timer-controls button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:10px 6px;line-height:1.3}
+.training-clock .session-rep-total{grid-row:1;grid-column:2;white-space:normal;overflow-wrap:anywhere}
+.training-clock #timer-status{grid-column:1/-1}.training-clock #timer{font-size:clamp(28px,8vw,40px)}
+.training-screen{padding-bottom:var(--training-dock-space,220px)}
+.training-input-dock{position:fixed;z-index:30;bottom:env(safe-area-inset-bottom,0px);left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:760px;border:1px solid var(--line);border-radius:16px 16px 0 0;background:#132239;box-shadow:0 -6px 24px #0005;padding:8px 12px}
+.logging-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px;font-size:12px;line-height:1.3;margin-bottom:6px;overflow-wrap:anywhere}.logging-context>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.logging-context small{display:block;color:var(--muted)}.logging-context>strong{text-align:right;color:var(--mint)}
+.training-input-dock .rep-controls{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 56px;gap:6px}
+.training-input-dock .rep-controls button:not(.undo-reps){min-height:48px;font-size:22px;padding:6px 2px}
+.training-input-dock .rep-controls .undo-reps{min-width:0;min-height:48px;font-size:11px;padding:4px 2px;overflow-wrap:anywhere}
+.training-input-dock .set-completion{padding:6px 0 0;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px}
+.training-input-dock .set-completion>span{font-size:11px;overflow-wrap:anywhere}.training-input-dock .set-completion>.primary{grid-row:1/3;grid-column:2;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:8px;font-size:14px}
+.training-input-dock .set-completion>.text-button{font-size:11px;min-height:28px;text-align:left;padding:2px 0;overflow-wrap:anywhere}
+.editing-training-field .training-input-dock,body:has(dialog[open]) .training-input-dock{visibility:hidden;pointer-events:none}
+.unconfirmed-sets{border:1px solid var(--mint);border-radius:12px;padding:14px;margin:16px 0}.open-set-list{display:grid;gap:8px}.open-set-list button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.training-screen .round-counter{border-color:var(--mint);margin:8px 0 12px}.training-screen .round-counter>div{flex-wrap:wrap}.round-counter>div>span{min-width:0}.round-counter>div>small{max-width:100%}
+@media(max-width:360px){.training-top{grid-template-columns:minmax(0,1fr)}.training-top button{justify-self:start}.training-clock .timer-controls button{font-size:12px}.training-input-dock{width:calc(100% - 16px);padding:8px}}
+@media(max-height:480px){.training-input-dock{padding-top:4px;padding-bottom:4px}.logging-context{font-size:10px}.training-input-dock .set-completion>span,.training-input-dock .set-completion>.text-button{display:none}.training-input-dock .set-completion>.primary{grid-row:1;grid-column:1/-1;min-height:40px}.training-input-dock .rep-controls button:not(.undo-reps){min-height:40px}}
+#toast{pointer-events:none}
+.logging-context>.dock-move{display:block}.dock-move>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dock-move>small{display:block;font-weight:700;color:var(--text)}
+@media(max-height:480px){.training-input-dock .set-completion{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.training-input-dock .set-completion>.text-button{display:block;min-height:40px;grid-column:1;grid-row:1}.training-input-dock .set-completion>.primary{grid-column:2;grid-row:1;min-height:40px}}
+html{scroll-padding-bottom:var(--training-dock-space,0px)}
+.exercise h3,.quick-form-cue,.counting-help,.load-help,.load-field,.set-completion{overflow-wrap:anywhere}
+.load-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,140px);align-items:center}.load-field input{width:100%;min-width:0}
+header{min-width:0;max-width:100%}.brand{min-width:0;flex:1;overflow-wrap:anywhere}.brand small{white-space:normal;overflow-wrap:anywhere}header>.setup-button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body:has(.training-input-dock) #toast{bottom:calc(var(--training-dock-space,180px) + 12px)}
+.training-input-dock .rep-controls button:not(.undo-reps){display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.rep-value{display:flex;align-items:baseline;justify-content:center;white-space:nowrap}.rep-plus{font-size:12px}.rep-unit{font-size:11px;line-height:1.1}
+.training-input-dock .set-completion{grid-template-rows:auto auto}.training-input-dock .set-completion>span{grid-row:1;grid-column:1/-1}.training-input-dock .set-completion>.primary{grid-row:2;grid-column:2;line-height:1.2;padding:6px}.training-input-dock .set-completion>.text-button{grid-row:2;grid-column:1;line-height:1.2}
+@media(max-height:480px){.training-input-dock .set-completion>.primary,.training-input-dock .set-completion>.text-button{grid-row:1}}
+.training-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}.training-next>*{min-width:0}.training-next button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.echo-heading{flex-wrap:wrap}.echo-heading>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.training-screen button{max-width:100%;overflow-wrap:anywhere}
+.metric,.heading,.heading>div{min-width:0}.metric span,.metric strong,.section h2,.section p,.heading h1{overflow-wrap:anywhere}.setting-row>div{min-width:0;flex:1;overflow-wrap:anywhere}.chips .chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.home-start{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.home-start>*{min-width:0;max-width:100%}.home-start button{white-space:normal;overflow-wrap:anywhere}
+.round-counter{min-width:0;max-width:100%;width:100%}.round-counter>div{flex-wrap:wrap}.round-counter>div>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+/* Long translations and enlarged text must wrap in progress controls. */
+.week-goal{flex-wrap:wrap}.week-goal>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.week-goal button{white-space:normal;overflow-wrap:anywhere}.calendar-toggle{flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere}.calendar-toggle>span{min-width:0;max-width:100%;overflow-wrap:anywhere}

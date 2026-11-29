@@ -87,6 +87,8 @@ jobs:
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/android-browser.cjs
       - name: Check rounds, focus, experience and offline language packs
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/quality-browser.cjs
+      - name: Check multi-resolution training and recovery
+        run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/responsive-training-browser.cjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

@@ -59,3 +59,26 @@ function lastConfirmedSet(m,s=activeSession()){
  }
  return null;
 }
+
+function trainingInputDock(s,i){
+ const m=reviewedMovement(s.circuit[i].main),progress=roundProgress(s),count=repEntries(s).filter(e=>e.name===m.name&&e.unit===unitFor(m)).reduce((n,e)=>n+e.count,0);
+ return `<section class="training-input-dock" aria-label="Training controls"><div class="logging-context"><div class="dock-move"><span>${i+1}. ${esc(m.name)}</span><small>${count} ${unitFor(m)}</small></div><strong>${localizedText(completedRoundsText(progress.completed))}</strong></div>${repetitionControls(m,i,s)}${exerciseSetControls(s,i)}</section>`;
+}
+let trainingDockObserver=null;
+function syncTrainingDock(){
+ if(typeof ResizeObserver==='undefined')return;
+ trainingDockObserver?.disconnect();const dock=document.querySelector('.training-input-dock');
+ const update=()=>document.documentElement.style.setProperty('--training-dock-space',dock?Math.ceil(dock.getBoundingClientRect().height+20)+'px':'0px');update();
+ if(dock){trainingDockObserver=new ResizeObserver(update);trainingDockObserver.observe(dock);}
+}
+function refreshTrainingFieldFocus(){if(!document.body?.classList)return;const editing=!!document.activeElement?.matches?.('.training-screen input,.training-screen select,.training-screen textarea');document.body.classList.toggle('editing-training-field',editing);}
+document.addEventListener('focusin',refreshTrainingFieldFocus);document.addEventListener('focusout',()=>setTimeout(refreshTrainingFieldFocus,0));
+function openSetSlots(s=activeSession()){return s&&!s.finished?[0,1,2,3,4].filter(i=>pendingSetLogs(s,i).length):[];}
+function requestWorkoutSave(early){
+ const s=activeSession();if(!s||s.finished)return;const pending=openSetSlots(s);
+ if(!early&&!pending.length){finish(s);return;}
+ modal(`<h2>${early?'Save a shorter workout?':'Finish & save'}</h2><p>Your recorded reps, seconds and training time will be saved. Only confirmed sets count toward rounds.</p>${s.running?'<p class="small muted">The timer keeps running until you confirm or pause.</p>':''}${pending.length?`<section class="unconfirmed-sets" role="alert"><h3>Some sets are not confirmed</h3><p>Check the open entries before saving. You can also save with the current round count.</p><p>${localizedText(message('Exercises with open entries: {count}',{count:pending.length}))}</p><div class="open-set-list">${pending.map(i=>`<button data-action="review-open-set" data-i="${i}">${i+1}. ${esc(s.circuit[i].main.name)} →</button>`).join('')}</div></section>`:''}<div class="builder-actions"><button data-action="close">Keep training</button><button class="primary" data-action="${early?'save-short-workout':'save-overtime-workout'}">${pending.length?'Save with current rounds':'Save workout'}</button></div>`);
+}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="review-open-set"]');if(!b||!hasActive())return;const i=Number(b.dataset.i);if(!openSetSlots().includes(i))return;activeSession().activeSlot=i;focusMode=true;document.querySelector('#modal').close();persist();render();document.querySelector('.training-screen .exercise')?.scrollIntoView?.({block:'start'});document.querySelector(`[data-action="complete-set"][data-i="${i}"]`)?.focus?.({preventScroll:true});});
+
+function sessionTotalCaption(s){const reps=countTotal(repEntries(s)),seconds=countTotal(repEntries(s),'sec');return seconds?message(reps?'{reps} reps · {seconds} sec':'{seconds} sec',{reps,seconds}):message('{reps} reps',{reps});}

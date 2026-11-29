@@ -241,3 +241,10 @@ Language copy is reviewed in `scripts/locale-overrides.json`; targeted semantic 
 To regenerate locale output after editing sources: `npm ci`, `node scripts/extract-messages.cjs`, `python3 scripts/build-locales.py`. The latter also writes `dist/locale-terms.js` and `dist/locales/*.js`. No runtime translation service is used.
 
 Native device acceptance, independent human language sign-off and physical coaching validation remain separate release gates; browser mocks and compilation do not replace them. The emulator installation in this workspace could not complete within available disk capacity; no emulator result is claimed.
+
+
+## 1.1.1 — responsive training controls and round recovery
+
+The compact view has fixed logging controls and Set complete, with the completed round count always available. The main round counter is above the timer. Timer actions use a fluid three-column grid at every width. The weight picker uses a separate input/label ID from the background. Saving with pending set entries explicitly offers review or saving the current round count; rounds are never inferred. Text is translated before painting. Larger text wraps rather than clipping. Focused weight inputs hide the dock to leave room for the keyboard. About shows the app version.
+
+`tests/responsive-training-browser.cjs` checks six languages, 320–1920px widths, portrait/landscape and 100%/200% CSS text, plus modal label binding, recovery and overview/settings layouts. This simulates available keyboard height; it is not a native IME or physical-device test.
