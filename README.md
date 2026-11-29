@@ -1,6 +1,6 @@
-# Daily Reps — web release
+# Daily Reps — web and Android
 
-English, browser-local workout app. Five movements per training session, a 20-minute target with optional overtime, rolling Push/Pull/Lower or fixed weekdays. No accounts, analytics, advertising SDKs, paid features.
+Local-first workout app for web and Android, available in six languages. Five movements per training session, a 20-minute target with optional overtime, rolling Push/Pull/Lower or fixed weekdays. No accounts, analytics, advertising SDKs, paid features.
 
 ## Run
 
@@ -226,3 +226,18 @@ The Capacitor 8.6.2 project in `android/` bundles `dist/` as Daily Reps (`nl.fra
 Android 1.0.1 (2) removes website/source/backup controls from the native UI. Extra equipment stays expanded after choices; the Experienced description now describes technique and harder exercises. The browser retains backup/source controls.
 
 Android 1.0.2 (3) paints the inset content container and window dark, with light status/navigation icons. Header, favicon and Android launcher use the dark circular 20 mark with the mint progress ring.
+
+
+## 1.1.0 — reviewed coaching and explicit circuit rounds
+
+A set is now confirmed with **Set complete** after logging reps or seconds. A circuit round is complete when each of the five slots has one confirmed set. Multiple +1/+5/+10 taps do not create multiple sets. Confirming again requires new entries; Undo completed set retains reps, while undoing a rep entry also invalidates a confirmation that used it. Viewing another exercise does not finish a set.
+
+Rounds and completed sets persist through pause, reload and overtime. The saved-session dialog, history, calendar and round overview show recorded rounds. Previous history is **Rounds not recorded**, not an invented zero. Existing in-progress sessions begin partial round tracking from the update onward. Round IDs and references are validated on restore/import; repeated sets prefer the entire confirmed set rather than only the last increment.
+
+The go-live review fixes include hard automatic expertise caps, consistent coaching for all 338 active exercises, canonical triceps guidance, explicit seated support requirements, more precise movement comparisons, keyboard focus restoration, a visible starting level and a Settings entry to change it. Video actions have a 48px minimum height and readable text. The SVG logo is included in offline precaching.
+
+Language copy is reviewed in `scripts/locale-overrides.json`; targeted semantic fixtures protect against the found body-part/direction/counting errors. The initial page loads only search/exclusion terms for all languages and the chosen full local language pack. All five translated packs are precached for offline use. `dist/locales.js` remains the aggregate build/test artifact.
+
+To regenerate locale output after editing sources: `npm ci`, `node scripts/extract-messages.cjs`, `python3 scripts/build-locales.py`. The latter also writes `dist/locale-terms.js` and `dist/locales/*.js`. No runtime translation service is used.
+
+Native device acceptance, independent human language sign-off and physical coaching validation remain separate release gates; browser mocks and compilation do not replace them. The emulator installation in this workspace could not complete within available disk capacity; no emulator result is claimed.

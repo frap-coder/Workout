@@ -10,11 +10,11 @@ on:
       version_code:
         description: Higher than every previously uploaded Play version
         required: true
-        default: '3'
+        default: '4'
       version_name:
         description: User-visible version
         required: true
-        default: '1.0.2'
+        default: '1.1.0'
 permissions:
   contents: read
 jobs:

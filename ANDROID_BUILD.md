@@ -6,7 +6,7 @@ De zelfstandige Android-app staat in `android/`. De webbestanden zitten in het p
 
 - Naam: **Daily Reps**.
 - Productie application ID: **`nl.frapcoder.workout`**.
-- Huidige versie: **1.0.2**, `versionCode` **3**.
+- Huidige versie: **1.1.0**, `versionCode` **4**.
 - Android: minimaal 7.0 / API 24; target en compile API **36**.
 - Test-APK: **`nl.frapcoder.workout.debug`**, label **Daily Reps Test**. Deze testapp staat apart van de Play Store-app.
 
@@ -30,10 +30,10 @@ Een release vereist een uploadsleutel. Die staat **niet** in GitHub. Bewaar de o
 De privébundel bevat de keystore, een openbaar certificaat en `signing.json`. Het buildscript kan dat bestand direct gebruiken:
 
 ```sh
-python scripts/build-android.py --release --signing-file /veilige/map/signing.json --version-code 3 --version-name 1.0.2
+python scripts/build-android.py --release --signing-file /veilige/map/signing.json --version-code 4 --version-name 1.1.0
 ```
 
-Resultaat: `artifacts/daily-reps-1.0.2-play.aab`. Bij een volgende versie verhoog je bijvoorbeeld versionCode naar 4 en versionName naar 1.0.3. Sleutels en wachtwoorden horen niet in commits, screenshots of openbare logs.
+Resultaat: `artifacts/daily-reps-1.1.0-play.aab`. Bij een volgende versie verhoog je bijvoorbeeld versionCode naar 5 en versionName naar 1.1.1. Sleutels en wachtwoorden horen niet in commits, screenshots of openbare logs.
 
 Als alternatief gebruikt Gradle de omgevingsvariabelen `WORKOUT_KEYSTORE_FILE`, `WORKOUT_STORE_PASSWORD`, `WORKOUT_KEY_ALIAS` en `WORKOUT_KEY_PASSWORD`. Een release zonder ondertekengegevens wordt expliciet geweigerd.
 
@@ -62,3 +62,10 @@ Een handmatig gestarte workflow kan ook een getekende AAB bouwen. Voeg daarvoor 
 - Lokale gegevens blijven lokaal; geen account, advertenties of analytics-SDK.
 
 De bestaande Web Audio-bel blijft bedoeld voor een geopende app. Een gegarandeerd alarm bij schermvergrendeling of een gestopte app is geen onderdeel van deze release. Een geslaagde build en browsertest vervangen geen controle van de systeemdialogen en geluid op een echte telefoon.
+
+
+## Rondes in 1.1.0
+
+Registreer eerst herhalingen of seconden en tik daarna op **Set afronden**. Eén bevestigde set van elk van de vijf oefeningen telt als één ronde. De app toont dit tijdens de training, na opslaan en in Voortgang en de kalender. Een set weer openen verwijdert geen herhalingen. Een herhalinginvoer ongedaan maken heropent ook de set die die invoer gebruikte.
+
+Oude trainingen worden als **Rondes niet geregistreerd** weergegeven. Bij een oude openstaande sessie tellen rondes vanaf de update; oude sets worden niet geraden. Installeer de nieuwe test-APK over de eerdere test-APK heen om lokale gegevens te behouden. De Play-app en de test-APK zijn aparte pakketten.

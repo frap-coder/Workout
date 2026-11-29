@@ -50,6 +50,8 @@ def build(lang):
    for s in batch:pack[s]=request(source_text(s),lang).strip();time.sleep(.1)
   print(lang,index+1,'/',len(batches),flush=True);time.sleep(.2)
  pack.update(manual[lang])
+ # Generated translated search terms are outputs, never new English source messages.
+ pack={key:value for key,value in pack.items() if key in messages or key in manual[lang] or key.startswith('__')}
  if lang in ['de','es','fr','it']:pack['__fitness_cues_revision']=CUE_REVISION
  for source in messages:
   if not pack.get(source):
@@ -64,3 +66,7 @@ print('COMPLETE', {lang:len(pack) for lang,pack in all_packs.items()},flush=True
 
 for lang in languages:
  print('REVIEW',lang,json.dumps({k:all_packs[lang].get(k) for k in ['Start workout','Choose your language','Dumbbell Floor Press','Kettlebell Swings','Forearm Plank','Finish & save','Overtime','Restore this backup?']},ensure_ascii=False),flush=True)
+
+# Smaller initial payload; full language packs remain locally cached for offline use.
+import subprocess
+subprocess.run(['node','scripts/split-locales.cjs'],check=True)

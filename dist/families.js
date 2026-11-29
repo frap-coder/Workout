@@ -2,7 +2,7 @@
 function movementFamily(m){const known=MOVES[m?.id]||Object.values(MOVES).find(x=>x.name===m?.name),key=known?.family;return key?[key,MOVEMENT_FAMILIES[key].label]:['move-'+(m?.id||m?.name),m?.name||'Custom movement'];}
 function groupedChoices(choices){const groups=new Map();for(const m of choices){const [key,label]=movementFamily(m),id=m.group+':'+key;if(!groups.has(id))groups.set(id,{id,label,group:m.group,choices:[]});groups.get(id).choices.push(m);}return [...groups.values()];}
 function renderChoiceFamilies(choices,renderRow){return groupedChoices(choices).map(f=>f.choices.length===1?renderRow(f.choices[0]):`<details class="exercise-family" data-exercise-family><summary><span><strong data-no-i18n>${esc(f.label)}</strong><small>${esc(MUSCLE_GROUPS[f.group])} · <span data-family-count>${f.choices.length}</span> ${esc(message('variants'))}</small></span><span class="family-open-label">View variants</span></summary><div class="family-variants">${f.choices.map(renderRow).join('')}</div></details>`).join('');}
-function movementFunction(m){if(!m)return '';const family=movementFamily(m)[0];if(['floor-press','chest-press','pushup'].includes(family)&&moveGroup(m)==='press')return 'horizontal press';if(['pulldown'].includes(family)||m.pattern==='vertical pull')return 'vertical pull';return family;}
+function movementFunction(m){if(!m)return '';const family=movementFamily(m)[0],variantId=m.id||Object.values(MOVES).find(x=>x.name===m.name)?.id||'';if(['floor-press','chest-press','pushup'].includes(family)&&moveGroup(m)==='press')return 'horizontal press';if(['pulldown'].includes(family)||m.pattern==='vertical pull')return 'vertical pull';if(family==='plank'){if(/copenhagen/.test(variantId))return 'copenhagen hold';if(/hip-abduction|sidelift/.test(variantId))return 'side plank abduction';if(/side-plank/.test(variantId))return 'side plank';if(/shoulder-taps/.test(variantId))return 'plank shoulder taps';if(/step-outs/.test(variantId))return 'plank step-outs';if(/bear-plank/.test(variantId))return 'bear plank';return 'front plank';}if(family==='hollow')return /rocks/.test(variantId)?'hollow rocks':'hollow hold';return family;}
 function sameMovement(a,b){return !!a&&!!b&&moveGroup(a)===moveGroup(b)&&movementFunction(a)===movementFunction(b);}
 function techniqueLevel(m){return MOVES[m?.id]?.skillLevel||Object.values(MOVES).find(x=>x.name===m?.name)?.skillLevel||2;}
 function plannedCircuit(d,p){
@@ -19,7 +19,7 @@ function plannedCircuit(d,p){
   if(custom){const chosen=[custom.main,custom.alt].map(reviewedMovement).filter(m=>m&&allowed(m,p)&&!used.has(m.name));candidates=[...chosen,...candidates];}
   else{
    const exp=p.experience||'intermediate',cap=exp==='beginner'?2:exp==='intermediate'?3:5;
-   const manageable=candidates.filter(m=>techniqueLevel(m)<=cap&&(m.loadDependent||exp!=='beginner'||m.challenge<=2));if(manageable.length)candidates=manageable;
+   const manageable=candidates.filter(m=>techniqueLevel(m)<=cap&&(m.loadDependent||exp!=='beginner'||m.challenge<=2));candidates=manageable;
    // Keep the primary training function when available (e.g. a loaded row,
    // rather than rotating to a back-control drill simply because it is unused).
    const primary=movementFunction(base[0]);

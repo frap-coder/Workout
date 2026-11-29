@@ -87,3 +87,14 @@ select.profile{appearance:none;-webkit-appearance:none;padding:9px 30px 9px 10px
 
 /* Shared ring logo in the app header and installed icon. */
 .logo{background:transparent;box-shadow:none;border-radius:50%;overflow:hidden}.logo img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Product QA: readable video links, explicit sets and circuit rounds. */
+.examples-link{min-height:48px;min-width:48px;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.personal-level{font-size:14px;color:var(--muted)}.personal-level strong{color:var(--text)}
+.round-counter{padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:16px 0;grid-column:1/-1}.round-counter>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.round-counter strong,.round-total{font-size:30px;color:var(--mint)}.round-counter small{color:var(--muted)}.round-counter p{margin:8px 0 0}.set-completion{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}.set-completion>span{flex:1;font-size:14px;color:var(--muted)}.set-completion .primary{min-height:48px}.round-overview{margin-top:24px}.round-overview .round-total{margin-right:12px}.saved-rounds{color:var(--mint);font-size:20px;font-weight:700}.saved-rounds small{display:block;font-size:13px;color:var(--muted)}.history-rounds{font-size:13px;color:var(--mint)}
+/* Reserve a separate right-hand lane for the 48px video action. */
+.workout-compact-list .compact-exercise{min-height:76px}
+.workout-compact-list .compact-level{align-self:flex-start;min-width:72px}
+.workout-compact-list>li>.examples-link{min-height:48px;min-width:68px;font-size:12px;align-items:center;justify-content:center;padding:8px 6px}
+
+.round-counter{padding:12px 16px}.round-counter>div{flex-wrap:nowrap}.round-counter>div>span{flex:1;font-size:14px}.round-counter>div>small{white-space:nowrap;border-left:1px solid var(--line);padding-left:12px}.round-help{margin-top:6px}.round-help summary{font-size:12px;color:var(--muted);cursor:pointer}

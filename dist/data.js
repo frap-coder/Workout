@@ -2805,8 +2805,8 @@ const INSTRUCTION_BASELINES={
 function reviewedMovement(m){
  if(!m)return m;const eq=normalizeEquipment(m.equipment||[]);if(JSON.stringify(eq)!==JSON.stringify(m.equipment))m={...m,equipment:eq};const known=(m.id&&MOVES[m.id])||Object.values(MOVES).find(x=>x.name===m.name);const old=known&&INSTRUCTION_BASELINES[known.id];
  if(known?.retired&&!m.retired)m={...m,retired:true};
- if(!old)return m;let copy=null;
- for(const [field,value] of Object.entries(old))if(JSON.stringify(m[field])===JSON.stringify(value)){
+ const prior=known&&CONTENT_REVIEW_PREVIOUS[known.id];if(!old&&!prior)return m;let copy=null;
+ for(const snapshot of [old,prior].filter(Boolean))for(const [field,value] of Object.entries(snapshot))if(JSON.stringify(m[field])===JSON.stringify(value)){
   copy??={...m};copy[field]=Array.isArray(known[field])?[...known[field]]:known[field];
  }
  return copy||m;
@@ -3888,3 +3888,98 @@ MOVES.squeezepress.retired=true;RETIRED_MOVEMENT_IDS.add('squeezepress');
 
 // Single-leg hip hinges add a balance demand beyond the beginner variants.
 for(const m of Object.values(MOVES))if(m.family==='rdl'&&/single-leg/i.test(m.name))m.skillLevel=Math.max(m.skillLevel||2,3);
+
+// Go-live editorial revision. Previous canonical values keep saved routines upgradeable.
+const CONTENT_REVIEW_PREVIOUS={
+ "pulleyrow": {
+  "description": "Sit tall and row toward your lower ribs."
+ },
+ "barrow": {
+  "description": "Maintain a steady hinge and row without jerking."
+ },
+ "lib-single-arm-dumbbell-floor-press": {
+  "description": "Brace against rotation. Press one weight and complete both sides."
+ },
+ "pushdown": {
+  "description": "Keep elbows close to your sides; extend without swinging."
+ },
+ "sandrow": {
+  "description": "Hinge and brace. Pull the bag toward your lower ribs."
+ },
+ "forearm-supination": {
+  "description": "Support your forearm on your thigh with your elbow bent and thumb pointing up. Hold a very light dumbbell at the centre of its handle. Slowly turn your palm toward the ceiling, then return to thumb-up. Keep the elbow still and avoid forcing the end of the movement.",
+  "equipment": [
+   "Dumbbells"
+  ]
+ },
+ "bandcurl": {
+  "description": "Stand securely on the band and curl with steady tension."
+ },
+ "seated": {
+  "description": "Sit tall on a stable seat. Press upward with control."
+ },
+ "forearm-db-wrist-extension": {
+  "description": "Sit with your forearm resting on your thigh, palm down and hand just beyond your knee. Hold a very light dumbbell. Lift the back of your hand gently, then lower with control without lifting your forearm.",
+  "equipment": [
+   "Dumbbells"
+  ]
+ },
+ "forearm-band-wrist-curl": {
+  "description": "Sit and secure a light band under your foot. Rest your forearm on your thigh, palm up and hand beyond your knee. Hold the band securely and curl only the wrist upward, then return slowly. Check that the band cannot slip.",
+  "equipment": [
+   "Resistance Bands"
+  ]
+ },
+ "forearm-db-wrist-curl": {
+  "description": "Sit with your forearm resting on your thigh, palm up and hand just beyond your knee. Hold a light dumbbell securely. Curl only your wrist upward, then lower slowly through a comfortable range. Keep your fingers closed around the handle.",
+  "equipment": [
+   "Dumbbells"
+  ]
+ },
+ "lib-dumbbell-neutral-grip-floor-press": {
+  "description": "Keep palms facing inward. Lower upper arms to the floor without bouncing."
+ },
+ "barcurl": {
+  "description": "Keep elbows by your sides and use a comfortable grip."
+ },
+ "forearm-pronation": {
+  "description": "Support your forearm on your thigh with your elbow bent and thumb pointing up. Hold a very light dumbbell at the centre of its handle. Slowly turn your palm toward the floor, then return to thumb-up. Use a small comfortable range without moving the elbow.",
+  "equipment": [
+   "Dumbbells"
+  ]
+ },
+ "forearm-band-wrist-extension": {
+  "description": "Sit with a light band securely under your foot. Rest your forearm on your thigh, palm down and hand beyond the knee. Lift the back of your hand against gentle band tension, then lower slowly. Keep the forearm still.",
+  "equipment": [
+   "Resistance Bands"
+  ]
+ },
+ "hammer": {
+  "description": "Keep palms facing inward and avoid swinging."
+ },
+ "triceps": {
+  "description": "Hold one dumbbell with both hands. Bend and extend elbows without arching your back."
+ },
+ "bandtri": {
+  "description": "Use a rated overhead anchor and extend your elbows."
+ }
+};
+const CONTENT_REVIEW_DESCRIPTIONS={
+ "seated": "Sit upright on a stable seat with feet planted. Hold the dumbbells at shoulder height with wrists above elbows. Press overhead through a comfortable range without leaning back, then lower slowly to shoulder height.",
+ "pushdown": "Face a high pulley and hold its handle with elbows bent near your sides. Keep your upper arms still as you straighten your elbows and press the handle down. Bend the elbows slowly to return without letting the weight stack crash.",
+ "bandtri": "Attach a long band to a rated overhead anchor and face the anchor with a steady stance. Keep upper arms by your sides as you straighten your elbows to press the band down. Return slowly without leaning your torso into the movement.",
+ "sandrow": "Stand with feet about hip-width apart holding the sandbag by secure handles. Bend your knees slightly and hinge at your hips with a steady back. Draw the bag toward your lower ribs without twisting, then lower it slowly until your arms extend.",
+ "barrow": "Stand with feet about hip-width apart, knees softly bent and the bar held just outside your legs. Push your hips back and keep your torso steady. Row the bar toward your lower ribs, then lower it with control without rounding your back or jerking.",
+ "pulleyrow": "Sit at a low pulley with feet securely supported and knees softly bent. Hold the handle with arms extended and your torso upright. Pull toward your lower ribs without leaning backward, then extend your arms slowly while keeping the weight stack controlled.",
+ "hammer": "Stand with one dumbbell in each hand, palms facing inward and elbows near your sides. Bend both elbows to curl the weights toward your shoulders without swinging. Lower slowly, keeping palms inward; one simultaneous curl is one rep.",
+ "barcurl": "Stand tall holding the bar in front of your thighs, palms forward and elbows near your sides. Bend the elbows to curl the bar without leaning backward or moving your upper arms. Lower slowly until the elbows are comfortably extended.",
+ "bandcurl": "Stand securely on the middle of a long resistance band with one end in each hand, palms forward. Keep upper arms near your sides as you bend the elbows to curl. Lower slowly against the band tension and check that it cannot slip from under your feet.",
+ "triceps": "Stand tall with feet steady and hold one light dumbbell securely with both hands overhead. Keep your upper arms beside your head as you bend the elbows to lower the weight behind your head. Straighten the elbows to return without arching your back; use a weight you can safely position and put down.",
+ "lib-dumbbell-neutral-grip-floor-press": "Lie on your back with knees bent and feet flat, holding a dumbbell above each side of your chest with palms facing inward. Lower slowly until your upper arms touch the floor gently, then press back up without bouncing or bending your wrists backward.",
+ "lib-single-arm-dumbbell-floor-press": "Lie on your back with knees bent and feet flat. Hold one dumbbell above your chest, wrist above elbow, and place the free arm on the floor for balance. Lower the upper arm gently to the floor and press back up without rotating your trunk. Complete the target on each arm.",
+ "forearm-pronation": "Sit on a stable seat and support your forearm on your thigh with your elbow bent and thumb pointing up. Hold a very light dumbbell at the centre of its handle. Slowly turn your palm toward the floor, then return to thumb-up. Use a small comfortable range without moving the elbow.",
+ "forearm-supination": "Sit on a stable seat and support your forearm on your thigh with your elbow bent and thumb pointing up. Hold a very light dumbbell at the centre of its handle. Slowly turn your palm toward the ceiling, then return to thumb-up. Keep the elbow still and avoid forcing the end of the movement."
+};
+for(const [id,description] of Object.entries(CONTENT_REVIEW_DESCRIPTIONS))MOVES[id].description=description;
+for(const id of ["forearm-db-wrist-curl", "forearm-db-wrist-extension", "forearm-band-wrist-curl", "forearm-band-wrist-extension", "forearm-pronation", "forearm-supination"])MOVES[id].equipment=[...new Set([...MOVES[id].equipment,"Stable Bench / Support"])];
+MOVES.dbextension.description=MOVES.triceps.description;

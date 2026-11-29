@@ -53,7 +53,8 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   assert.equal(await page.evaluate(()=>currentCircuit()[3].main.id),'hammer');
   assert.equal(await page.locator('.demonstration-sources').count(),0);
   await page.locator('.picker-top button').click();
-  await page.evaluate(()=>openExercisePicker(3));await page.locator('#search-3').fill('onderarm');
+  assert.equal(await page.evaluate(()=>allowed(MOVES['forearm-db-wrist-curl'])),false,'seated wrist curl needs a stable seat');
+  await page.evaluate(()=>{profile().equipment.push('Stable Bench / Support');persist();render();openExercisePicker(3);});await page.locator('#search-3').fill('onderarm');
   assert(await page.locator('[data-action="picker-swap"][data-name="Dumbbell Wrist Curl"]').isVisible());
   assert(await page.locator('[data-action="picker-swap"][data-name="Dumbbell Forearm Pronation"]').isVisible());
   await page.locator('[data-action="picker-swap"][data-name="Dumbbell Wrist Curl"]').click();

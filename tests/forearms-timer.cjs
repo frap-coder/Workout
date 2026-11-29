@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
 (async()=>{
  const h=harness();await h.run('bootReady');const {run}=h;
- run('profile().onboardingComplete=true;profile().schedule=[{type:"Pull",custom:null}];profile().equipment=["Bodyweight","Dumbbells","Kettlebells","Resistance Bands"];profile().dumbbellCount=1;profile().kettlebellCount=1;profile().bans=[];profile().session=null;day=0');
+ run('profile().onboardingComplete=true;profile().schedule=[{type:"Pull",custom:null}];profile().equipment=["Bodyweight","Dumbbells","Kettlebells","Resistance Bands","Stable Bench / Support"];profile().dumbbellCount=1;profile().kettlebellCount=1;profile().bans=[];profile().session=null;day=0');
  assert.equal(run('FOREARM_MOVEMENTS.length'),8);
  for(const [id] of run('FOREARM_MOVEMENTS')){
   h.context.id=id;
