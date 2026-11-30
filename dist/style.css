@@ -116,7 +116,7 @@ select.profile{appearance:none;-webkit-appearance:none;padding:9px 30px 9px 10px
 .training-input-dock .set-completion{padding:6px 0 0;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px}
 .training-input-dock .set-completion>span{font-size:11px;overflow-wrap:anywhere}.training-input-dock .set-completion>.primary{grid-row:1/3;grid-column:2;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:8px;font-size:14px}
 .training-input-dock .set-completion>.text-button{font-size:11px;min-height:28px;text-align:left;padding:2px 0;overflow-wrap:anywhere}
-.editing-training-field .training-input-dock,body:has(dialog[open]) .training-input-dock{visibility:hidden;pointer-events:none}
+body:has(dialog[open]) .training-input-dock{visibility:hidden;pointer-events:none}
 .unconfirmed-sets{border:1px solid var(--mint);border-radius:12px;padding:14px;margin:16px 0}.open-set-list{display:grid;gap:8px}.open-set-list button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
 .training-screen .round-counter{border-color:var(--mint);margin:8px 0 12px}.training-screen .round-counter>div{flex-wrap:wrap}.round-counter>div>span{min-width:0}.round-counter>div>small{max-width:100%}
 @media(max-width:360px){.training-top{grid-template-columns:minmax(0,1fr)}.training-top button{justify-self:start}.training-clock .timer-controls button{font-size:12px}.training-input-dock{width:calc(100% - 16px);padding:8px}}
@@ -143,3 +143,5 @@ body:has(.training-input-dock) #toast{bottom:calc(var(--training-dock-space,180p
 .challenge-badge{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .workout-compact-list .compact-exercise{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(0,88px);overflow-wrap:anywhere}.workout-compact-list .compact-level{min-width:0;max-width:100%}.compact-level small,.compact-copy strong,.compact-copy small{overflow-wrap:anywhere}
 .empty,.eyebrow{overflow-wrap:anywhere}.week-goal strong{white-space:normal;overflow-wrap:anywhere}nav button{min-width:0;white-space:normal;overflow-wrap:anywhere}nav button span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+/* Keep the current rep/second total readable while entering a weight. */
+.dock-move>small{font-size:18px;line-height:1.2}

@@ -1,6 +1,6 @@
 'use strict';
 const KEY='daily-reps-engine-v2';
-const APP_VERSION='1.1.2';
+const APP_VERSION='1.1.3';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localDate=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -26,7 +26,7 @@ function alternativesFor(r,i,rows=currentCircuit()){
  const occupied=new Set(rows.filter((_,n)=>n!==i).map(r=>r.main?.name)),names=new Set([r.main?.name]);
  return candidates.filter(m=>{if(m.retired||!allowed(m)||names.has(m.name)||occupied.has(m.name)||!groups.includes(moveGroup(m)))return false;names.add(m.name);return true;}).sort((a,b)=>Number(moveGroup(b)===group)-Number(moveGroup(a)===group)||Number(sameMovement(r.main,b))-Number(sameMovement(r.main,a))||Math.abs(techniqueLevel(a)-techniqueLevel(r.main))-Math.abs(techniqueLevel(b)-techniqueLevel(r.main)));
 }
-function swapExercise(i,choice){const s=activeSession();if(s&&!s.finished&&s.day!==day)return;if(s?.running&&remaining(s)<=0)enterOvertime(s);const rows=currentCircuit(),r=rows[i];if(!r)return;const choices=alternativesFor(r,i,rows),replacement=choices[choice];if(!replacement)return;const old=clone(r.main);r.main=clone(replacement);r.main.weightKg=savedLoad(r.main);r.alt=old;r.alts=old?[old]:[];if(s&&!s.finished){s.circuit=rows;s.echoInvalid=true;}else{const p=profile();if(p.workoutOverrides?.date!==localDate())p.workoutOverrides={date:localDate(),slots:{}};p.workoutOverrides.slots[day]=clone(rows);}persist();render();toast('Movement swapped for this workout.');}
+function swapExercise(i,choice){const s=activeSession();if(s&&!s.finished&&s.day!==day)return;if(s?.running&&remaining(s)<=0)enterOvertime(s);const rows=currentCircuit(),r=rows[i];if(!r)return;const choices=alternativesFor(r,i,rows),replacement=choices[choice];if(!replacement)return;if(s&&!s.finished)recordExerciseSet(i,s);const old=clone(r.main);r.main=clone(replacement);r.main.weightKg=savedLoad(r.main);r.alt=old;r.alts=old?[old]:[];if(s&&!s.finished){s.circuit=rows;s.echoInvalid=true;}else{const p=profile();if(p.workoutOverrides?.date!==localDate())p.workoutOverrides={date:localDate(),slots:{}};p.workoutOverrides.slots[day]=clone(rows);}persist();render();toast('Movement swapped for this workout.');}
 function remaining(s=activeSession()){return !s?1200000:s.overtime?0:s.running?Math.max(0,s.endAt-Date.now()):s.remaining;}
 function workoutElapsed(s=activeSession()){
  if(!s)return 0;if(s.finished)return s.durationMs??1200000;
@@ -116,6 +116,7 @@ function confirmReset(){modal('<h2>Reset this session?</h2><p>The timer and logg
 async function setupAudio(){try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();}catch{}}
 function finish(s,{early=false}={}){
  if(!s||s.finished)return;if(s.running&&remaining(s)<=0&&!s.overtime)enterOvertime(s);if(!s.overtime&&!early)return;
+ beginRoundTracking(s);for(let i=0;i<5;i++)recordExerciseSet(i,s);
  const rounds=roundProgress(s);s.durationMs=workoutElapsed(s);s.shortened=s.durationMs<1200000;s.overtimeMs=Math.max(0,s.durationMs-1200000);s.finished=true;s.running=false;s.remaining=0;
  const finishedAt=Date.now(),p=profile();
  if(!p.history.some(h=>h.id===s.id))p.history.push({id:s.id,date:localDate(new Date(finishedAt)),finishedAt,type:s.type,durationMs:s.durationMs,overtimeMs:s.overtimeMs,shortened:s.shortened,repEntries:sessionEntries(s),totalReps:countTotal(repEntries(s)),totalSeconds:countTotal(repEntries(s),'sec'),fingerprint:s.fingerprint||null,repLog:clone(s.repLog||[]),echoEligible:!s.echoInvalid&&!s.shortened,...(rounds.tracked?{roundTrackingVersion:1,completedRounds:rounds.completed,setCounts:rounds.counts,roundsPartial:rounds.partial,completedSets:clone(s.completedSets),roundIgnoredLogIds:clone(s.roundIgnoredLogIds||[])}:{})});

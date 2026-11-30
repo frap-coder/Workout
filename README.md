@@ -248,3 +248,9 @@ Native device acceptance, independent human language sign-off and physical coach
 The compact view has fixed logging controls and Set complete, with the completed round count always available. The main round counter is above the timer. Timer actions use a fluid three-column grid at every width. The weight picker uses a separate input/label ID from the background. Saving with pending set entries explicitly offers review or saving the current round count; rounds are never inferred. Text is translated before painting. Larger text wraps rather than clipping. Focused weight inputs hide the dock to leave room for the keyboard. About shows the app version.
 
 `tests/responsive-training-browser.cjs` checks six languages, 320–1920px widths, portrait/landscape and 100%/200% CSS text, plus modal label binding, recovery and overview/settings layouts. This simulates available keyboard height; it is not a native IME or physical-device test.
+
+## 1.1.3 — automatic exercise saves
+
+The logging dock stays visible while the weight field has focus, with a larger current rep/second total. Choosing another exercise or using Save & next exercise records the current pending set automatically. Selecting the same exercise or navigating without new entries does not add a set. Swapping the movement also records its existing entries first. Finishing the workout saves remaining open sets; cancelling the finish dialog does not complete them. Manual Set complete remains an optional shortcut. Rep-log IDs prevent double counting, and the five-slot round calculation, undo and existing history remain intact.
+
+`tests/automatic-sets-browser.cjs` uses touch interactions to check weight entry followed immediately by rep entry, automatic saves, duplicate-free navigation, timed holds, cancellation, reload and saved rounds across all six languages. It includes a 390x400 available viewport as a keyboard-height simulation, not a physical Android IME test.

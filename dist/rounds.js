@@ -1,5 +1,6 @@
 'use strict';
-// A set is an explicit confirmation, never an inferred number of +1/+5 clicks.
+// Leaving an exercise or completing the workout saves its pending set.
+// Repeated navigation never consumes the same rep-log IDs twice.
 // Each confirmation consumes unique rep-log IDs. One round contains one set of each slot.
 function beginRoundTracking(s){
  if(!s||s.finished||s.roundTrackingVersion===1)return;
@@ -17,14 +18,23 @@ function pendingSetLogs(s,i){
  const used=new Set([...(s.roundIgnoredLogIds||[]),...(s.completedSets||[]).flatMap(e=>e.logIds)]),m=s.circuit?.[i]?.main;
  return (s.repLog||[]).filter(e=>e.slot===i&&e.name===m?.name&&e.unit===unitFor(m)&&e.amount>0&&!used.has(e.id));
 }
-function completeExerciseSet(i){
- const s=activeSession();if(!s||s.finished||s.day!==day||!Number.isInteger(i)||i<0||i>4)return false;
+function recordExerciseSet(i,s=activeSession()){
+ if(!s||s.finished||s.day!==day||!Number.isInteger(i)||i<0||i>4)return false;
  beginRoundTracking(s);const logs=pendingSetLogs(s,i);if(!logs.length)return false;
  if(s.running&&remaining(s)<=0)enterOvertime(s);
  s.completedSets.push({id:crypto.randomUUID(),slot:i,name:s.circuit[i].main.name,logIds:logs.map(e=>e.id),at:workoutElapsed(s)});
+ return true;
+}
+function completeExerciseSet(i){
+ const s=activeSession();if(!recordExerciseSet(i,s))return false;
  s.activeSlot=(i+1)%5;openAlts.clear();persist();render();const progress=roundProgress(s);toast(progress.nextSlots===0&&progress.completed>0?completedRoundsText(progress.completed):message('{count} of 5 exercises in the next round',{count:progress.nextSlots}));
  const next=document.querySelector(`[data-action="active-move"][data-i="${s.activeSlot}"]`)||document.querySelector(`[data-action="add-reps"][data-i="${s.activeSlot}"][data-amount="1"]`);next?.focus?.();
  return true;
+}
+function switchActiveExercise(i){
+ const s=activeSession();if(!s||s.finished||s.day!==day||!Number.isInteger(i)||i<0||i>4||i===(s.activeSlot||0))return false;
+ const saved=recordExerciseSet(s.activeSlot||0,s);s.activeSlot=i;openAlts.clear();persist();render();
+ if(saved)toast('Exercise saved.');return true;
 }
 function undoExerciseSet(i){
  const s=activeSession();if(!s||s.finished||s.day!==day)return;
@@ -33,7 +43,7 @@ function undoExerciseSet(i){
 }
 function roundCounter(s){
  const r=roundProgress(s);if(!s||s.finished)return '';
- return `<section class="round-counter" aria-label="Circuit rounds"><div aria-live="polite"><strong>${r.completed}</strong><span>Completed rounds</span><small aria-label="${esc(message('{count} of 5 exercises in the next round',{count:r.nextSlots}))}">${r.nextSlots} / 5</small></div><details class="round-help"><summary>How rounds are counted</summary><p class="small muted">Log your reps or seconds, then tap Set complete. One confirmed set of each of the five exercises completes one round.</p></details>${r.partial?'<p class="small muted">Rounds are counted from this update onward. Earlier sets in this session are not inferred.</p>':''}</section>`;
+ return `<section class="round-counter" aria-label="Circuit rounds"><div aria-live="polite"><strong>${r.completed}</strong><span>Completed rounds</span><small aria-label="${esc(message('{count} of 5 exercises in the next round',{count:r.nextSlots}))}">${r.nextSlots} / 5</small></div><details class="round-help"><summary>How rounds are counted</summary><p class="small muted">Log your reps or seconds. Switching to another exercise saves your set automatically. You can also tap Set complete. One saved set of each of the five exercises completes one round.</p></details>${r.partial?'<p class="small muted">Rounds are counted from this update onward. Earlier sets in this session are not inferred.</p>':''}</section>`;
 }
 function exerciseSetControls(s,i){
  if(!s||s.finished)return '';
@@ -71,14 +81,9 @@ function syncTrainingDock(){
  const update=()=>document.documentElement.style.setProperty('--training-dock-space',dock?Math.ceil(dock.getBoundingClientRect().height+20)+'px':'0px');update();
  if(dock){trainingDockObserver=new ResizeObserver(update);trainingDockObserver.observe(dock);}
 }
-function refreshTrainingFieldFocus(){if(!document.body?.classList)return;const editing=!!document.activeElement?.matches?.('.training-screen input,.training-screen select,.training-screen textarea');document.body.classList.toggle('editing-training-field',editing);}
-document.addEventListener('focusin',refreshTrainingFieldFocus);document.addEventListener('focusout',()=>setTimeout(refreshTrainingFieldFocus,0));
-function openSetSlots(s=activeSession()){return s&&!s.finished?[0,1,2,3,4].filter(i=>pendingSetLogs(s,i).length):[];}
 function requestWorkoutSave(early){
- const s=activeSession();if(!s||s.finished)return;const pending=openSetSlots(s);
- if(!early&&!pending.length){finish(s);return;}
- modal(`<h2>${early?'Save a shorter workout?':'Finish & save'}</h2><p>Your recorded reps, seconds and training time will be saved. Only confirmed sets count toward rounds.</p>${s.running?'<p class="small muted">The timer keeps running until you confirm or pause.</p>':''}${pending.length?`<section class="unconfirmed-sets" role="alert"><h3>Some sets are not confirmed</h3><p>Check the open entries before saving. You can also save with the current round count.</p><p>${localizedText(message('Exercises with open entries: {count}',{count:pending.length}))}</p><div class="open-set-list">${pending.map(i=>`<button data-action="review-open-set" data-i="${i}">${i+1}. ${esc(s.circuit[i].main.name)} →</button>`).join('')}</div></section>`:''}<div class="builder-actions"><button data-action="close">Keep training</button><button class="primary" data-action="${early?'save-short-workout':'save-overtime-workout'}">${pending.length?'Save with current rounds':'Save workout'}</button></div>`);
+ const s=activeSession();if(!s||s.finished)return;
+ if(!early){finish(s);return;}
+ modal(`<h2>Save a shorter workout?</h2><p>Your recorded reps, seconds and training time will be saved. Any open sets will be saved automatically.</p>${s.running?'<p class="small muted">The timer keeps running until you confirm or pause.</p>':''}<div class="builder-actions"><button data-action="close">Keep training</button><button class="primary" data-action="save-short-workout">Save workout</button></div>`);
 }
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="review-open-set"]');if(!b||!hasActive())return;const i=Number(b.dataset.i);if(!openSetSlots().includes(i))return;activeSession().activeSlot=i;focusMode=true;document.querySelector('#modal').close();persist();render();document.querySelector('.training-screen .exercise')?.scrollIntoView?.({block:'start'});document.querySelector(`[data-action="complete-set"][data-i="${i}"]`)?.focus?.({preventScroll:true});});
-
 function sessionTotalCaption(s){const reps=countTotal(repEntries(s)),seconds=countTotal(repEntries(s),'sec');return seconds?message(reps?'{reps} reps · {seconds} sec':'{seconds} sec',{reps,seconds}):message('{reps} reps',{reps});}

@@ -2487,7 +2487,12 @@
     "{weight} {unit} total external load": "{weight} {unit} totaal extra gewicht",
     "Level {level}/5": "Niveau {level}/5",
     "Repeat last set · {amount} {unit} · {load}": "Laatste set herhalen · {amount} {unit} · {load}",
-    "The timer keeps running until you confirm or pause.": "De timer loopt door totdat je bevestigt of pauzeert."
+    "The timer keeps running until you confirm or pause.": "De timer loopt door totdat je bevestigt of pauzeert.",
+    "Exercise saved.": "Oefening opgeslagen.",
+    "Save & next exercise": "Opslaan en volgende oefening",
+    "Save & return to exercise 1": "Opslaan en terug naar oefening 1",
+    "Your recorded reps, seconds and training time will be saved. Any open sets will be saved automatically.": "Je herhalingen, seconden en trainingstijd worden opgeslagen. Openstaande sets worden automatisch opgeslagen.",
+    "Log your reps or seconds. Switching to another exercise saves your set automatically. You can also tap Set complete. One saved set of each of the five exercises completes one round.": "Registreer je herhalingen of seconden. Als je naar een andere oefening gaat, wordt je set automatisch opgeslagen. Je kunt ook op Set afronden tikken. Eén opgeslagen set van elk van de vijf oefeningen vormt één ronde."
   },
   "de": {
     "Workout": "Training",
@@ -4478,7 +4483,12 @@
     "{weight} {unit} total external load": "{weight} {unit} Zusatzgewicht gesamt",
     "Level {level}/5": "Stufe {level}/5",
     "Repeat last set · {amount} {unit} · {load}": "Letzten Satz wiederholen · {amount} {unit} · {load}",
-    "The timer keeps running until you confirm or pause.": "Der Timer läuft weiter, bis du bestätigst oder pausierst."
+    "The timer keeps running until you confirm or pause.": "Der Timer läuft weiter, bis du bestätigst oder pausierst.",
+    "Exercise saved.": "Übung gespeichert.",
+    "Save & next exercise": "Speichern und nächste Übung",
+    "Save & return to exercise 1": "Speichern und zurück zu Übung 1",
+    "Your recorded reps, seconds and training time will be saved. Any open sets will be saved automatically.": "Deine Wiederholungen, Sekunden und Trainingszeit werden gespeichert. Offene Sätze werden automatisch gespeichert.",
+    "Log your reps or seconds. Switching to another exercise saves your set automatically. You can also tap Set complete. One saved set of each of the five exercises completes one round.": "Erfasse deine Wiederholungen oder Sekunden. Wenn du zu einer anderen Übung wechselst, wird dein Satz automatisch gespeichert. Du kannst auch auf Satz abschließen tippen. Ein gespeicherter Satz jeder der fünf Übungen ergibt eine Runde."
   },
   "es": {
     "Workout": "Entrenamiento",
@@ -6601,7 +6611,12 @@
     "{weight} {unit} total external load": "{weight} {unit} de carga externa total",
     "Level {level}/5": "Nivel {level}/5",
     "Repeat last set · {amount} {unit} · {load}": "Repetir la última serie · {amount} {unit} · {load}",
-    "The timer keeps running until you confirm or pause.": "El temporizador sigue en marcha hasta que confirmes o pauses."
+    "The timer keeps running until you confirm or pause.": "El temporizador sigue en marcha hasta que confirmes o pauses.",
+    "Exercise saved.": "Ejercicio guardado.",
+    "Save & next exercise": "Guardar y siguiente ejercicio",
+    "Save & return to exercise 1": "Guardar y volver al ejercicio 1",
+    "Your recorded reps, seconds and training time will be saved. Any open sets will be saved automatically.": "Se guardarán tus repeticiones, segundos y tiempo de entrenamiento. Las series pendientes se guardarán automáticamente.",
+    "Log your reps or seconds. Switching to another exercise saves your set automatically. You can also tap Set complete. One saved set of each of the five exercises completes one round.": "Registra tus repeticiones o segundos. Al cambiar de ejercicio, la serie se guarda automáticamente. También puedes pulsar Completar serie. Una serie guardada de cada uno de los cinco ejercicios completa una ronda."
   },
   "fr": {
     "Workout": "Entraînement",
@@ -8592,7 +8607,12 @@
     "{weight} {unit} total external load": "{weight} {unit} de charge externe totale",
     "Level {level}/5": "Niveau {level}/5",
     "Repeat last set · {amount} {unit} · {load}": "Répéter la dernière série · {amount} {unit} · {load}",
-    "The timer keeps running until you confirm or pause.": "Le minuteur continue jusqu’à votre confirmation ou votre mise en pause."
+    "The timer keeps running until you confirm or pause.": "Le minuteur continue jusqu’à votre confirmation ou votre mise en pause.",
+    "Exercise saved.": "Exercice enregistré.",
+    "Save & next exercise": "Enregistrer et exercice suivant",
+    "Save & return to exercise 1": "Enregistrer et revenir à l’exercice 1",
+    "Your recorded reps, seconds and training time will be saved. Any open sets will be saved automatically.": "Tes répétitions, secondes et ton temps d’entraînement seront enregistrés. Les séries en cours seront enregistrées automatiquement.",
+    "Log your reps or seconds. Switching to another exercise saves your set automatically. You can also tap Set complete. One saved set of each of the five exercises completes one round.": "Enregistre tes répétitions ou tes secondes. Passer à un autre exercice enregistre automatiquement ta série. Tu peux aussi appuyer sur Terminer la série. Une série enregistrée pour chacun des cinq exercices complète un tour."
   },
   "it": {
     "Workout": "Allenamento",
@@ -10715,6 +10735,11 @@
     "{weight} {unit} total external load": "{weight} {unit} di carico esterno totale",
     "Level {level}/5": "Livello {level}/5",
     "Repeat last set · {amount} {unit} · {load}": "Ripeti l’ultima serie · {amount} {unit} · {load}",
-    "The timer keeps running until you confirm or pause.": "Il timer continua fino a quando confermi o metti in pausa."
+    "The timer keeps running until you confirm or pause.": "Il timer continua fino a quando confermi o metti in pausa.",
+    "Exercise saved.": "Esercizio salvato.",
+    "Save & next exercise": "Salva e passa al prossimo esercizio",
+    "Save & return to exercise 1": "Salva e torna all’esercizio 1",
+    "Your recorded reps, seconds and training time will be saved. Any open sets will be saved automatically.": "Le ripetizioni, i secondi e il tempo di allenamento verranno salvati. Le serie in corso verranno salvate automaticamente.",
+    "Log your reps or seconds. Switching to another exercise saves your set automatically. You can also tap Set complete. One saved set of each of the five exercises completes one round.": "Registra le ripetizioni o i secondi. Passando a un altro esercizio, la serie viene salvata automaticamente. Puoi anche toccare Completa serie. Una serie salvata per ciascuno dei cinque esercizi completa un giro."
   }
 }
