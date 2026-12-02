@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   await page.getByRole('button',{name:'Geen gelijk paar',exact:true}).click();assert.equal(await page.evaluate(()=>setupDraft.kettlebellCount),1);
   await page.evaluate(()=>{const p=profile();p.equipment=['Bodyweight','Dumbbells','Kettlebells'];p.kettlebellCount=1;p.experience='beginner';p.schedule=[{type:'Full Body',custom:null}];p.mode='rotation';p.rotationIndex=0;p.history=[];p.session=null;p.workoutOverrides=null;setupDraft=null;day=0;tab='Workout';persist();render();});
   const names=await page.evaluate(()=>currentCircuit().map(r=>r.main.name)),saved=await page.evaluate(()=>JSON.stringify(profile().schedule));
-  assert.equal(await page.getByRole('link',{name:'Examples',exact:true}).count(),5);assert.equal(searches,0);
+  assert.equal(await page.getByRole('link',{name:'Instructievideo',exact:true}).count(),5);assert.equal(searches,0);
   await page.getByRole('button',{name:'Verras me',exact:true}).click();const surprised=await page.evaluate(()=>currentCircuit().map(r=>r.main.name));assert.notDeepEqual(surprised,names);assert.equal(await page.evaluate(()=>JSON.stringify(profile().schedule)),saved);
   assert(await page.evaluate(()=>currentCircuit().every(r=>allowed(r.main)&&techniqueLevel(r.main)<=2)));
   await page.getByRole('button',{name:'Vorige selectie',exact:true}).click();assert.deepEqual(await page.evaluate(()=>currentCircuit().map(r=>r.main.name)),names);
@@ -24,7 +24,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   await page.setViewportSize({width:390,height:844});await page.screenshot({path:'/tmp/workout-surprise-pair-examples.png',fullPage:true});
   await page.locator('.compact-exercise').first().click();assert(await page.locator('[data-action="surprise-slot"]').isEnabled());await page.locator('[data-action="surprise-slot"]').click();await page.locator('.picker-top button').click();
   await page.locator('#start-btn').click();await page.locator('.training-screen').waitFor();assert(await page.locator('.exercise > .examples-link').isVisible());
-  await page.locator('[data-action="focus"]').click();assert(await page.locator('[data-action="surprise-workout"]').isDisabled());
+  assert.equal(await page.locator('[data-action="focus"]').count(),0);assert(await page.evaluate(()=>hasActive()));
   assert.deepEqual(errors,[]);console.log('PASS: Dutch Schema and English workout names; matching-weight pair choices; surprise, undo, reload, individual replacement and active-session protection; Examples opens Google Videos on the exercise name; responsive layout.');
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exit(1)});

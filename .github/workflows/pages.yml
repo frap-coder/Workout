@@ -67,6 +67,7 @@ jobs:
           node tests/surprise-examples.cjs
           node tests/android-runtime.cjs
           node tests/rounds.cjs
+          node tests/previous-results.cjs
           node tests/content-quality.cjs
           node tests/language-quality-nl.cjs
           node tests/language-quality.cjs

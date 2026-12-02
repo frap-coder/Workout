@@ -41,10 +41,7 @@ function undoExerciseSet(i){
  const index=s.completedSets?.findLastIndex(e=>e.slot===i)??-1;if(index<0)return;
  s.completedSets.splice(index,1);persist();render();
 }
-function roundCounter(s){
- const r=roundProgress(s);if(!s||s.finished)return '';
- return `<section class="round-counter" aria-label="Circuit rounds"><div aria-live="polite"><strong>${r.completed}</strong><span>Completed rounds</span><small aria-label="${esc(message('{count} of 5 exercises in the next round',{count:r.nextSlots}))}">${r.nextSlots} / 5</small></div><details class="round-help"><summary>How rounds are counted</summary><p class="small muted">Log your reps or seconds. Switching to another exercise saves your set automatically. You can also tap Set complete. One saved set of each of the five exercises completes one round.</p></details>${r.partial?'<p class="small muted">Rounds are counted from this update onward. Earlier sets in this session are not inferred.</p>':''}</section>`;
-}
+function roundCounter(s){return `<span class="round-counter" aria-live="polite">${localizedText(completedRoundsText(roundProgress(s).completed))}</span>`;}
 function exerciseSetControls(s,i){
  if(!s||s.finished)return '';
  const r=roundProgress(s),pending=pendingSetLogs(s,i).length>0;
@@ -71,14 +68,14 @@ function lastConfirmedSet(m,s=activeSession()){
 }
 
 function trainingInputDock(s,i){
- const m=reviewedMovement(s.circuit[i].main),progress=roundProgress(s),count=repEntries(s).filter(e=>e.name===m.name&&e.unit===unitFor(m)).reduce((n,e)=>n+e.count,0);
- return `<section class="training-input-dock" aria-label="Training controls"><div class="logging-context"><div class="dock-move"><span>${i+1}. ${esc(m.name)}</span><small>${count} ${unitFor(m)}</small></div><strong>${localizedText(completedRoundsText(progress.completed))}</strong></div>${repetitionControls(m,i,s)}${exerciseSetControls(s,i)}</section>`;
+ const m=reviewedMovement(s.circuit[i].main),count=repEntries(s).filter(e=>e.name===m.name&&e.unit===unitFor(m)).reduce((n,e)=>n+e.count,0);
+ return `<section class="training-input-dock" aria-label="Training controls"><div class="entry-fields"><div>${loadField(m,i,s)}</div><div class="entry-total" aria-live="polite"><strong>${count}</strong><span>${unitFor(m)}</span></div></div>${repetitionControls(m,i,s)}</section>`;
 }
 let trainingDockObserver=null;
 function syncTrainingDock(){
  if(typeof ResizeObserver==='undefined')return;
  trainingDockObserver?.disconnect();const dock=document.querySelector('.training-input-dock');
- const update=()=>document.documentElement.style.setProperty('--training-dock-space',dock?Math.ceil(dock.getBoundingClientRect().height+20)+'px':'0px');update();
+ const update=()=>document.documentElement.style.setProperty('--training-dock-space',dock?'0px':'0px');update();
  if(dock){trainingDockObserver=new ResizeObserver(update);trainingDockObserver.observe(dock);}
 }
 function requestWorkoutSave(early){
