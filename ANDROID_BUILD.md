@@ -1,14 +1,14 @@
-# Daily Reps — Android-build en upload
+# Done in 20 — Android-build en upload
 
 De zelfstandige Android-app staat in `android/`. De webbestanden zitten in het pakket; er is geen externe website nodig om een training te openen. De Android-versie gebruikt Google Play voor updates en registreert geen service worker. De webversie op GitHub Pages blijft zijn eigen updater gebruiken.
 
 ## Identiteit
 
-- Naam: **Daily Reps**.
+- Naam: **Done in 20**.
 - Productie application ID: **`nl.frapcoder.workout`**.
 - Huidige versie: **1.2.0**, `versionCode` **8**.
 - Android: minimaal 7.0 / API 24; target en compile API **36**.
-- Test-APK: **`nl.frapcoder.workout.debug`**, label **Daily Reps Test**. Deze testapp staat apart van de Play Store-app.
+- Test-APK: **`nl.frapcoder.workout.debug`**, label **Done in 20 Test**. Deze testapp staat apart van de Play Store-app.
 
 De productie application ID blijft na de eerste Play-upload gelijk. Gebruik voor iedere volgende upload een hoger versionCode.
 

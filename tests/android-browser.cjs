@@ -14,6 +14,11 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   assert(!/browser/i.test(await page.locator('footer').textContent()));
   await page.locator('[data-action="about-app"]').click();
   assert(!/GitHub|browser|back.?up/i.test(await page.locator('#modal').textContent()));
+  await page.locator('#modal [data-action="privacy"]').click();
+  assert.equal(await page.locator('#modal h2').textContent(),'Privacyverklaring');
+  assert.equal(await page.locator('#modal [lang=nl].privacy-notice').count(),1);
+  assert.equal(await page.locator('#modal a[href^="http"]').count(),0);
+  assert.equal(ctx.pages().length,1);
   await page.locator('#modal [data-action="close"]').click();
   await page.locator('.setup-actions .primary').click();
   await page.locator('.extra-equipment summary').click();

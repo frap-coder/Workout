@@ -15,7 +15,7 @@ const {harness}=require('./release.cjs');
  assert(/kettlebells.*terugzakken.*schouders/i.test(actual('doublekb-thruster')),'lower weights to shoulders before next squat');
  assert(/romp|onderrug/.test(actual('wheel')),'trunk means torso');
  assert(/gewicht.*(achter.*hoofd|hoofd)/.test(actual('lib-dumbbell-pullover-on-floor')),'pullover moves weight, not head');
- assert.equal(h.run('translateText("About Daily Reps")'),'Over Daily Reps','brand name never translated');
+ assert.equal(h.run('translateText("About Done in 20")'),'Over Done in 20','brand name never translated');
  assert.equal(h.run('translateText("New or returning")'),'Beginner of herstarter');
  assert.equal(h.run('translateText("Overtime")'),'Extra tijd');
  assert.equal(h.run('translateText(translateText(MUSCLE_GROUPS.squat))'),h.run('translateText(MUSCLE_GROUPS.squat)'),'Dutch conjunction en must not become locale code nl');

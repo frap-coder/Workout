@@ -2,6 +2,14 @@
 // Translate presentation only: movement IDs, stored names, equipment values and logs remain canonical.
 const APP_LANGUAGES={en:'English',nl:'Nederlands',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano'};
 const LANGUAGE_LOCALES={en:'en-GB',nl:'nl-NL',de:'de-DE',es:'es-ES',fr:'fr-FR',it:'it-IT'};
+const BRAND_COPY={
+ en:['About Done in 20','WELCOME TO DONE IN 20'],
+ nl:['Over Done in 20','WELKOM BIJ DONE IN 20'],
+ de:['Über Done in 20','WILLKOMMEN BEI DONE IN 20'],
+ es:['Acerca de Done in 20','TE DAMOS LA BIENVENIDA A DONE IN 20'],
+ fr:['À propos de Done in 20','BIENVENUE SUR DONE IN 20'],
+ it:['Informazioni su Done in 20','BENVENUTO IN DONE IN 20']
+};
 const LANGUAGE_KEY='daily-reps-language';
 let rememberedLanguage='en';try{const saved=localStorage.getItem(LANGUAGE_KEY);if(Object.hasOwn(APP_LANGUAGES,saved))rememberedLanguage=saved;}catch{}
 const fitnessFamilyLabels=new Set(Object.values(MOVEMENT_FAMILIES).map(f=>f.label));
@@ -16,10 +24,14 @@ function localizedText(value){return `<span data-no-i18n>${esc(value)}</span>`;}
 function targetCaption(m){return translateText(m?.reps||'');}
 function translateText(value){
  const text=String(value??''),pack=translationPack();if(currentLanguage()==='en'||!text.trim())return text;
- const trimmed=text.trim();if(fitnessFamilyLabels.has(trimmed)||['en','nl','de','es','fr','it','Daily Reps'].includes(trimmed))return text;
+ const trimmed=text.trim();
+ if(/done in 20/i.test(trimmed)){
+  const [about,welcome]=BRAND_COPY[currentLanguage()];
+  return text.replace('About Done in 20',about).replace('WELCOME TO DONE IN 20',welcome);
+ }if(fitnessFamilyLabels.has(trimmed)||['en','nl','de','es','fr','it','Done in 20'].includes(trimmed))return text;
  const perSide=trimmed.match(/^(\d+(?:[–—-]\d+)?)\s*(sec)?\s*\/\s*side$/i);if(perSide)return text.replace(trimmed,message(perSide[2]?'{count} sec per side':'{count} per side',{count:perSide[1]}));
  if(Object.prototype.hasOwnProperty.call(pack,trimmed))return text.replace(trimmed,pack[trimmed]);
- const lang=currentLanguage();if(!phraseMatchers[lang]){const keys=Object.keys(pack).filter(k=>/[A-Za-z]/.test(k)&&k.length>1&&!['en','nl','de','es','fr','it','Daily Reps'].includes(k)&&!fitnessFamilyLabels.has(k)).sort((a,b)=>b.length-a.length).map(k=>(/^[\p{L}\p{N}_]/u.test(k)?'(?<![\\p{L}\\p{N}_])':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/[\p{L}\p{N}_]$/u.test(k)?'(?![\\p{L}\\p{N}_])':''));phraseMatchers[lang]=new RegExp(keys.join('|'),'gu');}
+ const lang=currentLanguage();if(!phraseMatchers[lang]){const keys=Object.keys(pack).filter(k=>/[A-Za-z]/.test(k)&&k.length>1&&!['en','nl','de','es','fr','it','Done in 20'].includes(k)&&!fitnessFamilyLabels.has(k)).sort((a,b)=>b.length-a.length).map(k=>(/^[\p{L}\p{N}_]/u.test(k)?'(?<![\\p{L}\\p{N}_])':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/[\p{L}\p{N}_]$/u.test(k)?'(?![\\p{L}\\p{N}_])':''));phraseMatchers[lang]=new RegExp(keys.join('|'),'gu');}
  return text.replace(phraseMatchers[lang],word=>pack[word]??word);
 }
 function translateDOM(root=document.body){
@@ -35,7 +47,7 @@ function translateDOM(root=document.body){
   if(el.hasAttribute('data-search')){const value=el.getAttribute('data-search');let base=searchSources.get(el);if(!base){base=el.getAttribute('data-search-source')||value;searchSources.set(el,base);}const translated=translateText(base);el.setAttribute('data-search',norm(base+' '+translated));}
  }
  if(document.documentElement)document.documentElement.lang=currentLanguage();
- document.title=translateText('Daily Reps — 20-minute workouts');
+ document.title='Done in 20';
  const description=document.querySelector('meta[name="description"]');if(description)description.setAttribute('content',translateText('20-minute circuits with equipment filters, rep tracking and rolling or fixed schedules.'));
 }
 function chooseLanguage(code){
@@ -48,7 +60,7 @@ function chooseLanguage(code){
  translateDOM();return Promise.resolve();
 }
 function languageSelector(){return `<section class="section language-settings"><h2>Language</h2><label for="app-language">App language</label><select id="app-language" data-language-selector data-no-i18n>${Object.entries(APP_LANGUAGES).map(([code,label])=>`<option value="${code}" ${currentLanguage()===code?'selected':''}>${label}</option>`).join('')}</select></section>`;}
-function languageSetup(){return `<section class="onboarding language-setup"><div class="setup-heading"><span class="eyebrow">WELCOME TO DAILY REPS · 1 / 6</span><h1>Choose your language</h1><p class="muted">You can change this later in Settings.</p></div><section class="section"><div class="language-choices" role="group" aria-label="App language">${Object.entries(APP_LANGUAGES).map(([code,label])=>`<button data-action="choose-language" data-code="${code}" data-no-i18n aria-pressed="${currentLanguage()===code}" class="${currentLanguage()===code?'selected':''}">${label}</button>`).join('')}</div><button class="primary" data-action="language-continue">Continue</button></section></section>`;}
+function languageSetup(){return `<section class="onboarding language-setup"><div class="setup-heading"><span class="eyebrow">WELCOME TO DONE IN 20 · 1 / 6</span><h1>Choose your language</h1><p class="muted">You can change this later in Settings.</p></div><section class="section"><div class="language-choices" role="group" aria-label="App language">${Object.entries(APP_LANGUAGES).map(([code,label])=>`<button data-action="choose-language" data-code="${code}" data-no-i18n aria-pressed="${currentLanguage()===code}" class="${currentLanguage()===code?'selected':''}">${label}</button>`).join('')}</div><button class="primary" data-action="language-continue">Continue</button></section></section>`;}
 document.addEventListener('change',async e=>{if(e.target.matches?.('[data-language-selector]')){e.target.disabled=true;try{await chooseLanguage(e.target.value);}catch{toast('Could not load this language. Please try again.');}render();}});
 document.addEventListener('click',async e=>{
  const b=e.target.closest?.('[data-action]');if(!b||b.disabled)return;

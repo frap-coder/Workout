@@ -16,9 +16,9 @@ function validateRoundData(record,session=false){
  for(const id of set.logIds){const log=logs.get(id);if(typeof id!=='string'||!log||used.has(id)||log.slot!==set.slot||log.name!==set.name||log.amount<=0)throw Error('Invalid completed-set log reference.');used.add(id);}}
 }
 function validateState(value){
- if(!value||!Array.isArray(value.profiles)||!value.profiles.length||value.profiles.length>100||typeof value.active!=='string')throw Error('Not a Daily Reps backup.');
+ if(!value||!Array.isArray(value.profiles)||!value.profiles.length||value.profiles.length>100||typeof value.active!=='string')throw Error('Not a Done in 20 backup.');
  if(value.schemaVersion!=null&&(!Number.isInteger(value.schemaVersion)||value.schemaVersion<1))throw Error('Invalid backup version.');
- if(value.schemaVersion>DATA_VERSION)throw Error('This backup needs a newer version of Daily Reps.');
+ if(value.schemaVersion>DATA_VERSION)throw Error('This backup needs a newer version of Done in 20.');
  if(value.language!=null&&!['en','nl','de','es','fr','it'].includes(value.language))throw Error('Invalid app language.');
  const ids=new Set();
  for(const p of value.profiles){
@@ -103,14 +103,14 @@ async function recoverStorage(){
 function backupPayload(){return {app:'daily-reps',formatVersion:1,exportedAt:new Date().toISOString(),state:JSON.parse(JSON.stringify(state))};}
 async function exportBackup(){
  if(isNativeApp()){
-  try{const result=await callNative('saveBackup',{filename:`daily-reps-backup-${localDate()}.json`,data:JSON.stringify(backupPayload(),null,2)});if(result.saved){profile().lastExportAt=Date.now();persist();toast('Backup saved.');}}
+  try{const result=await callNative('saveBackup',{filename:`done-in-20-backup-${localDate()}.json`,data:JSON.stringify(backupPayload(),null,2)});if(result.saved){profile().lastExportAt=Date.now();persist();toast('Backup saved.');}}
   catch{toast('Could not save the backup. Try again.');}return;
  }
- const url=URL.createObjectURL(new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`daily-reps-backup-${localDate()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);profile().lastExportAt=Date.now();persist();toast('Backup downloaded. Keep it somewhere safe.');
+ const url=URL.createObjectURL(new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`done-in-20-backup-${localDate()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);profile().lastExportAt=Date.now();persist();toast('Backup downloaded. Keep it somewhere safe.');
 }
 function decodeBackup(raw){
  if(raw.length>25*1024*1024)throw Error('Backup is too large (25 MB maximum).');
- const file=parseSafeJSON(raw);if(file.app!=='daily-reps'||file.formatVersion!==1)throw Error('Choose a Daily Reps JSON backup.');
+ const file=parseSafeJSON(raw);if(!['daily-reps','done-in-20'].includes(file.app)||file.formatVersion!==1)throw Error('Choose a Done in 20 JSON backup.');
  const next=migrateState(validateState(file.state));pendingRestoreExportAt=Date.parse(file.exportedAt);return next;
 }
 async function previewImport(file){

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Daily Reps",
-  "short_name": "Daily Reps",
+  "name": "Done in 20",
+  "short_name": "Done in 20",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

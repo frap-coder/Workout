@@ -152,3 +152,47 @@ body:has(.training-input-dock) #toast{bottom:calc(var(--training-dock-space,180p
 .workout-compact-list>li>.examples-link{min-height:48px}.training-input-dock .rep-controls button:not(.undo-reps){font-size:18px}.training-input-dock .rep-value{position:relative;padding-left:9px}.training-input-dock .rep-plus{position:absolute;left:0;top:0;font-size:10px}
 .focus-mode nav{display:flex}.focus-mode nav button{flex:1}.focus-mode{padding-bottom:100px}
 .workout-compact-list>li>.examples-link{font-size:12px}
+
+/* Done in 20 */
+header .logo { background:none; box-shadow:none; color:var(--mint); flex:none }
+header .logo svg { display:block; width:100%; height:100% }
+header .brand { letter-spacing:-.04em; white-space:nowrap }
+#launch {
+  position:fixed; inset:0; z-index:10000; overflow:hidden;
+  display:grid; place-items:center; isolation:isolate;
+  background:radial-gradient(ellipse at 68% 47%, #10283a 0%, transparent 52%),
+             radial-gradient(ellipse at 28% 50%, #122344 0%, transparent 58%), var(--bg);
+  user-select:none; -webkit-user-select:none;
+}
+#launch::before {
+  content:""; position:absolute; width:115vmin; aspect-ratio:1; border-radius:50%;
+  border:1px solid #7dafff0d; box-shadow:0 0 0 10vmin #7dafff03,0 0 0 22vmin #7dafff03;
+  z-index:-1;
+}
+.wordmark {
+  display:flex; align-items:center; gap:.21em; white-space:nowrap;
+  font-size:min(14.5vw,25vh,6.6rem); font-weight:800; letter-spacing:-.068em;
+  line-height:1; color:#f6faff;
+  animation:wordmark-in 360ms cubic-bezier(.22,.74,.28,1) both;
+}
+.dial {
+  position:relative; display:grid; place-items:center; width:1.75em; height:1.75em;
+  padding-right:.07em; font-variant-numeric:tabular-nums; color:var(--mint);
+}
+.dial svg { position:absolute; inset:0; width:100%; height:100% }
+.sweep { animation:dial-in 820ms cubic-bezier(.32,.02,.14,1) both }
+#launch.ready { animation:launch-out 240ms 1030ms ease-in-out forwards }
+@keyframes wordmark-in { from {opacity:0;transform:translateY(.12em)} }
+@keyframes dial-in { from {stroke-dashoffset:82} to {stroke-dashoffset:0} }
+@keyframes launch-out { to {opacity:0;visibility:hidden} }
+@media (prefers-reduced-motion:reduce) {
+  .wordmark, .sweep { animation:none }
+  #launch.ready { animation-duration:1ms; animation-delay:530ms }
+}
+
+.privacy-notice p {line-height:1.55}
+.privacy-notice h2 {overflow-wrap:anywhere}
+.privacy-notice a {color:var(--mint); overflow-wrap:anywhere}
+#modal:has(.privacy-notice) {max-height:85dvh;overflow-y:auto}
+header .brand { white-space:normal }
+header .brand > span { white-space:nowrap }

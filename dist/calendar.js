@@ -19,3 +19,17 @@ function showCalendarDate(value){const sessions=profile().history.filter(h=>h.da
 document.addEventListener('click',e=>{const button=e.target.closest('[data-calendar]');if(!button||button.disabled)return;const action=button.dataset.calendar;if(action==='date'){showCalendarDate(button.dataset.date);return;}if(action==='toggle')calendarOpen=!calendarOpen;if(action==='previous')calendarOffset--;if(action==='next')calendarOffset++;if(action==='today')calendarOffset=0;render();});
 async function boot(){await recoverStorage();if(typeof ensureLocale==='function')await ensureLocale(currentLanguage()).catch(()=>{});if(hasActive())beginRoundTracking(activeSession());ensureScheduleMode();persist();day=hasActive()?activeSession().day:defaultWorkoutIndex();if(profile().onboardingComplete===false&&!hasActive()){setupDraft=draftForProfile();tab='Setup';}focusMode=hasActive()&&profile().preferences?.compact!==false;render();syncSessionRuntime();initOffline();setInterval(tick,250);if(storageRecovered)toast('Your local data was recovered from a safety copy. Export a backup in Settings.');}
 const bootReady=boot();
+
+const launch=document.getElementById('launch');
+if(launch){
+ const dismiss=()=>launch.remove();
+ launch.addEventListener('animationend',event=>{
+  if(event.target===launch) dismiss();
+ });
+ launch.addEventListener('click',dismiss);
+ document.addEventListener('keydown',dismiss,{once:true});
+ bootReady.then(()=>{
+  if(hasActive() || document.hidden) dismiss();
+  else launch.classList.add('ready');
+ },dismiss);
+}

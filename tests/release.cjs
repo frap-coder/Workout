@@ -5,12 +5,34 @@ function harness(seed={},extras={}){
  class Clock extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
  const node=()=>({innerHTML:'',textContent:'',style:{setProperty(){}},dataset:{},open:false,setAttribute(){},addEventListener(){},classList:{add(){},remove(){}},showModal(){this.open=true},close(){this.open=false}});
  const document={hidden:false,querySelector:s=>{if(!nodes.has(s))nodes.set(s,node());return nodes.get(s)},getElementById:s=>nodes.get('#'+s),addEventListener:(event,fn)=>(events[event]??=[]).push(fn),body:node()};
+ const splash=node();splash.classList.add=cls=>splash.phase=cls;splash.remove=()=>splash.phase='gone';nodes.set('#launch',splash);
  const context={crypto:require('crypto').webcrypto,Date:Clock,console,setTimeout:()=>1,clearTimeout(){},setInterval(){},localStorage:{getItem:k=>data[k]||null,setItem:(k,v)=>data[k]=v,removeItem:k=>delete data[k]},document,window:{addEventListener(){}},navigator:{onLine:true},Blob,URL,location:{reload(){}},Promise,...extras};vm.createContext(context);
- for(const name of ['storage','data','rounds','app','sound','guides','platform','training','setup','locales','families','exclusions','i18n','calendar'])vm.runInContext(fs.readFileSync(path.join(root,name+'.js'),'utf8'),context,{filename:name+'.js'});
+ for(const name of ['storage','data','rounds','app','sound','guides','platform','training','setup','locales','families','exclusions','privacy','i18n','calendar'])vm.runInContext(fs.readFileSync(path.join(root,name+'.js'),'utf8'),context,{filename:name+'.js'});
  const run=s=>vm.runInContext(s,context);return {context,run,data,nodes,events,advance:ms=>now+=ms};
 }
 if(require.main===module)(async()=>{
  const h=harness();await h.run('bootReady');const {run}=h;
+ assert.equal(h.nodes.get('#launch').phase,'ready');
+ const titles=['Privacy policy','Privacyverklaring','Datenschutzerklärung','Política de privacidad','Politique de confidentialité','Informativa sulla privacy'];
+ for(const native of [true,false]){
+  const t=harness({},native?{Capacitor:{isNativePlatform:()=>true}}:{});
+  await t.run('bootReady');
+  for(const [index,code] of ['en','nl','de','es','fr','it'].entries()){
+   t.context.code=code;await t.run('chooseLanguage(code)');
+   assert(t.run('settings()').includes(titles[index]));
+   t.run('showAboutApp()');
+   const about=t.nodes.get('#modal').innerHTML;
+   assert(about.includes('Done in 20') && about.includes(titles[index]));
+   assert(!/https?:|github.com|github.io/.test(about));
+   t.run('showPrivacy()');
+   const notice=t.nodes.get('#modal').innerHTML;
+   assert(notice.includes('lang="'+code+'"') && notice.includes(titles[index]));
+   assert.equal(titles.filter(title=>notice.includes(title)).length,1);
+   assert(!/https?:|github.com|github.io/.test(notice));
+   assert(t.run('translateText("WELCOME TO DONE IN 20")').endsWith('DONE IN 20'));
+  }
+ }
+
  run('profile().equipment=EQUIPMENT.slice();delete profile().experience;profile().onboardingComplete=true;tab="Workout"');
  assert.equal(run('state.schemaVersion'),4);assert.equal(run('profile().mode'),'rotation');
  for(let d=0;d<3;d++){
@@ -26,7 +48,7 @@ if(require.main===module)(async()=>{
  run("saveLoad(0,'30');addReps(0,5)");assert.equal(run('activeSession().repEntries.length'),2);assert(run('activeSession().echoInvalid'));assert.equal(run('countTotal(repEntries(activeSession()))'),15);
  run('undoReps(0)');assert.equal(run('activeSession().repEntries[1].count'),0);assert.equal(run('activeSession().repEntries[0].count'),10);
  const before=run('currentCircuit()[0].main.name');run('swapExercise(0,0);addReps(0,5)');assert.notEqual(run('currentCircuit()[0].main.name'),before);assert.equal(run('countTotal(repEntries(activeSession()))'),15);
- const snapshot=JSON.parse(h.data['daily-reps-engine-v2']);const reloaded=harness({'daily-reps-engine-v2':JSON.stringify(snapshot)});await reloaded.run('bootReady');assert.equal(reloaded.run('countTotal(repEntries(activeSession()))'),15);assert.equal(reloaded.run('activeSession().circuit[0].main.name'),run('activeSession().circuit[0].main.name'));
+ const snapshot=JSON.parse(h.data['daily-reps-engine-v2']);const reloaded=harness({'daily-reps-engine-v2':JSON.stringify(snapshot)});await reloaded.run('bootReady');assert.equal(reloaded.nodes.get('#launch').phase,'gone');assert.equal(reloaded.run('countTotal(repEntries(activeSession()))'),15);assert.equal(reloaded.run('activeSession().circuit[0].main.name'),run('activeSession().circuit[0].main.name'));
  h.advance(1200001);run('tick();tick()');assert.equal(run('profile().history.length'),0);assert(run('activeSession().overtime'));run('finish(activeSession())');assert.equal(run('profile().history.length'),1);assert.equal(run('profile().rotationIndex'),1);assert.equal(run('profile().history[0].repEntries.find(e=>e.weightKg===24).count'),10);
  const history=run('JSON.stringify(profile().history)');run('migrateState(state)');assert.equal(run('JSON.stringify(profile().history)'),history);
  run('day=1;start()');h.advance(10000);run('start()');assert(run('!activeSession().running'));assert.equal(run('remaining()'),1190000);assert.equal(run('nextWorkoutIndex()'),1);run('start()');h.advance(1190001);run('tick()');assert.equal(run('nextWorkoutIndex()'),1);run('finish(activeSession())');assert.equal(run('nextWorkoutIndex()'),2);

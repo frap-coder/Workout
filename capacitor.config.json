@@ -1,6 +1,6 @@
 {
   "appId": "nl.frapcoder.workout",
-  "appName": "Daily Reps",
+  "appName": "Done in 20",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
