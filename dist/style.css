@@ -195,4 +195,15 @@ header .brand { letter-spacing:-.04em; white-space:nowrap }
 .privacy-notice a {color:var(--mint); overflow-wrap:anywhere}
 #modal:has(.privacy-notice) {max-height:85dvh;overflow-y:auto}
 header .brand { white-space:normal }
-header .brand > span { white-space:nowrap }
+header .brand > span { white-space:normal;overflow-wrap:anywhere }
+button.text-button[data-action="privacy"],
+.privacy-notice {
+  display:block;
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  hyphens:auto;
+  text-align:left;
+}
+button.text-button[data-action="privacy"] { min-height:44px;line-height:1.35; }
