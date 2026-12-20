@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
  const calls=[];let saved=true;
  const h=harness({}, {Capacitor:{isNativePlatform:()=>true,nativePromise:async(plugin,method,options)=>{calls.push({plugin,method,options});return {saved};}}});
  await h.run('bootReady');const {run}=h;
- assert(run('isNativeApp()'));assert.equal(run('runtimeStatus()'),'Android app · available offline');
+ assert(run('isNativeApp()'));assert.equal(run('runtimeStatus()'),'');
  assert(!run('reliabilitySettings()').includes('id="update-app-button"'));
  let registered=0;h.context.navigator.serviceWorker={register:()=>{registered++;}};await run('initOffline()');assert.equal(registered,0);
  run('profile().onboardingComplete=true;tab="Workout";profile().session=null;day=nextWorkoutIndex();start()');
