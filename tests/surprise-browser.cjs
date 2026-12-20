@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   await page.getByRole('button',{name:'Geen gelijk paar',exact:true}).click();assert.equal(await page.evaluate(()=>setupDraft.kettlebellCount),1);
   await page.evaluate(()=>{const p=profile();p.equipment=['Bodyweight','Dumbbells','Kettlebells'];p.kettlebellCount=1;p.experience='beginner';p.schedule=[{type:'Full Body',custom:null}];p.mode='rotation';p.rotationIndex=0;p.history=[];p.session=null;p.workoutOverrides=null;setupDraft=null;day=0;tab='Workout';persist();render();});
   const names=await page.evaluate(()=>currentCircuit().map(r=>r.main.name)),saved=await page.evaluate(()=>JSON.stringify(profile().schedule));
-  assert.equal(await page.getByRole('link',{name:'Instructievideo',exact:true}).count(),5);assert.equal(searches,0);
+  assert.equal(await page.getByRole('link',{name:'Video',exact:true}).count(),5);assert.equal(searches,0);
   await page.getByRole('button',{name:'Verras me',exact:true}).click();const surprised=await page.evaluate(()=>currentCircuit().map(r=>r.main.name));assert.notDeepEqual(surprised,names);assert.equal(await page.evaluate(()=>JSON.stringify(profile().schedule)),saved);
   assert(await page.evaluate(()=>currentCircuit().every(r=>allowed(r.main)&&techniqueLevel(r.main)<=2)));
   await page.getByRole('button',{name:'Vorige selectie',exact:true}).click();assert.deepEqual(await page.evaluate(()=>currentCircuit().map(r=>r.main.name)),names);

@@ -32,7 +32,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   assert(!/hoofdbeweging/i.test(await page.locator('.experience-options').textContent()));
   await page.locator('.setup-actions .primary').click();
   await page.locator('[data-setup="apply"]').click();await page.locator('.compact-exercise').first().waitFor();
-  await page.waitForFunction(()=>document.querySelector('#runtime-status')?.textContent==='Android-app · offline beschikbaar');
+  await page.waitForFunction(()=>document.querySelector('#runtime-status')?.hidden===true && document.querySelector('#runtime-status').textContent==='');
   assert.equal(await page.evaluate(async()=>(await navigator.serviceWorker.getRegistrations()).length),0);
   await page.locator('.workout-compact-list > li > .examples-link').first().click();
   await page.waitForFunction(()=>nativeCalls.some(c=>c.method==='openExternal'));
