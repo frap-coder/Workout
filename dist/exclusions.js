@@ -20,7 +20,7 @@ function browseExclusions(context,p){
   const count=moves.filter(m=>p.bans.includes('move:'+m.id)).length;
   return `<details data-browse-group="${id}" data-context="${context}" ${openExclusionGroups[context].has(id)?'open':''}>
    <summary><span>${esc(label)}</span> <small class="muted" data-no-i18n>${moves.length}${count?' · ✓ '+count:''}</small></summary>
-   <div class="exclusion-results">${moves.map(m=>{
+   <div class="exclusion-options" style="display:grid;gap:6px;margin-top:8px">${moves.map(m=>{
     const chosen=p.bans.includes('move:'+m.id);
     return `<button type="button" class="exclusion-result" data-exclusion="move:${esc(m.id)}" data-context="${context}" aria-pressed="${chosen}" ${hasActive()?'disabled':''}><span><strong data-no-i18n>${esc(m.name)}</strong></span><span>${chosen?'✓':'+'}</span></button>`;
    }).join('')}</div></details>`;
