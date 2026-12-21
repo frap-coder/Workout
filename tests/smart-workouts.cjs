@@ -5,11 +5,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{harness}=requi
  // Exercise functions, equipment and unique slots hold across real setup combinations.
  for(const experience of ['beginner','intermediate','advanced'])for(const equipment of [['Bodyweight'],['Bodyweight','Dumbbells'],['Bodyweight','Kettlebells'],['Bodyweight','Resistance Bands','Band Anchor'],run('EQUIPMENT.slice()')]){
   h.context.exp=experience;h.context.eq=equipment;run('profile().experience=exp;profile().equipment=eq');
-  for(let d=0;d<4;d++){h.context.d=d;assert(run('circuit(d).every(r=>r.main&&allowed(r.main))'));assert.equal(run('new Set(circuit(d).map(r=>r.main.name)).size'),5);assert(run('circuit(d).every((r,i)=>r.main.group===MOVES[PRESETS[profile().schedule[d].type][i][0]].group)'));}
-  if(equipment.includes('Dumbbells')||equipment.includes('Kettlebells')){assert(run('circuit(1)[0].main.pattern==="row"'));assert(run('circuit(0)[0].main.loadDependent'));}
+  for(let d=0;d<4;d++){h.context.d=d;assert(run('circuit(d).every(r=>r.main&&allowed(r.main))'));assert.equal(run('new Set(circuit(d).map(r=>r.main.name)).size'),5);assert(run('circuit(d).every((r,i)=>r.main.group===(profile().schedule[d].type==="Pull"?["back","core","back","biceps","back"][i]:MOVES[PRESETS[profile().schedule[d].type][i][0]].group))'));}
+  if(equipment.includes('Dumbbells')||equipment.includes('Kettlebells')){assert(run('circuit(1).filter(r=>r.main.pattern==="row").length===1'));assert(run('circuit(0)[0].main.loadDependent'));}
   if(experience==='beginner')assert(run('circuit(3).every(r=>techniqueLevel(r.main)<=2)'));
  }
- run('profile().equipment=EQUIPMENT.slice();profile().experience="beginner";day=0');assert.equal(run('circuit(0)[2].main.pattern'),'chest fly');assert.equal(run('circuit(1)[4].main.id'),'deadbug');
+ run('profile().equipment=EQUIPMENT.slice();profile().experience="beginner";day=0');assert.equal(run('circuit(0)[2].main.pattern'),'chest fly');assert.equal(run('circuit(1)[1].main.id'),'deadbug');
  for(const pair of [['split','new-bulgarian'],['thruster','doublekb-thruster'],['lib-band-pull-through','lib-cable-pull-through'],['lib-band-pallof-press','lib-cable-pallof-press'],['triceps','kbtri']]){
   h.context.a=pair[0];h.context.b=pair[1];assert(run('!!MOVES[a]&&!!MOVES[b]'));assert(run('movementFamily(MOVES[a])[0]===movementFamily(MOVES[b])[0]'));
  }

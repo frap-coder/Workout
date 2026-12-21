@@ -11,7 +11,13 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
    assert.equal(new Set(names).size,5);
    assert(run('circuit().every(r=>allowed(r.main))'));
    if(equipment.includes('Dumbbells')||equipment.includes('Kettlebells')){
-    if(type==='Pull')assert.equal(rows[0].main.pattern,'row');
+    if(type==='Pull'){
+     assert.equal(rows[1].main.group,'core');
+     assert.equal(rows[3].main.group,'biceps');
+     assert.equal(rows.filter(r=>r.main.pattern==='row').length,1);
+     assert.equal(rows[run("pullRole(circuit()[0].main)==='vertical pull'")?2:0].main.pattern,'row');
+     assert(run("surpriseRows(circuit(),profile(),null,()=>.5).every((r,i)=>pullRole(r.main)===pullRole(circuit()[i].main))"));
+    }
     if(type==='Full Body')assert.equal(rows[2].main.pattern,'row');
    }
    if(experience==='beginner')assert(run('circuit().every(r=>techniqueLevel(r.main)<=2)'));

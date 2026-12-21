@@ -5,13 +5,32 @@ function renderChoiceFamilies(choices,renderRow){return groupedChoices(choices).
 function movementFunction(m){if(!m)return '';const family=movementFamily(m)[0],variantId=m.id||Object.values(MOVES).find(x=>x.name===m.name)?.id||'';if(['floor-press','chest-press','pushup'].includes(family)&&moveGroup(m)==='press')return 'horizontal press';if(['pulldown'].includes(family)||m.pattern==='vertical pull')return 'vertical pull';if(family==='plank'){if(/copenhagen/.test(variantId))return 'copenhagen hold';if(/hip-abduction|sidelift/.test(variantId))return 'side plank abduction';if(/side-plank/.test(variantId))return 'side plank';if(/shoulder-taps/.test(variantId))return 'plank shoulder taps';if(/step-outs/.test(variantId))return 'plank step-outs';if(/bear-plank/.test(variantId))return 'bear plank';return 'front plank';}if(family==='hollow')return /rocks/.test(variantId)?'hollow rocks':'hollow hold';return family;}
 function sameMovement(a,b){return !!a&&!!b&&moveGroup(a)===moveGroup(b)&&movementFunction(a)===movementFunction(b);}
 function techniqueLevel(m){return MOVES[m?.id]?.skillLevel||Object.values(MOVES).find(x=>x.name===m?.name)?.skillLevel||2;}
+// Classify the movement actually chosen, including equipment substitutions.
+function pullRole(m){
+ if(moveGroup(m)!=='back')return null;
+ const fn=movementFunction(m);
+ if(fn==='row'||fn==='vertical pull'||fn==='pullover')return fn;
+ if(fn==='face-pull'||m.id==='pullapart'||m.id==='pronet')return 'rear';
+ return m.pattern==='scapular control'?'control':null;
+}
+const pullLabels={
+ row:['Horizontal pull','Horizontaal trekken','Horizontales Ziehen','Tirón horizontal','Tirage horizontal','Trazione orizzontale'],
+ 'vertical pull':['Vertical pull','Verticaal trekken','Vertikales Ziehen','Tirón vertical','Tirage vertical','Trazione verticale'],
+ pullover:['Straight-arm pull','Trekken met gestrekte armen','Ziehen mit gestreckten Armen','Tirón con brazos rectos','Tirage bras tendus','Trazione a braccia tese'],
+ rear:['Rear delts','Achterste schouders','Hintere Schulter','Deltoides posterior','Arrière des épaules','Deltoidi posteriori'],
+ control:['Scapular control','Schouderbladcontrole','Schulterblattkontrolle','Control escapular','Contrôle scapulaire','Controllo scapolare']
+};
+function pullLabel(m){
+ const labels=pullLabels[pullRole(m)];
+ return labels?.[['en','nl','de','es','fr','it'].indexOf(currentLanguage())]||labels?.[0];
+}
 function plannedCircuit(d,p){
  const plan=p.schedule[d];if(!plan||plan.type==='Rest')return [];const used=new Set(),families=[];
  // History makes the next selection different while previews/reloads stay stable.
  // Only comparable workouts affect the rotation; saved custom routines keep priority.
  const lastUsed=new Map();let occurrence=0;
  for(const h of p.history||[])if(h.type===plan.type){occurrence++;for(const e of h.repEntries||[])lastUsed.set(e.name,occurrence);}
- return PRESETS[plan.type].map((ids,i)=>{
+ const rows=PRESETS[plan.type].map((ids,i)=>{
   const custom=plan.custom?.[i],group=moveGroup(custom?.main)||MOVES[ids[0]].group;
   if(!custom&&group==='core'&&p.experience==='beginner')ids=['deadbug','plank','birddog'];
   const base=ids.map(id=>MOVES[id]).filter(Boolean),preferred=new Set(base.map(m=>movementFunction(m)));
@@ -24,6 +43,11 @@ function plannedCircuit(d,p){
    // rather than rotating to a back-control drill simply because it is unused).
    const primary=movementFunction(base[0]);
    if(candidates.some(m=>movementFunction(m)===primary)){preferred.clear();preferred.add(primary);}
+   if(plan.type==='Pull'&&group==='back'){
+    const roles=[['row','control','rear'],['vertical pull','pullover','control','rear'],['rear','control','pullover']][i];
+    const role=roles?.find(key=>candidates.some(m=>pullRole(m)===key));
+    if(role)candidates=candidates.filter(m=>pullRole(m)===role);
+   }
    // Rotate core work through regular trunk work, farmer, suitcase and marches.
    // Filters still win, and saved custom circuits bypass this automatic choice.
    const coreFamily=[null,'farmer','suitcase','march'][occurrence%4];
@@ -46,6 +70,10 @@ function plannedCircuit(d,p){
   const main=candidates[0];if(main){used.add(main.name);families.push(movementFunction(main));}
   const alt=candidates.find(m=>m.name!==main?.name&&sameMovement(main,m));return {main:main?clone(reviewedMovement(main)):null,alt:alt?clone(reviewedMovement(alt)):null};
  });
+ // Preserve saved circuits and keep the lighter shoulder work between curls and the next round.
+ if(plan.type!=='Pull'||plan.custom?.some(Boolean))return rows;
+ const vertical=pullRole(rows[1].main)==='vertical pull';
+ return [vertical?1:0,4,vertical?0:1,3,2].map(i=>rows[i]);
 }
 function workoutDistribution(rows=currentCircuit()){const counts=new Map();for(const r of rows)if(r.main){const label=groupLabel(r.main);counts.set(label,(counts.get(label)||0)+1);}return [...counts].map(([group,count])=>message('{count} × {group}',{count,group:translateText(group)})).join(' · ');}
 function pullingLimit(rows=currentCircuit()){return rows.some(r=>moveGroup(r.main)==='back')&&!rows.some(r=>['row','vertical pull'].includes(movementFunction(r.main)))?'Without rowing or pulling equipment, these back exercises mainly train control; they do not replace loaded rows or pulldowns.':'';}
@@ -62,7 +90,13 @@ function surpriseRows(rows,p=profile(),slot=null,rng=Math.random){
   if(slot!==null&&i!==slot)continue;
   const current=rows[i].main;if(!current)continue;
   const occupied=new Set(next.filter((_,n)=>n!==i).map(r=>r.main?.name));
-  const candidates=Object.values(MOVES).filter(m=>!m.retired&&!m.libraryAlias&&m.group===moveGroup(current)&&allowed(m,p)&&techniqueLevel(m)<=cap&&(p.experience!=='beginner'||m.loadDependent||m.challenge<=2)&&!occupied.has(m.name)&&m.name!==current.name);
+  let candidates=Object.values(MOVES).filter(m=>!m.retired&&!m.libraryAlias&&m.group===moveGroup(current)&&allowed(m,p)&&techniqueLevel(m)<=cap&&(p.experience!=='beginner'||m.loadDependent||m.challenge<=2)&&!occupied.has(m.name)&&m.name!==current.name);
+  // Do not trade a unique pulling pattern for another row on surprise.
+  if(p.schedule[day]?.type==='Pull'&&pullRole(current)){
+   const sameRole=candidates.filter(m=>pullRole(m)===pullRole(current));
+   if(!sameRole.length)continue;
+   candidates=sameRole;
+  }
   const pools=[candidates.filter(m=>!seen.has(m.name)&&sameMovement(current,m)),candidates.filter(m=>!seen.has(m.name)),candidates.filter(m=>sameMovement(current,m)),candidates];
   const pool=pools.find(items=>items.length);if(!pool)continue;
   const chosen=pool[Math.min(pool.length-1,Math.max(0,Math.floor(rng()*pool.length)))];

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><group android:pivotX="54" android:pivotY="54" android:scaleX="1.6" android:scaleY="1.6"><path android:fillColor="#0d1629" android:pathData="M54,21 A33,33 0,1 1,54,87 A33,33 0,1 1,54,21 Z"/>
-<path android:fillColor="@android:color/transparent" android:strokeColor="#293955" android:strokeWidth="3.5" android:pathData="M54,24 A30,30 0,1 1,54,84 A30,30 0,1 1,54,24"/>
-<path android:fillColor="@android:color/transparent" android:strokeColor="#5cdbc3" android:strokeWidth="3.5" android:strokeLineCap="round" android:pathData="M54,24 A30,30 0,1 1,25.6,63.6"/>
-<group android:pivotX="54" android:pivotY="54" android:scaleX="0.60" android:scaleY="0.60"><path android:fillColor="#ffffff" android:pathData="M25,43 C25,29 52,28 54,41 C56,51 48,55 39,61 L36,64 L55,64 L55,73 L24,73 L24,65 C24,57 34,52 41,47 C47,42 44,38 39,39 C35,39 34,41 34,44 Z"/><path android:fillColor="#ffffff" android:fillType="evenOdd" android:pathData="M74,31 C61,31 58,42 58,53 C58,65 62,75 74,75 C87,75 90,65 90,53 C90,41 86,31 74,31 Z M74,41 C79,41 80,46 80,53 C80,60 79,65 74,65 C69,65 68,60 68,53 C68,46 69,41 74,41 Z"/></group></group></vector>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="1254" android:viewportHeight="1254">
+<path android:fillColor="#0d1629" android:pathData="M627,0 A627,627 0,1 1,627,1254 A627,627 0,1 1,627,0 Z"/>
+<path android:fillColor="#5ce0c4" android:pathData="M225 585C264 458 346 415 475 415C592 415 660 459 640 562C630 625 585 667 526 702L437 751H606L577 862H184L215 748L468 593C512 565 501 530 455 530C415 530 389 547 378 585Z M963 417L922 493L939 504L991 427C1051 450 1084 504 1067 583L1040 706C1017 820 961 874 854 874H759C666 874 606 804 625 705L650 586C674 477 737 415 838 415H929Q950 415 963 417Z M870 518C826 518 795 543 785 580L758 699C749 743 770 771 812 771C858 771 894 741 903 698L932 583C940 544 914 518 870 518Z"/>
+
+</vector>
