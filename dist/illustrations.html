@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Done in 20 · Oefenillustraties</title>
+<link rel="stylesheet" href="style.css?v=20261225-picker">
+<style>
+body{padding:0 16px 30px}main{max-width:480px;margin:auto}h1{font-size:24px}h2{font-size:16px;margin:0}.topline{display:flex;align-items:center;justify-content:space-between;margin:20px 0}.topline img{width:44px}.topline a{color:var(--mint)}.pose-options{margin:18px 0 8px}.pose-options button{flex-basis:40%}#feedback{color:var(--mint);font-size:14px;min-height:22px}#gallery .section{margin:10px 0;padding:16px}#gallery .movement-pair{margin:16px 0 0}#gallery img{max-height:90px}
+</style>
+<main><div class="topline"><img src="icon.svg" alt="Done in 20"><a href="./">Done in 20 →</a></div>
+<h1 id="heading">Oefenillustraties</h1>
+<div role="group" aria-labelledby="heading" class="pose-options"><button data-style="a"><img src="poses/a00.png" alt="">Vrouw</button><button data-style="b"><img src="poses/b00.png" alt="">Man</button></div>
+<div role="status" id="feedback"></div><div id="gallery"></div></main>
+<script>
+const key='done20.illustrations',buttons=document.querySelectorAll('button[data-style]');
+let pref='a';try{if(localStorage.getItem(key)==='b')pref='b'}catch{}
+function show(style){
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.style===style));
+ document.querySelector('#gallery').innerHTML=[4,0,1,2,3].map(i=>{
+ const title=['Kettlebell Halo','Banded Pull-Aparts','Banded Triceps Pushdowns','Pike Push-ups','Kneeling Push-ups'][i];
+ const src='poses/'+style+i;
+ return '<section class="section"><h2>'+title+'</h2><div class="movement-pair"><img alt="" src="'+src+'0.png"><span aria-hidden="true">'+(i?'→':'↻')+'</span><img alt="" src="'+src+'1.png"></div></section>'
+ }).join('')
+}
+show(pref);
+for(const button of buttons)button.onclick=()=>{
+ const next=button.dataset.style;show(next);
+ const status=document.getElementById('feedback');
+ try{localStorage.setItem(key,next);status.textContent='Opgeslagen in deze browser.'}catch{status.textContent='Voorbeeld · opslaan is niet gelukt.'}
+}
+</script></html>

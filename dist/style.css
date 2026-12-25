@@ -235,3 +235,5 @@ header .brand small{font-family:Manrope,sans-serif}
 .workout-home .home-heading{display:flex;align-items:start}
 .workout-home .guide-mini{min-height:40px}
 footer[hidden]{display:none!important}
+.picker-current .movement-pair img{height:74px}
+.option-copy>.movement-art{display:block;width:60px;height:46px;margin:0 0 6px}
