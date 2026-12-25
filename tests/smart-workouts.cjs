@@ -27,7 +27,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{harness}=requi
   assert(!run('/zijkant|\\/ side/.test(translateText("4–6 / side"))'));
   for(const key of ['{count} options','{time} · shortened workout','Your selected muscle groups: {distribution}','Technique: {level}/5']){h.context.key=key;assert(run('Object.hasOwn(translationPack(),key)'));}
  }
- run('chooseLanguage("nl")');assert.equal(run('translateText("4–6 / side")'),'4–6 per kant');assert(run('countingHint(MOVES["kb-farmer-carry"]).includes("walked")'));run('chooseLanguage("it")');assert(!run('/comando|tavola/i.test(translateText(MOVES.tempo.description))'));
+ run('chooseLanguage("nl")');assert.equal(run('translateText("4–6 / side")'),'4–6 per kant');assert(run('countingHint(MOVES["kb-farmer-carry"]).includes("walked")'));run('chooseLanguage("es")');assert(!run('/comando|tavola/i.test(translateText(MOVES.tempo.description))'));
  const extractor=fs.readFileSync('scripts/extract-messages.cjs','utf8');assert(!extractor.includes('/[{}=<>]/'));
  // Early saving is explicit, exact, pause-aware, durable and excluded from full-session Echo.
  run('chooseLanguage("en");profile().session=null;profile().schedule=[{type:"Full Body",custom:null}];profile().rotationIndex=0;profile().history=[];profile().workoutOverrides=null;day=0;start();addReps(0,7)');h.advance(180000);run('start()');h.advance(60000);run('finish(activeSession())');assert.equal(run('profile().history.length'),0);

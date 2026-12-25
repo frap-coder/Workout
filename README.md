@@ -1,6 +1,6 @@
 # Daily Reps — web and Android
 
-Local-first workout app for web and Android, available in six languages. Five movements per training session, a 20-minute target with optional overtime, rolling Push/Pull/Lower or fixed weekdays. No accounts, analytics, advertising SDKs, paid features.
+Local-first workout app for web and Android, available in three languages. Five movements per training session, a 20-minute target with optional overtime, rolling Push/Pull/Lower or fixed weekdays. No accounts, analytics, advertising SDKs, paid features.
 
 ## Run
 
@@ -33,7 +33,7 @@ These exercise the real app logic in a Node VM and the actual service-worker han
 - `training.js`: one-movement training view and data/settings actions.
 - `guides.js`: text-only form cues and muscle-group context.
 
-During training, the active exercise shows a short execution cue and its counting rule. Open “How to do this exercise” for equipment, setup, steps, common mistakes, counting, weight progression and an easier option. Thirty-two instruction cards cover 50 exact exercise IDs, including matching dumbbell/kettlebell variants; other movements retain their existing specific descriptions. Custom coaching is preserved. Written guidance is included in the offline shell and all six app languages. Examples buttons open a Google Videos search for the canonical exercise name on request. Written exercise instructions work offline; video searches need internet. These instructions have not been independently reviewed by a trainer.
+During training, the active exercise shows a short execution cue and its counting rule. Open “How to do this exercise” for equipment, setup, steps, common mistakes, counting, weight progression and an easier option. Thirty-two instruction cards cover 50 exact exercise IDs, including matching dumbbell/kettlebell variants; other movements retain their existing specific descriptions. Custom coaching is preserved. Written guidance is included in the offline shell and all three app languages. Examples buttons open a Google Videos search for the canonical exercise name on request. Written exercise instructions work offline; video searches need internet. These instructions have not been independently reviewed by a trainer.
 - `setup.js`: equipment/schedule setup, weekly goals and Echo.
 - `calendar.js`: history calendar, legacy schedule correction and asynchronous startup.
 - `sw.js`: versioned, same-origin offline application shell.
@@ -165,17 +165,17 @@ The default picker shows a compact current-exercise summary, search, and short r
 
 ## App languages
 
-English, Dutch, German, Spanish, French and Italian are available. Fresh setup starts with a language choice; Settings can change it later, including during a session. The choice persists locally and in exported backups. Exercise IDs, stored names, equipment values, loads and workout logs remain canonical when presentation language changes. Search supports local exercise names and accent-free input; exclusions resolve back to canonical movements. Dates use the selected locale.
+English, Dutch and Spanish are available. Retired language preferences fall back to English without removing profiles or workout history. Fresh setup starts with a language choice; Settings can change it later, including during a session. The choice persists locally and in exported backups. Exercise IDs, stored names, equipment values, loads and workout logs remain canonical when presentation language changes. Search supports local exercise names and accent-free input; exclusions resolve back to canonical movements. Dates use the selected locale.
 
-The build extracts English messages, generates static translation packs and applies the curated fitness/UI glossary in `scripts/locale-overrides.json`. There is no translation API call from the app. All packs are precached for offline use. Translations combine automated text translation with curated labels and common exercise names; they are not a claim of individual native-speaker review of every exercise cue. Tests cover message completeness and all six language flows, including mid-session switching and reloading.
+The build extracts English messages and compiles the checked-in dictionaries with the reviewed fitness/UI overrides in `scripts/locale-overrides.json`. Compilation makes no network translation requests and fails when a source message has no reviewed dictionary entry. Both translated packs are precached for offline use. Existing exercise instructions include previously generated translations with curated corrections; this is not a claim of native-speaker review of every sentence. Tests cover message completeness, all three language flows, mid-session switching, reloading, settings, equipment and repeated translation.
 
 ### Dutch fitness terminology
 
 Dutch exercise and specialist-equipment labels use recognised gym terminology, with explicit editorial translations where clearer. The build extracts a protected terminology list from the actual catalog; new Dutch exercise names keep their international name until an editorial override is provided. Edited Dutch cues use consistent informal wording and rep targets say “per kant”, not “zijkant”. Regression checks cover the reported literal-translation errors.
 
-### German, Spanish, French and Italian fitness wording
+### Spanish fitness wording
 
-All four languages use the protected exercise/equipment glossary. Basis-level labels, rotating-plan wording and side counts have explicit translations. Eight complex movement sequences have hand-edited translations in all four languages. The remaining exercise instructions are regenerated from English cues that spell out ambiguous fitness verbs (e.g. brace, hinge, unrack); a stored revision prevents repeating that generation on every build. These are terminology/semantic corrections, not a claim of native-speaker review of every sentence.
+Spanish uses consistent material names, rep counts, movement instructions and informal interface copy. Specialist exercise names can retain established international names. New copy is added through the reviewed overrides; builds no longer translate it automatically.
 
 ## Exercise families and November 7 fixes
 
@@ -189,9 +189,9 @@ The workout displays its actual muscle-group distribution and a range of exercis
 
 Stop & save confirms and stores a shorter workout with its actual active duration and logged sets. It advances the plan normally and is visibly marked as shortened in history. Shortened sessions do not become full-session Echo references. Pause time is excluded; backup/import preserves the shortened flag and duration.
 
-Full-message translation keys with named variables handle per-side counts, distribution, result counts and the new finish flow. Arithmetic examples are included in extraction and tested explicitly across all six languages. International exercise names may remain English by design.
+Full-message translation keys with named variables handle per-side counts, distribution, result counts and the new finish flow. Arithmetic examples are included in extraction and tested explicitly across all three languages. International exercise names may remain English by design.
 
-Exercise-family headings use standard English fitness terminology in all six UI languages. They are protected from automatic translation; muscle-group names, instructions, buttons and counts remain localized. The build also overrides old cached family translations, preventing headings such as Dutch “Kraakpanden”, “Goedemorgen” and “Kikkerpompen” from returning.
+Exercise-family headings use standard English fitness terminology in all three UI languages. They are protected from automatic translation; muscle-group names, instructions, buttons and counts remain localized. The build also overrides old cached family translations, preventing headings such as Dutch “Kraakpanden”, “Goedemorgen” and “Kikkerpompen” from returning.
 
 ## Simplified equipment and core variety — November 2026
 
@@ -236,7 +236,7 @@ Rounds and completed sets persist through pause, reload and overtime. The saved-
 
 The go-live review fixes include hard automatic expertise caps, consistent coaching for all 338 active exercises, canonical triceps guidance, explicit seated support requirements, more precise movement comparisons, keyboard focus restoration, a visible starting level and a Settings entry to change it. Video actions have a 48px minimum height and readable text. The SVG logo is included in offline precaching.
 
-Language copy is reviewed in `scripts/locale-overrides.json`; targeted semantic fixtures protect against the found body-part/direction/counting errors. The initial page loads only search/exclusion terms for all languages and the chosen full local language pack. All five translated packs are precached for offline use. `dist/locales.js` remains the aggregate build/test artifact.
+Language copy is reviewed in `scripts/locale-overrides.json`; targeted semantic fixtures protect against the found body-part/direction/counting errors. The initial page loads only search/exclusion terms for all languages and the chosen full local language pack. Both translated packs are precached for offline use. `dist/locales.js` remains the aggregate build/test artifact.
 
 To regenerate locale output after editing sources: `npm ci`, `node scripts/extract-messages.cjs`, `python3 scripts/build-locales.py`. The latter also writes `dist/locale-terms.js` and `dist/locales/*.js`. No runtime translation service is used.
 
@@ -247,13 +247,13 @@ Native device acceptance, independent human language sign-off and physical coach
 
 The compact view has fixed logging controls and Set complete, with the completed round count always available. The main round counter is above the timer. Timer actions use a fluid three-column grid at every width. The weight picker uses a separate input/label ID from the background. Saving with pending set entries explicitly offers review or saving the current round count; rounds are never inferred. Text is translated before painting. Larger text wraps rather than clipping. Focused weight inputs hide the dock to leave room for the keyboard. About shows the app version.
 
-`tests/responsive-training-browser.cjs` checks six languages, 320–1920px widths, portrait/landscape and 100%/200% CSS text, plus modal label binding, recovery and overview/settings layouts. This simulates available keyboard height; it is not a native IME or physical-device test.
+`tests/responsive-training-browser.cjs` checks three languages, 320–1920px widths, portrait/landscape and 100%/200% CSS text, plus modal label binding, recovery and overview/settings layouts. This simulates available keyboard height; it is not a native IME or physical-device test.
 
 ## 1.1.3 — automatic exercise saves
 
 The logging dock stays visible while the weight field has focus, with a larger current rep/second total. Choosing another exercise or using Save & next exercise records the current pending set automatically. Selecting the same exercise or navigating without new entries does not add a set. Swapping the movement also records its existing entries first. Finishing the workout saves remaining open sets; cancelling the finish dialog does not complete them. Manual Set complete remains an optional shortcut. Rep-log IDs prevent double counting, and the five-slot round calculation, undo and existing history remain intact.
 
-`tests/automatic-sets-browser.cjs` uses touch interactions to check weight entry followed immediately by rep entry, automatic saves, duplicate-free navigation, timed holds, cancellation, reload and saved rounds across all six languages. It includes a 390x400 available viewport as a keyboard-height simulation, not a physical Android IME test.
+`tests/automatic-sets-browser.cjs` uses touch interactions to check weight entry followed immediately by rep entry, automatic saves, duplicate-free navigation, timed holds, cancellation, reload and saved rounds across all three languages. It includes a 390x400 available viewport as a keyboard-height simulation, not a physical Android IME test.
 
 ## 1.2.0 — simplified training entry
 
