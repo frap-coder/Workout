@@ -245,3 +245,15 @@ footer[hidden]{display:none!important}
 .workout-home>.home-start{margin:12px 0 18px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.workout-home>.home-start .primary{min-height:54px}.workout-home .home-summary{margin-top:4px}.compact-actions .change-exercise-link,.compact-actions .examples-link{min-height:48px}
 
 .movement-pictogram.large svg{max-width:38%}.movement-pictogram.large figcaption{min-width:0;flex:1;overflow-wrap:anywhere}
+
+/* Keep the exercise list narrower than the primary start control. */
+.workout-home>.workout-compact-list{width:93%;max-width:560px;margin-inline:auto;gap:8px}
+.workout-compact-list .compact-exercise{grid-template-columns:16px minmax(0,1fr) 104px;gap:8px;min-height:64px;padding:9px 10px}
+.workout-compact-list .compact-copy small{margin-top:3px}
+.workout-compact-list .compact-level{gap:5px}
+.workout-compact-list .compact-actions{padding:0 10px;flex-wrap:wrap;gap:0 14px}
+.workout-compact-list .compact-actions :is(.change-exercise-link,.examples-link){min-height:44px}
+@media(max-width:360px){
+ .workout-home>.workout-compact-list{width:96%}
+ .workout-compact-list .compact-exercise{grid-template-columns:14px minmax(0,1fr) 84px;gap:6px;padding:8px}
+}
