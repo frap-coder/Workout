@@ -76,6 +76,8 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/workout-browser" --no-package-lock --no-save playwright@1.58.2
           "$RUNNER_TEMP/workout-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check numbered exercise instructions and stars
+        run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/numbered-exercises-browser.cjs
       - name: Check mobile and desktop flows
         timeout-minutes: 3
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/browser.cjs
@@ -83,8 +85,6 @@ jobs:
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/languages-browser.cjs
       - name: Check exercise guidance and offline access
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/exercise-guidance-browser.cjs
-      - name: Check numbered exercise instructions and stars
-        run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/numbered-exercises-browser.cjs
       - name: Check surprise selections and video searches
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/surprise-browser.cjs
       - name: Check Android runtime bridge behavior

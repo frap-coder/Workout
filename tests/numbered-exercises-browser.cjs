@@ -20,7 +20,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
    }
   }
   for(const width of [320,360,390,1280]){
-   await page.setViewportSize({width,height:844});await page.evaluate(()=>window.scrollTo(0,0));const start=await page.locator('#start-btn').boundingBox(),nav=await page.locator('nav').boundingBox();assert(start.y>=0&&start.y+start.height<Math.min(844,width<600?nav.y:844));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   await page.setViewportSize({width,height:844});await page.evaluate(()=>window.scrollTo(0,0));const start=await page.locator('#start-btn').boundingBox(),nav=await page.locator('nav').boundingBox();assert(start.y>=0&&start.y+start.height<Math.min(844,width<600?nav.y:844));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,JSON.stringify(await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).display!=='none').map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'svg',right:e.getBoundingClientRect().right,text:e.textContent.slice(0,100)})).slice(0,20)}))));
   }
   await page.setViewportSize({width:390,height:844});await page.locator('[data-action="exercise-info"]').first().focus();await page.keyboard.press('Enter');assert(await page.locator('#modal .exercise-explanation').isVisible());await page.keyboard.press('Escape');
   await page.locator('.change-exercise-link').first().click();assert(await page.locator('#picker-title').isVisible());await page.locator('.picker-top [data-action="close"]').click();
