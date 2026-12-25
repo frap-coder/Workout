@@ -32,7 +32,7 @@ const {harness}=require('./release.cjs');
  const save=events.click.find(fn=>fn.toString().includes('remember-workout'));save({target:{closest:()=>({disabled:false})}});
  assert.equal(run('profile().schedule[2].custom[0].main.id'),'lunge');
  run('profile().workoutOverrides=null');assert.equal(run('circuit()[0].main.id'),'lunge');
- assert(run('movementGuide(MOVES.lunge)').includes('movement-pictogram'));
+ assert(run('movementGuide(MOVES.lunge)').includes('movement-demo'));
  // Search AND-matches terms, hides non-matches and reports an empty state.
  const nodes=[{dataset:{search:'dumbbell walking lunges quads legs'},hidden:false},{dataset:{search:'kettlebell goblet squat'},hidden:false}];
  const count={},empty={},search={value:''},filter={value:'all'};context.document.querySelectorAll=sel=>sel==='[data-exercise-family]'?[]:nodes;context.document.querySelector=sel=>sel.startsWith('#search')?search:sel.includes('level-filter')?filter:sel.includes('count')?count:empty;

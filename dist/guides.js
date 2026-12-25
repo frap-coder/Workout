@@ -1,5 +1,5 @@
 'use strict';
-// Text-only coaching: no generated people, poses or schematic figures.
+// Structured coaching shared by the workout, picker and movement examples.
 // Exact IDs avoid applying a movement's instructions to a different variant.
 // Each entry: IDs, quick cue, start, three steps, two common mistakes, easier option.
 const EXERCISE_GUIDES=[

@@ -289,7 +289,7 @@ function poseOptions(){
 }
 function movementArt(m,large=false){
  const index=['halo','pullapart','bandtri','pike','kneepush'].findIndex(k=>m?.name&&MOVES[k]?.name===m.name);
- if(index<0)return m?movementPictogram(m,large):'';
+ if(index<0)return m?movementDiagram(m,large):'';
  const src='poses/'+poseStyle()+index;
  const img=n=>`<img class="movement-art" src="${src}${n}.png" alt="">`;
  return large?`<div class="movement-pair" aria-hidden="true">${img(0)}<span>${index===0?'↻':'→'}</span>${img(1)}</div>`:img(index===1?1:0)
@@ -325,24 +325,6 @@ function compactExerciseRow(row,i){
 function showExerciseInfo(i){
  const m=currentCircuit()[i]?.main,t=exerciseUICopy();if(!m){openExercisePicker(i);return;}
  modal(`<section class="exercise-explanation" aria-labelledby="exercise-info-title"><div class="picker-top"><div><span class="eyebrow">${i+1} / 5 · ${esc(groupLabel(m))}</span><h2 id="exercise-info-title">${esc(m.name)}</h2></div><button data-action="close" aria-label="${esc(t.close)}" data-no-i18n>✕</button></div><div class="explanation-meta">${challengeBadge(m)}<span>${localizedText(targetCaption(m))}</span></div>${movementGuide(m)}<div class="explanation-actions"><button data-action="alt" data-i="${i}" data-no-i18n>${esc(t.change)}</button>${examplesLink(m)}</div></section>`);
-}
-// All catalogue entries receive a meaningful equipment pictogram. Existing
-// exercise illustrations remain reserved for the exact movements they depict.
-// These symbols describe equipment, never pretend to demonstrate another variant.
-function movementPictogram(m,large=false){
- const eq=m.equipment||[],t=exerciseUICopy();let symbol,label;
- if(eq.includes('Dumbbells')){label='Dumbbells';symbol='<path d="M26 50h68"/><path d="M24 33v34M34 28v44M86 28v44M96 33v34" stroke-width="9"/><path d="m52 23 8-8 8 8m-8-8v22" class="pictogram-arrow"/>';}
- else if(eq.includes('Kettlebells')||eq.includes('1x Kettlebell')||eq.includes('2x Kettlebells')){label='Kettlebells';symbol='<path d="M46 39V30a14 14 0 0 1 28 0v9" stroke-width="7"/><path d="M38 52c0-15 44-15 44 0v15c0 20-44 20-44 0z" fill="currentColor" stroke-width="2"/><path d="M49 32h22"/>';}
- else if(eq.includes('Barbell')){label='Barbell';symbol='<path d="M13 50h94M27 29v42M36 22v56M84 22v56M93 29v42" stroke-width="7"/>';}
- else if(eq.includes('Resistance Bands')){label='Resistance Bands';symbol='<path d="M28 34c-19 8-9 24 11 31l41 14c24 8 28-14 8-25L47 33c-17-9-24-10-28-2"/><path d="m16 53-8 5m99-17 8-5" class="pictogram-arrow"/>';}
- else if(eq.includes('Pulley')){label='Pulley';symbol='<path d="M25 14h48v14M25 14v68h48M30 74h32v8M30 63h32v8M30 52h32v8"/><circle cx="73" cy="28" r="9"/><path d="M82 28v32m-10 10 10-10 10 10" class="pictogram-arrow"/>';}
- else if(eq.includes('Sandbag')){label='Sandbag';symbol='<rect x="22" y="34" width="76" height="42" rx="17"/><path d="M42 34v-9h36v9m-45 0v42m54-42v42"/>';}
- else if(eq.includes('Ab Wheel')){label='Ab Wheel';symbol='<circle cx="60" cy="52" r="26"/><circle cx="60" cy="52" r="6"/><path d="M20 52h20m40 0h20M48 30l24 44M72 30 48 74"/>';}
- else if(eq.includes('Step / Platform')){label='Step / Platform';symbol='<path d="M19 80h82M32 80V52h56v28M32 52h56M46 52V29h28v23"/>'; }
- else if(eq.some(e=>/Machine|Rack|Bench|Bar|Support/.test(e))){label=eq.find(e=>/Machine|Rack|Bench|Bar|Support/.test(e));symbol='<path d="M24 56h56l16-25M30 56v24m43-24v24M20 80h20m23 0h20M80 56l16-25"/><path d="M19 48h59l12-24" stroke-width="8"/>';}
- else{label='Bodyweight';symbol='<rect x="19" y="56" width="82" height="23" rx="8"/><path d="m39 31 21-15 21 15m-21-15v29M31 67h58" class="pictogram-arrow"/>';}
- const caption=`${t.equipment}: ${translateText(equipmentCaption(m))}`;
- return `<figure class="movement-pictogram ${large?'large':''}" data-art-kind="equipment"><svg viewBox="0 0 120 96" role="img" aria-label="${esc(caption)}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${symbol}</svg>${large?`<figcaption data-no-i18n>${esc(caption)}</figcaption>`:''}</figure>`;
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-action="exercise-info"]');if(button&&!button.disabled)showExerciseInfo(Number(button.dataset.i));});
 

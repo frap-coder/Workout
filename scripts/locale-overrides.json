@@ -2592,7 +2592,8 @@
     "Invalid completed-set log reference.": "Ongeldige logverwijzing voor een afgeronde set.",
     "Invalid recorded rounds.": "Ongeldige geregistreerde rondes.",
     "Invalid round baseline.": "Ongeldig startpunt voor de rondetelling.",
-    "Local save only · export a backup": "Alleen lokaal opgeslagen · exporteer een back-up"
+    "Local save only · export a backup": "Alleen lokaal opgeslagen · exporteer een back-up",
+    "Movement example": "Bewegingsvoorbeeld"
   },
   "es": {
     "Workout": "Entrenamiento",
@@ -4842,6 +4843,7 @@
     "Invalid recorded rounds.": "Rondas registradas no válidas.",
     "Invalid round baseline.": "Punto inicial del recuento de rondas no válido.",
     "Invalid round log IDs.": "Identificadores del registro de rondas no válidos.",
-    "Local save only · export a backup": "Guardado solo en este dispositivo · exporta una copia de seguridad"
+    "Local save only · export a backup": "Guardado solo en este dispositivo · exporta una copia de seguridad",
+    "Movement example": "Ejemplo de movimiento"
   }
 }

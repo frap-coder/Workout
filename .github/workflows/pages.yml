@@ -63,6 +63,7 @@ jobs:
           node tests/variation.cjs
           node tests/exercise-guidance.cjs
           node tests/exercise-overview.cjs
+          node tests/movement-art.cjs
           node tests/catalog-carries.cjs
           node tests/arm-variety.cjs
           node tests/forearms-timer.cjs

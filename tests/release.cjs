@@ -7,7 +7,7 @@ function harness(seed={},extras={}){
  const document={hidden:false,querySelector:s=>{if(!nodes.has(s))nodes.set(s,node());return nodes.get(s)},getElementById:s=>nodes.get('#'+s),addEventListener:(event,fn)=>(events[event]??=[]).push(fn),body:node()};
  const splash=node();splash.classList.add=cls=>splash.phase=cls;splash.remove=()=>splash.phase='gone';nodes.set('#launch',splash);
  const context={crypto:require('crypto').webcrypto,Date:Clock,console,setTimeout:()=>1,clearTimeout(){},setInterval(){},localStorage:{getItem:k=>data[k]||null,setItem:(k,v)=>data[k]=v,removeItem:k=>delete data[k]},document,window:{addEventListener(){}},navigator:{onLine:true},Blob,URL,location:{reload(){}},Promise,...extras};vm.createContext(context);
- for(const name of ['storage','data','rounds','app','sound','guides','platform','training','setup','locales','families','exclusions','privacy','i18n','calendar'])vm.runInContext(fs.readFileSync(path.join(root,name+'.js'),'utf8'),context,{filename:name+'.js'});
+ for(const name of ['storage','data','rounds','app','sound','guides','movement-art','platform','training','setup','locales','families','exclusions','privacy','i18n','calendar'])vm.runInContext(fs.readFileSync(path.join(root,name+'.js'),'utf8'),context,{filename:name+'.js'});
  const run=s=>vm.runInContext(s,context);return {context,run,data,nodes,events,advance:ms=>now+=ms};
 }
 if(require.main===module)(async()=>{
