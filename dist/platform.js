@@ -3,16 +3,16 @@ let screenLock=null,wakePending=false,wakeStatus='Not active',offlineStatus='Che
 const browserNavigator=()=>typeof navigator==='undefined'?{}:navigator;
 function isNativeApp(){return typeof globalThis.Capacitor?.isNativePlatform==='function'&&globalThis.Capacitor.isNativePlatform();}
 function callNative(method,options={}){return globalThis.Capacitor.nativePromise('WorkoutNative',method,options);}
-function runtimeStatus(){if(isNativeApp())return '';return `${browserNavigator().onLine===false?'Offline':'Online'} · ${swRegistration?.waiting?(hasActive()?'Update ready · finish your session before installing':'Update ready · tap Install update'):offlineStatus}`;}
+function runtimeStatus(){if(isNativeApp())return '';return `${message(browserNavigator().onLine===false?'Offline':'Online')} · ${message(swRegistration?.waiting?(hasActive()?'Update ready · finish your session before installing':'Update ready · tap Install update'):offlineStatus)}`;}
 function offlineUpdateSettings(){return isNativeApp()?'<section class="section"><h2>Offline & updates</h2><p>The app files are included. Workouts work without an internet connection.</p><p class="small muted">App updates are delivered through Google Play. Video searches need internet.</p></section>':'<section class="section"><h2>Offline & updates</h2><p class="small" id="offline-detail">'+esc(runtimeStatus())+'</p><p class="small muted">Open once online and wait for “Offline copy ready” before training without a connection. Device storage can still be cleared by your browser.</p><button id="update-app-button" data-action="update-app" style="margin-top:16px">Check for updates</button></section>';}
 function paintRuntimeStatus(){
- const sound=document.querySelector('#sound-state'),enable=document.querySelector('#sound-enable');if(sound)sound.textContent=profile().preferences?.sound===false?'20-minute chime off':audioCtx?.state==='running'?'20-minute chime ready · keep the page open':'Tap to enable the 20-minute chime';if(enable)enable.hidden=profile().preferences?.sound===false||audioCtx?.state==='running';
+ const sound=document.querySelector('#sound-state'),enable=document.querySelector('#sound-enable');if(sound)sound.textContent=message(profile().preferences?.sound===false?'20-minute chime off':audioCtx?.state==='running'?'20-minute chime ready · keep the page open':'Tap to enable the 20-minute chime');if(enable)enable.hidden=profile().preferences?.sound===false||audioCtx?.state==='running';
  const status=document.querySelector('#runtime-status');if(status){status.hidden=isNativeApp();status.textContent=runtimeStatus();}
- const wake=document.querySelector('#wake-status');if(wake)wake.textContent=wakeStatus;
+ const wake=document.querySelector('#wake-status');if(wake)wake.textContent=message(wakeStatus);
  const offline=document.querySelector('#offline-detail');if(offline)offline.textContent=runtimeStatus();
  const notice=document.querySelector('#app-update-notice');if(notice){notice.hidden=!swRegistration?.waiting||hasActive();notice.innerHTML=notice.hidden?'':'<span>A new version is ready. Your local training data stays saved.</span><button data-action="update-app">Install update</button>';}
- const update=document.querySelector('#update-app-button');if(update){update.textContent=swRegistration?.waiting?'Install update':'Check for updates';update.disabled=hasActive();}
- const storage=document.querySelector('#storage-health');if(storage)storage.textContent=storageHealth;
+ const update=document.querySelector('#update-app-button');if(update){update.textContent=message(swRegistration?.waiting?'Install update':'Check for updates');update.disabled=hasActive();}
+ const storage=document.querySelector('#storage-health');if(storage)storage.textContent=message(storageHealth);
 }
 function wantsWakeLock(){return !!(activeSession()?.running&&!activeSession().finished&&profile().preferences?.keepAwake!==false&&!document.hidden);}
 async function syncWakeLock(){

@@ -56,6 +56,7 @@ jobs:
           node tests/public-app.cjs
           node tests/ui-polish.cjs
           node tests/languages.cjs
+          node tests/language-settings.cjs
           node tests/exclusions-carries.cjs
           node tests/families.cjs
           node tests/smart-workouts.cjs
@@ -81,8 +82,10 @@ jobs:
       - name: Check mobile and desktop flows
         timeout-minutes: 3
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/browser.cjs
-      - name: Check six-language setup and training flows
+      - name: Check three-language setup and training flows
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/languages-browser.cjs
+      - name: Check translated settings and equipment
+        run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/language-settings-browser.cjs
       - name: Check exercise guidance and offline access
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/exercise-guidance-browser.cjs
       - name: Check surprise selections and video searches

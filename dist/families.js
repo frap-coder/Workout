@@ -14,15 +14,15 @@ function pullRole(m){
  return m.pattern==='scapular control'?'control':null;
 }
 const pullLabels={
- row:['Horizontal pull','Horizontaal trekken','Horizontales Ziehen','Tirón horizontal','Tirage horizontal','Trazione orizzontale'],
- 'vertical pull':['Vertical pull','Verticaal trekken','Vertikales Ziehen','Tirón vertical','Tirage vertical','Trazione verticale'],
- pullover:['Straight-arm pull','Trekken met gestrekte armen','Ziehen mit gestreckten Armen','Tirón con brazos rectos','Tirage bras tendus','Trazione a braccia tese'],
- rear:['Rear delts','Achterste schouders','Hintere Schulter','Deltoides posterior','Arrière des épaules','Deltoidi posteriori'],
- control:['Scapular control','Schouderbladcontrole','Schulterblattkontrolle','Control escapular','Contrôle scapulaire','Controllo scapolare']
+ row:["Horizontal pull","Horizontaal trekken","Tirón horizontal"],
+ 'vertical pull':["Vertical pull","Verticaal trekken","Tirón vertical"],
+ pullover:["Straight-arm pull","Trekken met gestrekte armen","Tirón con brazos rectos"],
+ rear:["Rear delts","Achterste schouders","Deltoides posterior"],
+ control:["Scapular control","Schouderbladcontrole","Control escapular"]
 };
 function pullLabel(m){
  const labels=pullLabels[pullRole(m)];
- return labels?.[['en','nl','de','es','fr','it'].indexOf(currentLanguage())]||labels?.[0];
+ return labels?.[['en','nl','es'].indexOf(currentLanguage())]||labels?.[0];
 }
 function plannedCircuit(d,p){
  const plan=p.schedule[d];if(!plan||plan.type==='Rest')return [];const used=new Set(),families=[];

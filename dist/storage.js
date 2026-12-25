@@ -55,6 +55,8 @@ function readStoredState(key='daily-reps-engine-v2'){
 }
 function migrateState(value){
  validateState(value);
+ // Keep existing profiles and history when a retired language is selected.
+ if(['de','fr','it'].includes(value.language))value.language='en';
  for(const p of value.profiles){
   p.equipment=normalizeEquipment([...p.equipment,'Bodyweight']).filter(e=>!ARCHIVED_EQUIPMENT.includes(e));p.kettlebellCount??=1;p.dumbbellCount??=2;
   if(p.onboardingComplete===undefined)p.onboardingComplete=true;

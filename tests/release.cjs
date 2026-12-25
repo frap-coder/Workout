@@ -13,11 +13,11 @@ function harness(seed={},extras={}){
 if(require.main===module)(async()=>{
  const h=harness();await h.run('bootReady');const {run}=h;
  assert.equal(h.nodes.get('#launch').phase,'ready');
- const titles=['Privacy policy','Privacyverklaring','Datenschutzerklärung','Política de privacidad','Politique de confidentialité','Informativa sulla privacy'];
+ const titles=['Privacy policy','Privacyverklaring','Política de privacidad'];
  for(const native of [true,false]){
   const t=harness({},native?{Capacitor:{isNativePlatform:()=>true}}:{});
   await t.run('bootReady');
-  for(const [index,code] of ['en','nl','de','es','fr','it'].entries()){
+  for(const [index,code] of ['en','nl','es'].entries()){
    t.context.code=code;await t.run('chooseLanguage(code)');
    assert(t.run('settings()').includes(titles[index]));
    t.run('showAboutApp()');

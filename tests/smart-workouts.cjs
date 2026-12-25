@@ -20,7 +20,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{harness}=requi
  run('day=1');const choices=run('alternativesFor(currentCircuit()[0],0)');assert(choices.length>20);assert(run('recommendedChoices(currentCircuit()[0].main,alternativesFor(currentCircuit()[0],0)).every(m=>sameMovement(currentCircuit()[0].main,m))'));
  run('profile().schedule[1].custom=circuit(1);profile().schedule[1].custom[0].main=clone(MOVES.curl)');assert(run('workoutDistribution().includes("2 × Biceps")'));assert(!run('workoutDistribution().includes("3 × Back")'));
  // Missing arithmetic messages and all numeric per-side captions are now complete messages.
- for(const lang of ['nl','de','es','fr','it']){
+ for(const lang of ['nl','es']){
   h.context.lang=lang;run('chooseLanguage(lang)');
   for(const id of ['kb-snatch','kb-clean-jerk','kb-farmer-carry','kb-suitcase-carry','plank']){h.context.id=id;assert(run('Object.hasOwn(translationPack(),countingHint(MOVES[id]))'),lang+' '+id);}
   assert(!run('/Complete the target|each side|with the command/i.test(translateText(countingHint(MOVES["kb-snatch"])))'));

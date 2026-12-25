@@ -1,14 +1,14 @@
 'use strict';
 // Translate presentation only: movement IDs, stored names, equipment values and logs remain canonical.
-const APP_LANGUAGES={en:'English',nl:'Nederlands',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano'};
-const LANGUAGE_LOCALES={en:'en-GB',nl:'nl-NL',de:'de-DE',es:'es-ES',fr:'fr-FR',it:'it-IT'};
+const APP_LANGUAGES={en:'English',nl:'Nederlands',es:'Español'};
+const LANGUAGE_LOCALES={en:'en-GB',nl:'nl-NL',es:'es-ES'};
 const BRAND_COPY={
  en:['About Done in 20','WELCOME TO DONE IN 20'],
  nl:['Over Done in 20','WELKOM BIJ DONE IN 20'],
- de:['Über Done in 20','WILLKOMMEN BEI DONE IN 20'],
+
  es:['Acerca de Done in 20','TE DAMOS LA BIENVENIDA A DONE IN 20'],
- fr:['À propos de Done in 20','BIENVENUE SUR DONE IN 20'],
- it:['Informazioni su Done in 20','BENVENUTO IN DONE IN 20']
+
+
 };
 const LANGUAGE_KEY='daily-reps-language';
 let rememberedLanguage='en';try{const saved=localStorage.getItem(LANGUAGE_KEY);if(Object.hasOwn(APP_LANGUAGES,saved))rememberedLanguage=saved;}catch{}
@@ -28,11 +28,20 @@ function translateText(value){
  if(/done in 20/i.test(trimmed)){
   const [about,welcome]=BRAND_COPY[currentLanguage()];
   return text.replace('About Done in 20',about).replace('WELCOME TO DONE IN 20',welcome);
- }if(fitnessFamilyLabels.has(trimmed)||['en','nl','de','es','fr','it','Done in 20'].includes(trimmed))return text;
+ }if(fitnessFamilyLabels.has(trimmed)||['en','nl','es','Done in 20'].includes(trimmed))return text;
  const perSide=trimmed.match(/^(\d+(?:[–—-]\d+)?)\s*(sec)?\s*\/\s*side$/i);if(perSide)return text.replace(trimmed,message(perSide[2]?'{count} sec per side':'{count} per side',{count:perSide[1]}));
+ const lang=currentLanguage(),full=!!globalThis.DAILY_REPS_FULL_LOCALES?.[lang];
+ let cache=phraseMatchers[lang];if(!cache||cache.pack!==pack||cache.full!==full)cache=phraseMatchers[lang]={pack,full,outputs:new Set(Object.values(pack)),matcher:null};
+ if(cache.outputs.has(trimmed))return text;
  if(Object.prototype.hasOwnProperty.call(pack,trimmed))return text.replace(trimmed,pack[trimmed]);
- const lang=currentLanguage();if(!phraseMatchers[lang]){const keys=Object.keys(pack).filter(k=>/[A-Za-z]/.test(k)&&k.length>1&&!['en','nl','de','es','fr','it','Done in 20'].includes(k)&&!fitnessFamilyLabels.has(k)).sort((a,b)=>b.length-a.length).map(k=>(/^[\p{L}\p{N}_]/u.test(k)?'(?<![\\p{L}\\p{N}_])':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/[\p{L}\p{N}_]$/u.test(k)?'(?![\\p{L}\\p{N}_])':''));phraseMatchers[lang]=new RegExp(keys.join('|'),'gu');}
- return text.replace(phraseMatchers[lang],word=>pack[word]??word);
+ // Include translated phrases as protected matches. Repainting an already translated
+ // status must never translate words inside that phrase a second time.
+ if(!cache.matcher){
+  const keys=[...new Set([...Object.keys(pack),...Object.values(pack)])].filter(k=>typeof k==='string'&&/[A-Za-z]/.test(k)&&k.length>1&&!['en','nl','es','Done in 20'].includes(k)&&!fitnessFamilyLabels.has(k));
+  const escape=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  cache.matcher=new RegExp(keys.sort((a,b)=>b.length-a.length).map(k=>(/^[\p{L}\p{N}_]/u.test(k)?'(?<![\\p{L}\\p{N}_-])':'')+escape(k)+(/[\p{L}\p{N}_]$/u.test(k)?'(?![\\p{L}\\p{N}_-])':'')).join('|'),'gu');
+ }
+ return text.replace(cache.matcher,word=>pack[word]??word);
 }
 function translateDOM(root=document.body){
  if(!root||!document.createTreeWalker)return;

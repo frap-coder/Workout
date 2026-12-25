@@ -9,7 +9,7 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
   assert.equal((html.match(/class="explanation-affordance"/g)||[]).length,5);assert(!/Level \d\/5/.test(html));
   for(let i=0;i<5;i++){run(`showExerciseInfo(${i})`);const guide=h.nodes.get('#modal').innerHTML;assert(guide.includes('movement-coaching'));assert(guide.includes('movement-pair')||guide.includes('movement-pictogram'));assert(guide.includes('Three steps'));assert(guide.includes('data-action="alt"'));}
  }
- for(const code of ['en','nl','de','es','fr','it']){
+ for(const code of ['en','nl','es']){
   h.context.language=code;await run('chooseLanguage(language)');const row=run('compactExerciseRow({main:MOVES.kneepush},0)');assert(row.includes(run('exerciseUICopy().explain')));assert(row.includes('aria-haspopup="dialog"'));assert(row.includes('difficulty-stars'));
  }
  for(const m of run('Object.values(MOVES).filter(m=>!m.retired&&!m.libraryAlias)')){

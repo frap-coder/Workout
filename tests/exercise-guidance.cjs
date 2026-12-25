@@ -25,7 +25,7 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
  assert(html.includes('<details class="exercise-instructions">'));assert(!html.includes(' open'));
  assert(!/<(?:iframe|video)\b/.test(html));assert(html.includes('movement-pictogram'));assert(!html.includes('<a '));assert(!html.includes('demonstration-sources'));
  // All guide content participates in the existing offline localization packs.
- for(const lang of ['nl','de','es','fr','it']){
+ for(const lang of ['nl','es']){
   h.context.lang=lang;run('chooseLanguage(lang)');
   assert(run('EXERCISE_GUIDES.every(([,cue,start,steps,mistakes,easier])=>[cue,start,...steps,...mistakes,easier].every(text=>!!translationPack()[text]))'),lang);
   assert.notEqual(run('translateText("How to do this exercise")'),'How to do this exercise');

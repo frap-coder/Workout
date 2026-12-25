@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');const {harness}=require('./release.cj
  assert.equal(run('groupedChoices(libraryForGroup("calves")).length'),1);assert.equal(run('groupedChoices(libraryForGroup("calves"))[0].choices.length'),run('libraryForGroup("calves").length'));assert(run('movementFamily(MOVES["kb-clean-jerk"])[0]!==movementFamily(MOVES.clean)[0]'));assert(run('movementFamily(MOVES["kb-snatch"])[0]!==movementFamily(MOVES.clean)[0]'));assert(run('(()=>{const choices=alternativesFor(currentCircuit()[0],0),grouped=groupedChoices(choices).flatMap(f=>f.choices);return grouped.length===choices.length&&new Set(grouped.map(m=>m.name)).size===choices.length})()'));assert(run('renderChoiceFamilies(libraryForGroup("calves"),m=>m.name).includes("data-exercise-family")'));assert(!run('renderChoiceFamilies(libraryForGroup("calves"),m=>m.name).includes(" open")'));
  run('chooseLanguage("nl")');assert.equal(run('translateText("calf raise")'),'kuitheffen');assert(!run('/wandeling|bedieningsknop/i.test(translateText(MOVES["lib-hamstring-walkouts"].description))'));
  // English fitness family names stay intact in every UI language, even with a stale/bad cached pack.
- for(const lang of ['en','nl','de','es','fr','it']){
+ for(const lang of ['en','nl','es']){
   h.context.lang=lang;run('chooseLanguage(lang)');
   assert(run('Object.values(MOVEMENT_FAMILIES).every(f=>translateText(f.label)===f.label)'));
   const html=run('renderChoiceFamilies(libraryForGroup("squat"),m=>m.name)');assert(html.includes('<strong data-no-i18n>Squats</strong>'));assert(!/Kraakpanden|Goedemorgen|Kikkerpompen/.test(html));
