@@ -316,7 +316,7 @@ function exerciseUICopy(){return EXERCISE_UI_COPY[currentLanguage()]||EXERCISE_U
 function difficultyStars(min,max=min,loadDependent=false){
  min=Math.max(1,Math.min(5,Math.round(Number(min)||1)));max=Math.max(min,Math.min(5,Math.round(Number(max)||min)));
  const t=exerciseUICopy(),range=min===max?String(min):`${min}–${max}`,label=`${t.difficulty}: ${range} ${t.of} 5${loadDependent?' · '+t.load:''}`;
- return `<span class="difficulty-stars" data-no-i18n role="img" aria-label="${esc(label)}" title="${esc(label)}">${Array.from({length:5},(_,i)=>`<span aria-hidden="true" class="${i<min?'filled':i<max?'range':'empty'}">${i<max?'★':'☆'}</span>`).join('')}</span>`;
+ return `<span class="difficulty-stars" data-no-i18n role="img" aria-label="${esc(label)}" title="${esc(label)}">${Array.from({length:5},(_,i)=>`<span aria-hidden="true" class="${i<min?'star-filled':i<max?'star-range':'star-empty'}">${i<max?'★':'☆'}</span>`).join('')}</span>`;
 }
 function compactExerciseRow(row,i){
  const m=row.main,t=exerciseUICopy(),name=m?.name||translateText('Choose an available exercise');
