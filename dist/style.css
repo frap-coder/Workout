@@ -256,3 +256,55 @@ footer[hidden]{display:none!important}
  .workout-home>.workout-compact-list{width:96%}
  .workout-compact-list .compact-exercise{grid-template-columns:14px minmax(0,1fr) 84px;gap:6px;padding:8px}
 }
+
+/* Compact layouts, preserving the touch targets of interactive controls. */
+.shell .heading,.shell .home-heading,.shell .setup-heading{margin-block:6px 10px}
+.shell .heading h1,.shell .setup-heading h1,.shell .home-heading h1{font-size:clamp(22px,6vw,28px);line-height:1.16;margin-block:4px}
+.shell .section,.onboarding .section{padding:14px;margin-block:10px;border-radius:14px}
+.shell .section h2,.onboarding h2{font-size:17px;margin-block:0 8px}
+.shell .section p,.onboarding p{margin-block:5px;line-height:1.4}
+.shell .wide{gap:8px}
+.shell .wide>.section,.shell .wide>.plan-drawer{margin-block:0}
+.shell .wide>.folded-section{padding:0 14px}
+.pref-fold>summary,.guide-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.pref-fold>summary:after,.guide-more>summary:after{content:'+';color:var(--mint);font-size:20px}
+.pref-fold[open]>summary:after,.guide-more[open]>summary:after{content:'−'}
+.pref-fold[open]{padding-bottom:12px}
+.shell .pose-options button{padding:8px;gap:4px}
+.shell .pose-options img{height:48px}
+.workout-home>.home-start{margin-block:8px;padding:8px 12px}
+.workout-home .week-inline,.workout-home .personal-level{margin-block:4px}
+.workout-home .home-summary{margin-block:4px}
+dialog#modal{padding:16px;max-height:90dvh}
+#modal .picker-top{margin-bottom:8px;gap:8px}
+#modal .picker-top h2{font-size:21px;margin:3px 0}
+#modal .explanation-meta{padding:0 0 6px}
+#modal .explanation-actions{margin-top:8px;padding-top:8px}
+#modal .picker-current{margin-bottom:6px}
+#modal .option-copy p,#modal .picker-search label{margin-block:4px}
+#modal .picker-search input{margin-block:4px;padding-block:9px}
+#modal .picker-filters{margin-block:4px}
+#modal .movement-coaching,.exercise-instructions .movement-coaching{padding:0;margin:6px 0;background:none;border:0}
+.movement-coaching .movement-pictogram.large,.movement-coaching>.movement-pair{padding:8px 12px;margin:4px 0 8px}
+.movement-coaching .movement-pictogram.large svg{height:60px;width:78px}
+.movement-coaching .movement-pair img{height:82px}
+#modal .movement-coaching h4,.exercise-instructions .movement-coaching h4{margin:10px 0 3px;font-size:14px}
+body .movement-coaching :is(p,ol,ul,li){margin-block:4px;font-size:14px;line-height:1.4}
+body .movement-coaching :is(ol,ul){padding-left:22px}
+.movement-coaching .guide-more{border-top:1px solid var(--line);margin:0}
+.movement-coaching .guide-more>summary{color:var(--mint);font-size:14px}
+.training-screen .training-top h1{font-size:20px;margin-block:2px}
+.training-screen .training-clock,.training-screen .exercise{padding:12px;margin-block:8px}
+.training-screen .exercise-main{gap:8px}
+.training-screen .exercise-copy p,.training-next p{margin-block:4px;line-height:1.35}
+.training-screen .move-selector{margin-block:8px}
+.shell .history,.shell .setup-actions{padding-block:10px}
+@media(max-width:600px){
+ #app>header{padding-block:9px}
+ .shell .wide{display:grid;grid-template-columns:minmax(0,1fr)}
+ .shell .section{padding:12px}
+ .shell .section.folded-section{padding-block:0}
+ .shell .setup-heading>p{margin:4px 0}
+ .shell .onboarding .setup-step{gap:8px}
+ #modal .exercise-picker .option-copy{min-width:0}
+}

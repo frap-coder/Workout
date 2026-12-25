@@ -52,7 +52,7 @@ function savedRoundsCaption(h){return h.roundTrackingVersion===1&&Number.isInteg
 function roundResult(s){const r=roundProgress(s);return r.tracked?`<p class="saved-rounds">${localizedText(completedRoundsText(r.completed))}${r.partial?'<small>Rounds counted from the update onward</small>':''}</p>`:'';}
 function roundOverview(){
  const tracked=profile().history.filter(h=>h.roundTrackingVersion===1),total=tracked.reduce((n,h)=>n+(h.completedRounds||0),0);
- return `<section class="section round-overview"><h2>Rounds overview</h2><strong class="round-total">${total}</strong><span>Recorded rounds</span><p class="small muted">One round is one confirmed set of each of the five exercises. Earlier sessions without set confirmations show Rounds not recorded.</p><p>${localizedText(message(tracked.length===1?'{count} session with round tracking':'{count} sessions with round tracking',{count:tracked.length}))}</p></section>`;
+ return `<section class="section round-overview"><h2>Rounds overview</h2><strong class="round-total">${total}</strong><span>Recorded rounds</span><p>${localizedText(message(tracked.length===1?'{count} session with round tracking':'{count} sessions with round tracking',{count:tracked.length}))}</p></section>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-action]');if(!b||b.disabled)return;if(b.dataset.action==='complete-set')completeExerciseSet(Number(b.dataset.i));if(b.dataset.action==='undo-set')undoExerciseSet(Number(b.dataset.i));});
 
