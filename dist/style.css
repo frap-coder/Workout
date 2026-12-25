@@ -252,7 +252,6 @@ footer[hidden]{display:none!important}
 .workout-compact-list .compact-copy small{margin-top:3px}
 .workout-compact-list .compact-level{gap:5px}
 .workout-compact-list .compact-actions{padding:0 10px;flex-wrap:wrap;gap:0 14px}
-.workout-compact-list .compact-actions :is(.change-exercise-link,.examples-link){min-height:44px}
 @media(max-width:360px){
  .workout-home>.workout-compact-list{width:96%}
  .workout-compact-list .compact-exercise{grid-template-columns:14px minmax(0,1fr) 84px;gap:6px;padding:8px}
