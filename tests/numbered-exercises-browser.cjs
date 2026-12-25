@@ -10,6 +10,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   await page.locator('#launch').waitFor({state:'detached'});
   for(const type of ['Push','Pull','Lower','Full Body']){
    await page.evaluate(type=>{profile().schedule=[{type,custom:null}];profile().rotationIndex=0;profile().workoutOverrides=null;profile().session=null;day=0;tab='Workout';render();},type);
+   const aligned=await page.evaluate(()=>{const timer=document.querySelector(".home-start").getBoundingClientRect();return [...document.querySelectorAll(".numbered-exercise")].every(el=>{const box=el.getBoundingClientRect();return Math.abs(timer.left-box.left)<1&&Math.abs(timer.right-box.right)<1})});assert(aligned,"Exercise cards must align with the timer");
    assert.deepEqual(await page.locator('.compact-index').allTextContents(),['1','2','3','4','5']);assert.equal(await page.locator('.compact-exercise img,.compact-exercise svg').count(),0);
    assert.equal(await page.locator('.compact-exercise .difficulty-stars').count(),5);assert(!/Niveau \d\/5/.test(await page.locator('.workout-compact-list').textContent()));
    assert.equal(await page.locator('[data-action="exercise-info"]').count(),5);assert.equal(await page.locator('.explanation-affordance').filter({hasText:'Uitleg bekijken'}).count(),5);
