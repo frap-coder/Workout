@@ -221,9 +221,9 @@ header .brand small{font-family:Manrope,sans-serif}
 .training-screen .exercise h3{font-size:21px;overflow-wrap:anywhere}
 @media(max-width:375px){header .brand{font-size:16px}.training-screen .exercise h3{font-size:19px}}
 
-.pose-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pose-options button{display:grid;place-items:center;gap:9px;padding:14px}
-.pose-options img{height:80px}
+.pose-options{display:flex;flex-wrap:wrap;gap:12px}
+.pose-options button{flex:1 1 7em;min-width:0;overflow-wrap:anywhere;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;gap:9px;padding:14px}
+.pose-options img{height:80px;max-width:100%;object-fit:contain}
 .pose-options button[aria-pressed=true]{background:#153d42;color:var(--mint);border:1px solid var(--mint)}
 .movement-art{object-fit:contain;height:44px;width:48px;flex:none}
 .movement-pair{display:flex;align-items:center;justify-content:center;gap:4%;margin:12px 0;color:var(--mint);font-size:23px}
