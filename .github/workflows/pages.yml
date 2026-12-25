@@ -61,6 +61,7 @@ jobs:
           node tests/smart-workouts.cjs
           node tests/variation.cjs
           node tests/exercise-guidance.cjs
+          node tests/exercise-overview.cjs
           node tests/catalog-carries.cjs
           node tests/arm-variety.cjs
           node tests/forearms-timer.cjs
@@ -82,6 +83,8 @@ jobs:
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/languages-browser.cjs
       - name: Check exercise guidance and offline access
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/exercise-guidance-browser.cjs
+      - name: Check numbered exercise instructions and stars
+        run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/numbered-exercises-browser.cjs
       - name: Check surprise selections and video searches
         run: NODE_PATH="$RUNNER_TEMP/workout-browser/node_modules" node tests/surprise-browser.cjs
       - name: Check Android runtime bridge behavior

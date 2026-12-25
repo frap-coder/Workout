@@ -34,7 +34,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   await page.locator('[data-setup="apply"]').click();await page.locator('.compact-exercise').first().waitFor();
   await page.waitForFunction(()=>document.querySelector('#runtime-status')?.hidden===true && document.querySelector('#runtime-status').textContent==='');
   assert.equal(await page.evaluate(async()=>(await navigator.serviceWorker.getRegistrations()).length),0);
-  await page.locator('.workout-compact-list > li > .examples-link').first().click();
+  await page.locator('.workout-compact-list .compact-actions > .examples-link').first().click();
   await page.waitForFunction(()=>nativeCalls.some(c=>c.method==='openExternal'));
   const query=new URL(await page.evaluate(()=>nativeCalls.find(c=>c.method==='openExternal').options.url));assert.equal(query.searchParams.get('tbm'),'vid');assert.equal(ctx.pages().length,1);
   await page.locator('[data-action="tab"][data-tab="Settings"]').click();assert.equal(await page.locator('#update-app-button').count(),0);

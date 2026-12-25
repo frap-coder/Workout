@@ -1,0 +1,32 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
+(async()=>{
+ const root=path.join(__dirname,'../dist'),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+ const server=http.createServer((req,res)=>{const file=path.join(root,new URL(req.url,'http://localhost').pathname.slice(1)||'index.html');fs.readFile(file,(error,data)=>{res.writeHead(error?404:200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(error?'Not found':data);});});
+ await new Promise(resolve=>server.listen(4192,'127.0.0.1',resolve));let browser;
+ try{
+  browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+  const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage(),errors=[];page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:4192');await page.waitForFunction(()=>typeof bootReady!=='undefined');await page.evaluate(async()=>{await bootReady;await chooseLanguage('nl');profile().onboardingComplete=true;profile().equipment=EQUIPMENT.slice();profile().session=null;profile().workoutOverrides=null;day=0;tab='Workout';render();});
+  await page.locator('#launch').waitFor({state:'detached'});
+  for(const type of ['Push','Pull','Lower','Full Body']){
+   await page.evaluate(type=>{profile().schedule=[{type,custom:null}];profile().rotationIndex=0;profile().workoutOverrides=null;profile().session=null;day=0;tab='Workout';render();},type);
+   assert.deepEqual(await page.locator('.compact-index').allTextContents(),['1','2','3','4','5']);assert.equal(await page.locator('.compact-exercise img,.compact-exercise svg').count(),0);
+   assert.equal(await page.locator('.compact-exercise .difficulty-stars').count(),5);assert(!/Niveau \d\/5/.test(await page.locator('.workout-compact-list').textContent()));
+   assert.equal(await page.locator('[data-action="exercise-info"]').count(),5);assert.equal(await page.locator('.explanation-affordance').filter({hasText:'Uitleg bekijken'}).count(),5);
+   for(let i=0;i<5;i++){
+    const name=await page.locator('.compact-copy strong').nth(i).textContent();await page.locator('[data-action="exercise-info"]').nth(i).click();await page.locator('#modal .exercise-explanation').waitFor();
+    assert.equal(await page.locator('#exercise-info-title').textContent(),name);assert(await page.locator('#modal .movement-coaching').isVisible());assert(await page.locator('#modal .movement-pair,#modal .movement-pictogram').isVisible());
+    assert.equal(await page.locator('#modal .movement-coaching ol>li').count(),3);await page.locator('#modal .picker-top [data-action="close"]').click();
+   }
+  }
+  for(const width of [320,360,390,1280]){
+   await page.setViewportSize({width,height:844});await page.evaluate(()=>window.scrollTo(0,0));const start=await page.locator('#start-btn').boundingBox(),nav=await page.locator('nav').boundingBox();assert(start.y>=0&&start.y+start.height<Math.min(844,width<600?nav.y:844));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  }
+  await page.setViewportSize({width:390,height:844});await page.locator('[data-action="exercise-info"]').first().focus();await page.keyboard.press('Enter');assert(await page.locator('#modal .exercise-explanation').isVisible());await page.keyboard.press('Escape');
+  await page.locator('.change-exercise-link').first().click();assert(await page.locator('#picker-title').isVisible());await page.locator('.picker-top [data-action="close"]').click();
+  await page.screenshot({path:'/tmp/done-in-20-numbered-overview.png',fullPage:true});
+  await page.locator('#start-btn').click();await page.locator('.training-screen').waitFor();await page.locator('[data-action="add-reps"][data-amount="5"]').click();await page.locator('.exercise-instructions>summary').click();assert(await page.locator('.exercise-instructions .movement-pictogram,.exercise-instructions .movement-pair').isVisible());assert.equal(await page.evaluate(()=>countTotal(repEntries(activeSession()))),5);
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await page.locator('.training-screen').waitFor();await page.locator('.exercise-instructions>summary').click();assert.equal(await page.locator('.exercise-instructions .movement-coaching ol>li').count(),3);assert.equal(await page.evaluate(()=>countTotal(repEntries(activeSession()))),5);
+  assert.deepEqual(errors,[]);console.log('PASS numbered instruction-first cards, five stars, all workout types, touch/keyboard actions, start above fold, responsive layout and offline instructions.');
+ }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+})().catch(error=>{console.error(error);process.exit(1)});
