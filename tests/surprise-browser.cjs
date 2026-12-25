@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
   const ctx=await browser.newContext({viewport:{width:390,height:844}}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   let searches=0;await ctx.route('https://www.google.com/search?*',async route=>{searches++;await route.fulfill({status:200,contentType:'text/html',body:'<h1>Google Videos test destination</h1>'});});
-  await page.goto('http://127.0.0.1:4176');await page.evaluate(async()=>{await bootReady;chooseLanguage('nl');profile().onboardingComplete=true;tab='Workout';openSetup();});
+  await page.goto('http://127.0.0.1:4176');await page.evaluate(async()=>{await bootReady;await chooseLanguage('nl');profile().onboardingComplete=true;tab='Workout';openSetup();});
   assert.equal(await page.locator('label[for="setup-system"]').textContent(),'Schema');assert.equal(await page.locator('#setup-system option[value="ppl"]').textContent(),'Push / Pull / Lower');
   await page.evaluate(()=>{setupDraft.step=2;setupDraft.equipment=['Bodyweight','Kettlebells'];render();});
   assert(await page.getByRole('heading',{name:'Heb je twee kettlebells van hetzelfde gewicht?',exact:true}).isVisible());

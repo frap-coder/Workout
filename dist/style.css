@@ -243,3 +243,5 @@ footer[hidden]{display:none!important}
 @media(max-width:360px){.workout-compact-list .compact-exercise{grid-template-columns:20px minmax(0,1fr) 88px;padding:13px 10px;gap:8px}.workout-compact-list .compact-copy strong{font-size:14px}.workout-compact-list .compact-copy small{font-size:11px}.workout-compact-list .explanation-affordance{font-size:10px}.difficulty-stars{font-size:15px}.exercise-explanation .picker-top h2{font-size:21px}}
 
 .workout-home>.home-start{margin:12px 0 18px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.workout-home>.home-start .primary{min-height:54px}.workout-home .home-summary{margin-top:4px}.compact-actions .change-exercise-link,.compact-actions .examples-link{min-height:48px}
+
+.movement-pictogram.large svg{max-width:38%}.movement-pictogram.large figcaption{min-width:0;flex:1;overflow-wrap:anywhere}
