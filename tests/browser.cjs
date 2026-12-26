@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'../dist');
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 (async()=>{
  const server=http.createServer((req,res)=>{const p=path.join(root,new URL(req.url,'http://localhost').pathname.replace(/^\//,'')||'index.html');if(!p.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}fs.readFile(p,(e,data)=>{res.writeHead(e?404:200,{'Content-Type':types[path.extname(p)]||'text/plain'});res.end(e?'Not found':data);});});await new Promise(r=>server.listen(4173,'127.0.0.1',r));
  let browser;

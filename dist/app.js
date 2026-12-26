@@ -285,21 +285,15 @@ function poseLabels(){
 }
 function poseOptions(){
  const [title,...labels]=poseLabels();
- return `<section class="section" data-no-i18n><h2>${title}</h2><div class="pose-options" role="group" aria-label="${title}">${['a','b'].map((key,i)=>`<button type="button" data-pose="${key}" aria-pressed="${poseStyle()===key}"><img src="poses/${key}00.png" alt="">${labels[i]}</button>`).join('')}</div></section>`
+ return `<section class="section" data-no-i18n><h2>${title}</h2><div class="pose-options" role="group" aria-label="${title}">${['a','b'].map((key,i)=>`<button type="button" data-pose="${key}" aria-pressed="${poseStyle()===key}">${movementStylePreview(key)}${labels[i]}</button>`).join('')}</div></section>`
 }
-function movementArt(m,large=false){
- const index=['halo','pullapart','bandtri','pike','kneepush'].findIndex(k=>m?.name&&MOVES[k]?.name===m.name);
- if(index<0)return m?movementDiagram(m,large):'';
- const src='poses/'+poseStyle()+index;
- const img=n=>`<img class="movement-art" src="${src}${n}.png" alt="">`;
- return large?`<div class="movement-pair" aria-hidden="true">${img(0)}<span>${index===0?'↻':'→'}</span>${img(1)}</div>`:img(index===1?1:0)
-}
+function movementArt(m,large=false){return m?movementIllustration(m,large):'';}
 document.addEventListener('click',e=>{
  const button=e.target.closest('button[data-pose]');
  if(!button)return;
  try{localStorage.setItem('done20.illustrations',button.dataset.pose)}catch{toast('Storage unavailable. Your changes could not be saved.');return}
  document.querySelectorAll('[data-pose]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- document.querySelectorAll('.movement-art').forEach(img=>img.src=img.src.replace(/poses\/[ab]/,'poses/'+poseStyle()));
+ document.querySelectorAll('[data-classic-movement]').forEach(figure=>{const m=MOVES[figure.dataset.classicMovement];if(m)figure.outerHTML=movementIllustration(m,figure.dataset.size==='large');});
 });
 
 

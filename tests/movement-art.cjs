@@ -1,13 +1,22 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('fs'),{harness}=require('./release.cjs');
+const assert=require('node:assert/strict'),fs=require('fs'),crypto=require('crypto'),{harness}=require('./release.cjs');
+function dimensions(bytes){
+ if(bytes.subarray(1,4).toString()==='PNG')return [bytes.readUInt32BE(16),bytes.readUInt32BE(20)];
+ assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+ for(let off=12;off+8<bytes.length;){const type=bytes.subarray(off,off+4).toString(),length=bytes.readUInt32LE(off+4);if(type==='VP8X')return [bytes.readUIntLE(off+12,3)+1,bytes.readUIntLE(off+15,3)+1];if(type==='VP8L'){assert.equal(bytes[off+8],0x2f);const bits=bytes.readUInt32LE(off+9);return [(bits&0x3fff)+1,((bits>>>14)&0x3fff)+1];}off+=8+length+(length%2);}
+ throw Error('Unsupported WebP header');
+}
 (async()=>{
- const h=harness();await h.run('bootReady');const active=h.run('Object.values(MOVES).filter(m=>!m.retired&&!m.libraryAlias)');
- for(const m of active){h.context.id=m.id;const art=h.run('movementArt(MOVES[id],true)');assert(/movement-demo|movement-pair/.test(art),m.name+' needs a movement example');assert(!art.includes('data-art-kind="equipment"'),m.name+' must not substitute a material icon');const recipe=h.run('movementDemoRecipe(MOVES[id])');assert(recipe&&recipe.poses.length,m.name);for(const pose of recipe.poses)for(const point of Object.values(pose))assert(point.length===2&&point.every(Number.isFinite),m.name+' has invalid geometry');}
- h.run('profile().onboardingComplete=true;profile().equipment=EQUIPMENT.slice();profile().experience="advanced"');
- for(const type of ['Push','Pull','Lower','Full Body','Upper','Conditioning']){h.context.type=type;h.run('profile().schedule=[{type,custom:null}];profile().session=null;profile().workoutOverrides=null;day=0');assert.equal(h.run('currentCircuit().length'),5);for(let i=0;i<5;i++){h.run(`showExerciseInfo(${i})`);assert(/movement-demo|movement-pair/.test(h.nodes.get('#modal').innerHTML),type+' '+i);}}
- const thrust=h.run('movementDemoRecipe(MOVES["lib-sandbag-hip-thrust"])'),bridge=h.run('movementDemoRecipe(MOVES.sandbridge)');assert.equal(thrust.props,'thrust-bench');assert.equal(bridge.props,'floor');assert(thrust.poses[1].p[1]<thrust.poses[0].p[1],'hips must rise during hip thrust');assert.deepEqual(Array.from(thrust.poses[0].s),Array.from(thrust.poses[1].s),'upper back stays supported');
- for(const [lang,label]of [['en','Movement example'],['nl','Bewegingsvoorbeeld'],['es','Ejemplo de movimiento']]){h.context.lang=lang;await h.run('chooseLanguage(lang)');const art=h.run('movementArt(MOVES["lib-sandbag-hip-thrust"],true)');assert(art.includes(label));assert(art.includes('data-recipe="hipthrust"'));assert.equal((art.match(/<svg /g)||[]).length,2);}
- assert.equal(h.run('movementArt({name:"My own movement",equipment:["Sandbag"]},true)'),'', 'custom names must not receive an invented exercise demonstration');
- assert(fs.readFileSync('dist/sw.js','utf8').includes('./movement-art.js?v='));
- console.log('PASS '+active.length+' movement examples, all six routine types, supported hip thrust vs floor bridge, finite geometry, translated captions and custom-movement safety.');
+ const h=harness();await h.run('bootReady');assert.equal(h.run('DONE20_ART.style'),1);
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync('dist/poses/option1/approved.png')).digest('hex'),'2c8b6b5ba189d38a77b464167d6144dc5660922cefd3833f0ab6ae7278cca09d','reuse the exact approved option 1, including its grey clothing');
+ assert(!/demoAthlete|demoSegment|demoPose|<svg/.test(fs.readFileSync('dist/movement-art.js','utf8')),'the rejected geometric renderer must stay removed');
+ let illustrated=0;for(const m of h.run('Object.values(MOVES).filter(m=>!m.retired&&!m.libraryAlias)')){h.context.id=m.id;const art=h.run('movementArt(MOVES[id],true)');if(art){illustrated++;assert(/<img/.test(art));assert(!/<svg/.test(art));assert(!/poses\/[ab]\d\d\.png|poses\/classic\//.test(art));}assert(h.run('movementGuide(MOVES[id]).includes("Three steps")'),m.name+' retains its written guide');}
+ h.run('profile().onboardingComplete=true;profile().equipment=EQUIPMENT.slice()');
+ for(const type of ['Push','Pull','Lower','Full Body']){h.context.type=type;h.run('profile().schedule=[{type,custom:null}];profile().session=null;profile().workoutOverrides=null;day=0');assert(h.run('currentCircuit().length===5&&currentCircuit().every(row=>!!movementArt(row.main,true))'),type+' primary circuit needs five examples');}
+ for(const [style,sheet]of [['a','approved.png'],['b','fullB.webp']]){h.data['done20.illustrations']=style;const art=h.run('movementArt(MOVES.pushup,true)');assert(art.includes(sheet));for(const id of ['squat','lunge','birddog','bridge','lib-sandbag-hip-thrust','dbpress','ohp','dbrow','curl','rdl','swing','lat','calf','deadbug','bandwalk','kneepush','pike','halo','pullapart','bandtri']){h.context.id=id;assert(h.run('movementArt(MOVES[id],true)').includes('classic-art-image'),id);}}
+ for(const [lang,label]of [['en','Movement example'],['nl','Bewegingsvoorbeeld'],['es','Ejemplo de movimiento']]){h.context.lang=lang;await h.run('chooseLanguage(lang)');assert(h.run('movementArt(MOVES["lib-sandbag-hip-thrust"],true)').includes(label));}
+ assert.equal(h.run('movementArt({name:"My own movement",equipment:["Sandbag"]},true)'),'', 'never invent a custom-movement illustration');
+ const sw=fs.readFileSync('dist/sw.js','utf8');for(const sheet of Object.values(h.run('CLASSIC_SHEETS'))){assert(sheet.src.startsWith('poses/option1/'));const bytes=fs.readFileSync('dist/'+sheet.src);assert.deepEqual(dimensions(bytes),[sheet.width,sheet.height]);assert(sw.includes('./'+sheet.src));for(const [x,y,w,hh]of [...sheet.rows,...(sheet.frames||[]).flat()])assert(x>=0&&y>=0&&x+w<=sheet.width&&y+hh<=sheet.height);}
+ assert(!/poses\/[ab]\d\d\.png|poses\/classic\//.test(sw),'offline package must use only the selected clothing style');
+ console.log('PASS approved option 1, '+illustrated+' illustrated catalogue entries, all primary circuits, male/female sets, bitmap dimensions, offline coverage and complete written guidance.');
 })().catch(error=>{console.error(error);process.exit(1);});

@@ -1,29 +1,15 @@
 <!doctype html>
-<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Done in 20 · Oefenillustraties</title>
-<link rel="stylesheet" href="style.css?v=20261225-picker">
-<style>
-body{padding:0 16px 30px}main{max-width:480px;margin:auto}h1{font-size:24px}h2{font-size:16px;margin:0}.topline{display:flex;align-items:center;justify-content:space-between;margin:20px 0}.topline img{width:44px}.topline a{color:var(--mint)}.pose-options{margin:18px 0 8px}.pose-options button{flex-basis:40%}#feedback{color:var(--mint);font-size:14px;min-height:22px}#gallery .section{margin:10px 0;padding:16px}#gallery .movement-pair{margin:16px 0 0}#gallery img{max-height:90px}
-</style>
-<main><div class="topline"><img src="icon.svg" alt="Done in 20"><a href="./">Done in 20 →</a></div>
-<h1 id="heading">Oefenillustraties</h1>
-<div role="group" aria-labelledby="heading" class="pose-options"><button data-style="a"><img src="poses/a00.png" alt="">Vrouw</button><button data-style="b"><img src="poses/b00.png" alt="">Man</button></div>
-<div role="status" id="feedback"></div><div id="gallery"></div></main>
-<script>
-const key='done20.illustrations',buttons=document.querySelectorAll('button[data-style]');
-let pref='a';try{if(localStorage.getItem(key)==='b')pref='b'}catch{}
+<html lang="en" data-reps-app="4"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Done in 20 · Illustrations</title><link rel="stylesheet" href="style.css?v=20261225-option1-1"><script src="pose-atlases.js?v=20261225-option1-1"></script><style>
+body{padding:18px 16px 32px}main{display:block;max-width:480px;margin:auto}h1{font-size:24px}h2{font-size:16px;margin:0 0 12px}.gallery-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.gallery-top img{width:44px}.gallery-top a{color:var(--mint)}.pose-options{display:flex;gap:12px;margin:18px 0}.pose-options button{flex:1;min-height:48px}.pose-options [aria-pressed=true]{border-color:var(--mint);background:#193b43}#gallery .section{padding:16px;margin:12px 0}.classic-art-viewport{background:#0b1528}
+</style></head><body><main><div class="gallery-top"><img src="icon.svg" alt="Done in 20"><a href="./">Done in 20 →</a></div><h1 id="heading">Exercise illustrations</h1><div class="pose-options" role="group" aria-labelledby="heading"><button data-style="a">Woman</button><button data-style="b">Man</button></div><div id="gallery"></div></main><script>
+'use strict';
+const copy={en:['Exercise illustrations','Woman','Man'],nl:['Oefenillustraties','Vrouw','Man'],es:['Ilustraciones de ejercicios','Mujer','Hombre']};let language='en',pref='a';try{const value=localStorage.getItem('daily-reps-language');if(copy[value])language=value;if(localStorage.getItem('done20.illustrations')==='b')pref='b';}catch{}
+document.documentElement.lang=language;document.querySelector('#heading').textContent=copy[language][0];document.querySelectorAll('[data-style]').forEach((button,i)=>button.textContent=copy[language][i+1]);
 function show(style){
- for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.style===style));
- document.querySelector('#gallery').innerHTML=[4,0,1,2,3].map(i=>{
- const title=['Kettlebell Halo','Banded Pull-Aparts','Banded Triceps Pushdowns','Pike Push-ups','Kneeling Push-ups'][i];
- const src='poses/'+style+i;
- return '<section class="section"><h2>'+title+'</h2><div class="movement-pair"><img alt="" src="'+src+'0.png"><span aria-hidden="true">'+(i?'→':'↻')+'</span><img alt="" src="'+src+'1.png"></div></section>'
- }).join('')
+ const male=style==='b',sheets=globalThis.DONE20_ART.sheets;
+ document.querySelectorAll('[data-style]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.style===style)));
+ const entries=[['Push-ups',male?'fullB':'approved',male?1:0],['Squats',male?'approved':'fullA',male?1:0],['Sandbag Hip Thrust',male?'hipB':'hipA',0],['Kettlebell Halo',male?'legacyB':'legacyA',0],['Banded Pull-Aparts',male?'legacyB':'legacyA',1],['Dead Bugs','core',male?4:0]];
+ document.querySelector('#gallery').innerHTML=entries.map(([name,key,row])=>{const sheet=sheets[key],[x,y,w,h]=sheet.rows[row],ratio=w/h;return `<section class="section"><h2>${name}</h2><span class="classic-art-viewport" style="aspect-ratio:${ratio};max-width:${142*ratio}px"><img class="classic-art-image" alt="${name}" src="${sheet.src}" style="width:${sheet.width/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%">${!sheet.noArrow&&sheet.columns===2?'<span class="classic-direction" aria-hidden="true">→</span>':''}</span></section>`;}).join('');
 }
-show(pref);
-for(const button of buttons)button.onclick=()=>{
- const next=button.dataset.style;show(next);
- const status=document.getElementById('feedback');
- try{localStorage.setItem(key,next);status.textContent='Opgeslagen in deze browser.'}catch{status.textContent='Voorbeeld · opslaan is niet gelukt.'}
-}
-</script></html>
+document.querySelectorAll('[data-style]').forEach(button=>button.addEventListener('click',()=>{pref=button.dataset.style;try{localStorage.setItem('done20.illustrations',pref)}catch{}show(pref)}));show(pref);
+</script></body></html>

@@ -23,7 +23,7 @@ const {harness}=require('./release.cjs');
  run('profile().bans=["lunge"]');assert(!run('alternativesFor(currentCircuit()[0],0).some(m=>/lunge/i.test(m.name))'));
  run('profile().bans=[];profile().equipment=["Bodyweight"];openAlts.add(0)');
  assert(run('alternativesFor(currentCircuit()[0],0).every(m=>m.equipment.every(e=>e==="Bodyweight"))'));
- run('openExercisePicker(0)');const html=context.document.querySelector('#modal').innerHTML;assert(html.includes('data-exercise-search'));assert(html.includes('Quads &amp; legs'));assert(html.includes('difficulty-stars'));assert(!html.includes('<img'));
+ run('openExercisePicker(0)');const html=context.document.querySelector('#modal').innerHTML;assert(html.includes('data-exercise-search'));assert(html.includes('Quads &amp; legs'));assert(html.includes('difficulty-stars'));for(const row of html.matchAll(/<article class="alternative-option"[\s\S]*?<\/article>/g))assert(!row[0].includes('<img'),'keep images inside opened instructions, not compact result rows');
  // A filtered result keeps its original choice index, then swaps that exact exercise.
  run('profile().equipment=EQUIPMENT.slice();profile().bans=[]');
  const chosen=run('alternativesFor(currentCircuit()[0],0).findIndex(m=>m.id==="lunge")');
