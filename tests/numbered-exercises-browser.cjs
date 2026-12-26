@@ -29,6 +29,16 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   await page.locator('[data-action="exercise-info"]').first().click();
   await page.waitForFunction(()=>{const img=document.querySelector('#modal .classic-art-image');return img?.complete&&img.naturalWidth===1254});const original=page.locator('#modal .classic-art-image');assert((await original.getAttribute('src')).endsWith('approved.png'));assert(await original.evaluate(img=>img.complete&&img.naturalWidth===1254));assert.equal(await page.locator('#modal .movement-coaching svg').count(),0);
   await page.screenshot({path:'/tmp/done-in-20-original-pushups.png',fullPage:true});await page.locator('#modal .picker-top [data-action="close"]').click();
+  // Reported illustration corrections: exact equipment and formerly missing movements.
+  for(const [id,sheet,count] of [['dbrow','rowFixed',2],['lat','bandPulldownFixed',2],['lib-cable-lat-pulldown','cablePulldown',2],['new-db-suitcase-carry','suitcaseCarry',2],['lib-dumbbell-zottman-curl','zottmanCurl',3],['new-pullup','pullup',2]]){
+   await page.evaluate(id=>{const rows=clone(circuit(0));rows[0]={main:clone(MOVES[id]),alt:null};profile().schedule[0].custom=rows;render();},id);
+   await page.locator('[data-action="exercise-info"]').first().click();
+   await page.waitForFunction(()=>[...document.querySelectorAll('#modal .classic-art-image')].every(img=>img.complete&&img.naturalWidth>0));
+   assert.equal(await page.locator('#modal .classic-art-image').count(),count,id);
+   assert((await page.locator('#modal .classic-art-image').first().getAttribute('src')).endsWith(sheet+'.webp'),id);
+   assert.equal(await page.locator('#modal .movement-coaching ol>li').count(),3);
+   await page.locator('#modal .picker-top [data-action="close"]').click();
+  }
   // Reproduce the reported Sandbag Hip Thrust: a movement example, not a bag symbol.
   await page.evaluate(()=>{profile().experience='advanced';profile().schedule=[{type:'Lower',custom:null}];profile().workoutOverrides=null;day=0;const rows=clone(circuit(0));rows[2]={main:clone(MOVES['lib-sandbag-hip-thrust']),alt:null};profile().schedule[0].custom=rows;render();});
   await page.locator('[data-action="exercise-info"]').nth(2).click();
@@ -38,8 +48,8 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
   await page.screenshot({path:'/tmp/done-in-20-numbered-overview.png',fullPage:true});
   await page.locator('#start-btn').click();await page.locator('.training-screen').waitFor();await page.evaluate(()=>{activeSession().activeSlot=2;render();});await page.locator('[data-action="add-reps"][data-amount="5"]').click();await page.locator('.exercise-instructions>summary').click();assert(await page.locator('.exercise-instructions .movement-demo,.exercise-instructions .movement-pair').isVisible());assert.equal(await page.evaluate(()=>countTotal(repEntries(activeSession()))),5);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await page.locator('.training-screen').waitFor();await page.locator('.exercise-instructions>summary').click();assert.equal(await page.locator('.exercise-instructions .movement-coaching ol>li').count(),3);await page.waitForFunction(()=>{const img=document.querySelector('.exercise-instructions .classic-art-image');return img?.complete&&img.naturalWidth>0});assert(await page.locator('.exercise-instructions .movement-demo[data-movement="lib-sandbag-hip-thrust"] img').first().evaluate(img=>img.complete&&img.naturalWidth>0));assert.equal(await page.evaluate(()=>countTotal(repEntries(activeSession()))),5);
-  await page.goto('http://127.0.0.1:4192/illustrations.html');await page.locator('#gallery .section').first().waitFor();await page.waitForFunction(()=>[...document.querySelectorAll('#gallery img')].every(img=>img.complete&&img.naturalWidth>0));assert.equal(await page.locator('#gallery .section').count(),6);
-  await page.locator('[data-style="b"]').click();await page.waitForFunction(()=>[...document.querySelectorAll('#gallery img')].every(img=>img.complete&&img.naturalWidth>0));assert((await page.locator('#gallery img').first().getAttribute('src')).endsWith('fullB.webp'));
+  await page.goto('http://127.0.0.1:4192/illustrations.html');await page.locator('#gallery .section').first().waitFor();await page.waitForFunction(()=>[...document.querySelectorAll('#gallery img')].every(img=>img.complete&&img.naturalWidth>0));assert.equal(await page.locator('#gallery .section').count(),12);
+  await page.locator('[data-style="b"]').click();await page.waitForFunction(()=>[...document.querySelectorAll('#gallery img')].every(img=>img.complete&&img.naturalWidth>0));assert((await page.locator('#gallery img').first().getAttribute('src')).endsWith('rowFixed.webp'));
   for(const width of [320,390,1280]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);}
   assert.deepEqual(errors,[]);console.log('PASS numbered instruction-first cards, five stars, all workout types, touch/keyboard actions, start above fold, responsive layout and offline instructions.');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

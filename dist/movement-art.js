@@ -27,11 +27,14 @@ function classicArtwork(m,style=poseStyle()){
  if(['triceps-overhead','band-overhead-extension','cable-overhead-extension'].includes(key))return entry('upperExtra',male?7:3,'Dumbbell Overhead Triceps Extension');
  if(key==='floor-press')return entry('upper',male?4:0,'Dumbbell Floor Press');
  if(['standing-overhead','band-overhead'].includes(key))return entry('upper',male?5:1,'Dumbbell Overhead Press');
- if(key==='bent-row')return entry('upper',male?6:2,'Single-Arm Dumbbell Row');
+ if(key==='bent-row')return entry('rowFixed',male?1:0,'Single-Arm Dumbbell Row');
  if(['curl','band-curl','cable-curl'].includes(key))return entry('upper',male?7:3,'Dumbbell Bicep Curls');
  if(key==='rdl')return entry('lower',male?4:0,'Dumbbell Romanian Deadlift');
  if(key==='move-swing')return entry('lower',male?5:1,'Kettlebell Swings');
- if(key==='pulldown')return entry('lower',male?6:2,'Banded Lat Pulldowns');
+ if(key==='pulldown')return known.equipment.includes('Pulley')?entry('cablePulldown',male?1:0,'Cable Lat Pulldown'):entry('bandPulldownFixed',male?1:0,'Banded Lat Pulldowns');
+ if(known.id==='new-db-suitcase-carry')return entry('suitcaseCarry',male?1:0,known.name);
+ if(known.id==='lib-dumbbell-zottman-curl')return entry('zottmanCurl',male?1:0,known.name);
+ if(known.id==='new-pullup')return entry('pullup',male?1:0,known.name);
  if(key==='calf')return entry('lower',male?7:3,'Standing Calf Raise');
  if(key==='deadbug')return entry('core',male?4:0,'Dead Bugs');
  if(key==='band-walk')return entry('core',male?5:1,'Lateral Band Walk');
@@ -42,7 +45,7 @@ function classicArtwork(m,style=poseStyle()){
 function classicArtViewport(art,large){
  if(art?.sheet?.frames){
   const all=art.sheet.frames[art.row];if(!all?.length)return '';
-  const frames=!large||art.hold?[all[0]]:all,columns=frames.length,width=Math.max(...frames.map(box=>box[2])),height=Math.max(...frames.map(box=>box[3])),ratio=width/height,gap=columns===2?28:8,maxWidth=large?142*ratio*columns+gap*(columns-1):Math.min(60,48*ratio);
+  const frames=!large||art.hold?[all[0]]:all,columns=frames.length,width=Math.max(...frames.map(box=>box[2])),height=Math.max(...frames.map(box=>box[3])),ratio=width/height,gap=columns===2?28:8,maxWidth=large?(art.sheet.displayHeight||142)*ratio*columns+gap*(columns-1):Math.min(60,48*ratio);
   return `<span class="classic-frame-grid" style="grid-template-columns:repeat(${columns},minmax(0,1fr));gap:${gap}px;max-width:${Math.round(maxWidth)}px">${frames.map(([x,y,w,h])=>`<span class="classic-frame-canvas" style="aspect-ratio:${ratio}"><span class="classic-frame-crop" style="width:${w/width*100}%;height:${h/height*100}%;left:${(width-w)/2/width*100}%;top:${(height-h)/height*100}%"><img class="classic-art-image" src="${art.sheet.src}" alt="" aria-hidden="true" style="width:${art.sheet.width/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%" loading="lazy"></span></span>`).join('')}${large&&columns===2&&!art.sheet.noArrow?'<span class="classic-direction" aria-hidden="true">→</span>':''}</span>`;
  }
  const box=art?.sheet?.rows[art.row];if(!box)return '';
