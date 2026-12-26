@@ -341,3 +341,5 @@ body .movement-coaching :is(ol,ul){padding-left:22px}
 .pose-choice-preview{display:block;width:60px;margin:auto}.pose-choice-preview .classic-art-viewport{width:60px!important;max-width:60px!important}.pose-options button{gap:8px}.classic-art-viewport{background:#0b1528}.classic-movement .classic-art-image{mix-blend-mode:normal}
 
 .classic-frame-grid{position:relative;display:grid;width:100%;margin:auto}.classic-frame-canvas{position:relative;display:block;min-width:0}.classic-frame-crop{position:absolute;display:block;overflow:hidden}.classic-frame-crop .classic-art-image{position:absolute!important;height:auto!important;max-width:none!important;margin:0!important;display:block;pointer-events:none}.pose-choice-preview .classic-frame-grid{width:60px;max-width:60px}
+
+.classic-frame-canvas[data-stage]:not([data-stage=""])::after{content:attr(data-stage);position:absolute;left:2px;top:2px;display:grid;place-items:center;min-width:18px;height:18px;border:1px solid var(--line);border-radius:50%;background:#0d1629;color:var(--mint);font-size:10px;font-weight:800}

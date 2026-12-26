@@ -267,3 +267,10 @@ Exercise examples use the user-approved contour design: white skin, mint tops, c
 ## Reviewed row, pulldown and missing movement examples
 
 The row now uses a bench-supported dumbbell reference with the weight clearly separate from the legs. Cable and band pulldowns have distinct artwork, with the attachment in front of the athlete. Exact illustrations were added for Dumbbell Suitcase Carry, Dumbbell Zottman Curl (three phases including the grip rotation), and overhand Pull-ups. Both illustration preferences are supported. These new two-row sheets use a common crop rectangle for every phase: scale, equipment anchors and vertical body travel remain consistent. The gallery uses the same viewport renderer as the instructions. All six sheets are precached and the regression suite covers the five reported movements and the band variant. Other catalogue illustrations and written coaching remain as documented above.
+
+
+## Complete catalogue illustration coverage
+
+All 338 active catalogue exercises now resolve to a local movement illustration for both figure preferences. The 204 formerly missing entries have explicit exercise-ID mappings in `dist/art-catalog.js`; reviewed replacements take precedence over their original atlas rows. Existing named family references are retained for earlier entries, and unknown custom movements receive no invented demonstration. The original approved option-1 artwork is unchanged.
+
+The new assets use optimized WebP, with shared scale within movement pairs, a closer view for wrist exercises, the held end-position for static holds, and six numbered stages for the Turkish get-up. The overview keeps its five exercise numbers and difficulty stars. Illustrations remain inside opened instructions. The offline manifest includes every referenced bitmap and the catalogue registry. `tests/movement-art.cjs` now rejects incomplete coverage for either preference and checks all bitmap bounds; the browser suite decodes the complete asset set and exercises representative instructions at mobile widths.

@@ -13,8 +13,8 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
   h.context.language=code;await run('chooseLanguage(language)');const row=run('compactExerciseRow({main:MOVES.kneepush},0)');assert(row.includes(run('exerciseUICopy().explain')));assert(row.includes('aria-haspopup="dialog"'));assert(row.includes('difficulty-stars'));
  }
  for(const m of run('Object.values(MOVES).filter(m=>!m.retired&&!m.libraryAlias)')){
-  h.context.id=m.id;const art=run('movementArt(MOVES[id],true)');if(art)assert(/<img/.test(art)&&!/<svg/.test(art),m.id);assert(run('!!exerciseGuideData(MOVES[id])'),m.id);
+  h.context.id=m.id;const art=run('movementArt(MOVES[id],true)');assert(art,m.id);assert(/<img/.test(art)&&!/<svg/.test(art),m.id);assert(run('!!exerciseGuideData(MOVES[id])'),m.id);
  }
  run('profile().session=null;day=0;start();addReps(0,5)');const sessionBefore=run('JSON.stringify(activeSession())');run('showExerciseInfo(0)');assert.equal(run('JSON.stringify(activeSession())'),sessionBefore,'opening instructions does not pause, reset or edit a live workout');
- console.log('PASS numbered 1–5, separate explanation/change actions, stars in three languages, start above list, 338 coached exercises with verified available original illustrations, all workout types, live session preserved.');
+ console.log('PASS numbered 1–5, separate explanation/change actions, stars in three languages, start above list, 338 illustrated and coached exercises, all workout types, live session preserved.');
 })().catch(error=>{console.error(error);process.exit(1);});
