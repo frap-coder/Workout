@@ -6,6 +6,7 @@ function classicArtwork(m,style=poseStyle()){
  if(!m)return null;const known=MOVES[m.id]||Object.values(MOVES).find(x=>x.name===m.name);if(!known)return null;
  const key=coachingRecipeKey(known),male=style==='b',full=male?'fullB':'fullA',suffix=male?'B':'A';
  const entry=(sheet,row,reference,hold=false)=>CLASSIC_SHEETS[sheet]?{sheet:CLASSIC_SHEETS[sheet],row,reference,hold,key}:null;
+ if(known.libraryAlias && MOVES[known.libraryAlias])return classicArtwork(MOVES[known.libraryAlias],style);
  const catalog=globalThis.DONE20_CATALOG?.[known.id];
  if(catalog){
   const art=entry(catalog.sheet,male?catalog.b:catalog.a,catalog.reference,catalog.hold);
@@ -60,12 +61,12 @@ function classicArtViewport(art,large){
  if(art?.sheet?.frames){
   const all=art.reverse?[...art.sheet.frames[art.row]].reverse():art.sheet.frames[art.row];if(!all?.length)return '';
   const frames=!large||art.hold?[all[0]]:all,columns=Math.min(frames.length,art.sheet.wrapColumns||frames.length),width=Math.max(...frames.map(box=>box[2])),height=Math.max(...frames.map(box=>box[3])),ratio=width/height,gap=columns===2?28:8,maxWidth=large?(art.sheet.displayHeight||142)*ratio*columns+gap*(columns-1):Math.min(60,48*ratio);
-  return `<span class="classic-frame-grid" style="grid-template-columns:repeat(${columns},minmax(0,1fr));gap:${gap}px;max-width:${Math.round(maxWidth)}px">${frames.map(([x,y,w,h],stage)=>`<span class="classic-frame-canvas" data-stage="${frames.length>3?stage+1:''}" style="aspect-ratio:${ratio}"><span class="classic-frame-crop" style="width:${w/width*100}%;height:${h/height*100}%;left:${(width-w)/2/width*100}%;top:${(height-h)/height*100}%"><img class="classic-art-image" src="${art.sheet.src}" alt="" aria-hidden="true" style="width:${art.sheet.width/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%" loading="lazy"></span></span>`).join('')}${large&&columns===2&&!art.sheet.noArrow?'<span class="classic-direction" aria-hidden="true">→</span>':''}</span>`;
+  return `<span class="classic-frame-grid" style="grid-template-columns:repeat(${columns},minmax(0,1fr));gap:${gap}px;max-width:${Math.round(maxWidth)}px">${frames.map(([x,y,w,h],stage)=>`<span class="classic-frame-canvas" data-stage="${frames.length>3?stage+1:''}" style="aspect-ratio:${ratio}"><span class="classic-frame-crop" style="width:${w/width*100}%;height:${h/height*100}%;left:${(width-w)/2/width*100}%;top:${(height-h)/height*100}%"><img class="classic-art-image" src="${art.sheet.src}" alt="" aria-hidden="true" style="width:${art.sheet.width/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%" loading="${large?'eager':'lazy'}"></span></span>`).join('')}${large&&columns===2&&!art.sheet.noArrow?'<span class="classic-direction" aria-hidden="true">→</span>':''}</span>`;
  }
  const box=art?.sheet?.rows[art.row];if(!box)return '';
  const [x,y,fullWidth,h]=box,columns=art.sheet.columns||2,w=!large&&art.sheet.singleWidths?.[art.row]?art.sheet.singleWidths[art.row]:art.hold||!large?fullWidth/columns:fullWidth,ratio=w/h;
  const imageStyle=`width:${art.sheet.width/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%;`;
- return `<span class="classic-art-viewport" style="aspect-ratio:${ratio};max-width:${Math.round(large?142*ratio:Math.min(60,48*ratio))}px"><img class="classic-art-image" src="${art.sheet.src}" alt="" aria-hidden="true" style="${imageStyle}" loading="lazy">${large&&!art.hold&&!art.sheet.noArrow&&columns===2?'<span class="classic-direction" aria-hidden="true">→</span>':''}</span>`;
+ return `<span class="classic-art-viewport" style="aspect-ratio:${ratio};max-width:${Math.round(large?142*ratio:Math.min(60,48*ratio))}px"><img class="classic-art-image" src="${art.sheet.src}" alt="" aria-hidden="true" style="${imageStyle}" loading="${large?'eager':'lazy'}">${large&&!art.hold&&!art.sheet.noArrow&&columns===2?'<span class="classic-direction" aria-hidden="true">→</span>':''}</span>`;
 }
 function movementStylePreview(style){const art=classicArtwork(MOVES.pushup,style);return art?`<span class="pose-choice-preview">${classicArtViewport(art,false)}</span>`:'';}
 function movementIllustration(m,large=false){

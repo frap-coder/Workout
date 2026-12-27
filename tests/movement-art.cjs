@@ -27,7 +27,16 @@ function dimensions(bytes){
  assert.equal(h.run('classicArtwork(MOVES["new-chinup"]).reference'),'Chin-ups','chin-ups must have their own example');
  assert.equal(h.run('classicArtwork(MOVES["lib-dumbbell-suitcase-march"]).reference'),'Dumbbell Suitcase March','march must have its own example');
  assert(!/poses\/[ab]\d\d\.png|poses\/classic\//.test(sw),'offline package must use only the selected clothing style');
- assert.equal(illustrated,338);for(const [id,item] of Object.entries(h.run('DONE20_CATALOG'))){
+ assert.equal(illustrated,338);
+ for(const style of ['a','b']){
+  h.data['done20.illustrations']=style;
+  for(const m of h.run('Object.values(MOVES)')){
+   h.context.id=m.id;
+   const guide=h.run('movementGuide(MOVES[id])');
+   assert(guide.includes('<img')&&guide.includes('loading="eager"'),m.id+' missing guide image '+style);
+  }
+ }
+ for(const [id,item] of Object.entries(h.run('DONE20_CATALOG'))){
   h.context.id=id;
   assert.equal(item.reference,h.run('MOVES[id].name'),id+' must name the actual exercise');
   for(const style of ['a','b']){

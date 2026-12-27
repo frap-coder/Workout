@@ -2103,7 +2103,7 @@ function exerciseInstructionPanel(m){return m?`<details class="exercise-instruct
 document.addEventListener('toggle',event=>{
  const details=event.target;
  if(!details.matches?.('.option-details[data-guide-name]')||!details.open||details.dataset.guideReady)return;
- const m=Object.values(MOVES).find(move=>move.name===details.dataset.guideName),body=details.querySelector('.choice-guide-content');
+ const m=MOVES[details.dataset.guideId]||Object.values(MOVES).find(move=>move.name===details.dataset.guideName),body=details.querySelector('.choice-guide-content');
  if(!m||!body)return;
  body.innerHTML=movementGuide(m);details.dataset.guideReady='true';translateDOM(body);
 },true);
