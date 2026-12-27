@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
    const aligned=await page.evaluate(()=>{const timer=document.querySelector(".home-start").getBoundingClientRect();return [...document.querySelectorAll(".numbered-exercise")].every(el=>{const box=el.getBoundingClientRect();return Math.abs(timer.left-box.left)<1&&Math.abs(timer.right-box.right)<1})});assert(aligned,"Exercise cards must align with the timer");
    assert.deepEqual(await page.locator('.compact-index').allTextContents(),['1','2','3','4','5']);assert.equal(await page.locator('.compact-exercise img,.compact-exercise svg').count(),0);
    assert.equal(await page.locator('.compact-exercise .difficulty-stars').count(),5);assert(!/Niveau \d\/5/.test(await page.locator('.workout-compact-list').textContent()));
-   assert.equal(await page.locator('[data-action="exercise-info"]').count(),5);assert.equal(await page.locator('.explanation-affordance').filter({hasText:'Uitleg bekijken'}).count(),5);
+   assert.equal(await page.locator('[data-action="exercise-info"]').count(),5);assert.equal(await page.locator('.explanation-affordance').filter({hasText:'Instructies'}).count(),5);
    for(let i=0;i<5;i++){
     const name=await page.locator('.compact-copy strong').nth(i).textContent();await page.locator('[data-action="exercise-info"]').nth(i).click();await page.locator('#modal .exercise-explanation').waitFor();
     assert.equal(await page.locator('#exercise-info-title').textContent(),name);assert(await page.locator('#modal .movement-coaching').isVisible());const art=page.locator('#modal .movement-pair,#modal .movement-demo');if(await art.count()){assert(await art.isVisible());assert.equal(await page.locator('#modal .movement-coaching svg').count(),0);}

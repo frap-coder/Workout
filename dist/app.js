@@ -299,11 +299,11 @@ document.addEventListener('click',e=>{
 
 // A numbered overview opens coaching; changing an exercise stays a separate action.
 const EXERCISE_UI_COPY={
- en:{explain:'View instructions',change:'Change exercise',difficulty:'Difficulty',of:'out of',load:'Depends on the weight you choose',close:'Close',equipment:'Equipment'},
- nl:{explain:'Uitleg bekijken',change:'Oefening wisselen',difficulty:'Moeilijkheid',of:'van',load:'Hangt af van je gekozen gewicht',close:'Sluiten',equipment:'Materiaal'},
+ en:{explain:'Instructions',change:'Change exercise',difficulty:'Difficulty',of:'out of',load:'Depends on the weight you choose',close:'Close',equipment:'Equipment'},
+ nl:{explain:'Instructies',change:'Oefening wisselen',difficulty:'Moeilijkheid',of:'van',load:'Hangt af van je gekozen gewicht',close:'Sluiten',equipment:'Materiaal'},
 
 
- es:{explain:'Ver instrucciones',change:'Cambiar ejercicio',difficulty:'Dificultad',of:'de',load:'Depende del peso elegido',close:'Cerrar',equipment:'Material'},
+ es:{explain:'Instrucciones',change:'Cambiar ejercicio',difficulty:'Dificultad',of:'de',load:'Depende del peso elegido',close:'Cerrar',equipment:'Material'},
 
 };
 function exerciseUICopy(){return EXERCISE_UI_COPY[currentLanguage()]||EXERCISE_UI_COPY.en;}

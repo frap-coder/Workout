@@ -1,5 +1,6 @@
 {
   "nl": {
+    "Instructions": "Instructies",
     "Workout": "Training",
     "Progress": "Voortgang",
     "Settings": "Instellingen",
@@ -2596,6 +2597,7 @@
     "Movement example": "Bewegingsvoorbeeld"
   },
   "es": {
+    "Instructions": "Instrucciones",
     "Workout": "Entrenamiento",
     "Progress": "Progreso",
     "Settings": "Ajustes",

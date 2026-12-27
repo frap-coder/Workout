@@ -247,12 +247,12 @@ footer[hidden]{display:none!important}
 .movement-pictogram.large svg{max-width:38%}.movement-pictogram.large figcaption{min-width:0;flex:1;overflow-wrap:anywhere}
 
 .workout-home>.workout-compact-list{width:100%;max-width:none;margin-inline:0;gap:8px}
-.workout-compact-list .compact-exercise{grid-template-columns:16px minmax(0,1fr) 104px;gap:8px;min-height:64px;padding:9px 10px}
+.workout-compact-list .compact-exercise{grid-template-columns:16px minmax(0,1fr) max-content;gap:8px;min-height:64px;padding:9px 10px}
 .workout-compact-list .compact-copy small{margin-top:3px}
 .workout-compact-list .compact-level{gap:5px}
 .workout-compact-list .compact-actions{padding:0 10px;flex-wrap:wrap;gap:0 14px}
 @media(max-width:360px){
- .workout-compact-list .compact-exercise{grid-template-columns:14px minmax(0,1fr) 84px;gap:6px;padding:8px}
+ .workout-compact-list .compact-exercise{grid-template-columns:14px minmax(0,1fr) max-content;gap:6px;padding:8px}
 }
 
 /* Compact layouts, preserving the touch targets of interactive controls. */
