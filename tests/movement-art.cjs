@@ -27,7 +27,15 @@ function dimensions(bytes){
  assert.equal(h.run('classicArtwork(MOVES["new-chinup"]).reference'),'Chin-ups','chin-ups must have their own example');
  assert.equal(h.run('classicArtwork(MOVES["lib-dumbbell-suitcase-march"]).reference'),'Dumbbell Suitcase March','march must have its own example');
  assert(!/poses\/[ab]\d\d\.png|poses\/classic\//.test(sw),'offline package must use only the selected clothing style');
- assert.equal(illustrated,338);assert.equal(h.run('Object.keys(DONE20_CATALOG).length'),205);
+ assert.equal(illustrated,338);for(const [id,item] of Object.entries(h.run('DONE20_CATALOG'))){
+  h.context.id=id;
+  assert.equal(item.reference,h.run('MOVES[id].name'),id+' must name the actual exercise');
+  for(const style of ['a','b']){
+   const art=h.run('classicArtwork(MOVES[id],"'+style+'")');
+   assert(art.sheet.frames[art.row].length>0,id);
+   if(art.sequence)for(const [key,row,phase] of art.sequence)assert(h.run('CLASSIC_SHEETS')[key].frames[row][phase],id);
+  }
+ }
  for(const style of ['a','b']){h.data['done20.illustrations']=style;for(const m of h.run('Object.values(MOVES).filter(m=>!m.retired&&!m.libraryAlias)')){h.context.id=m.id;assert(h.run('!!movementArt(MOVES[id],true)'),m.id+' '+style);}}
  assert.equal(h.run('classicArtwork(MOVES["new-turkish"]).sheet.frames[0].length'),6);assert.equal(h.run('classicArtwork(MOVES["new-turkish"]).sheet.wrapColumns'),2);
  console.log('PASS approved option 1, '+illustrated+' illustrated catalogue entries, all primary circuits, male/female sets, bitmap dimensions, offline coverage and complete written guidance.');

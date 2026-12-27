@@ -7,7 +7,12 @@ function classicArtwork(m,style=poseStyle()){
  const key=coachingRecipeKey(known),male=style==='b',full=male?'fullB':'fullA',suffix=male?'B':'A';
  const entry=(sheet,row,reference,hold=false)=>CLASSIC_SHEETS[sheet]?{sheet:CLASSIC_SHEETS[sheet],row,reference,hold,key}:null;
  const catalog=globalThis.DONE20_CATALOG?.[known.id];
- if(catalog)return entry(catalog.sheet,male?catalog.b:catalog.a,catalog.reference,catalog.hold);
+ if(catalog){
+  const art=entry(catalog.sheet,male?catalog.b:catalog.a,catalog.reference,catalog.hold);
+  if(art&&catalog.reverse)art.reverse=true;
+  if(art&&catalog.sequence)art.sequence=catalog.sequence[male?1:0];
+  return art;
+ }
  // Use the exact approved comparison artwork for these two poses.
  if(['pushup','eccentric-pushup'].includes(key))return entry(male?'fullB':'approved',male?1:0,'Push-ups');
  if(key==='squat')return entry(male?'approved':'fullA',male?1:0,'Bodyweight Squat');
@@ -45,8 +50,15 @@ function classicArtwork(m,style=poseStyle()){
  return null;
 }
 function classicArtViewport(art,large){
+ if(art?.sequence){
+  const frames=art.sequence.map(([name,row,phase])=>{
+   const sheet=CLASSIC_SHEETS[name];
+   return {sheet,box:sheet.frames[row][phase]};
+  });
+  return poseSequence(large?frames:frames.slice(0,1));
+ }
  if(art?.sheet?.frames){
-  const all=art.sheet.frames[art.row];if(!all?.length)return '';
+  const all=art.reverse?[...art.sheet.frames[art.row]].reverse():art.sheet.frames[art.row];if(!all?.length)return '';
   const frames=!large||art.hold?[all[0]]:all,columns=Math.min(frames.length,art.sheet.wrapColumns||frames.length),width=Math.max(...frames.map(box=>box[2])),height=Math.max(...frames.map(box=>box[3])),ratio=width/height,gap=columns===2?28:8,maxWidth=large?(art.sheet.displayHeight||142)*ratio*columns+gap*(columns-1):Math.min(60,48*ratio);
   return `<span class="classic-frame-grid" style="grid-template-columns:repeat(${columns},minmax(0,1fr));gap:${gap}px;max-width:${Math.round(maxWidth)}px">${frames.map(([x,y,w,h],stage)=>`<span class="classic-frame-canvas" data-stage="${frames.length>3?stage+1:''}" style="aspect-ratio:${ratio}"><span class="classic-frame-crop" style="width:${w/width*100}%;height:${h/height*100}%;left:${(width-w)/2/width*100}%;top:${(height-h)/height*100}%"><img class="classic-art-image" src="${art.sheet.src}" alt="" aria-hidden="true" style="width:${art.sheet.width/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%" loading="lazy"></span></span>`).join('')}${large&&columns===2&&!art.sheet.noArrow?'<span class="classic-direction" aria-hidden="true">→</span>':''}</span>`;
  }
@@ -59,5 +71,287 @@ function movementStylePreview(style){const art=classicArtwork(MOVES.pushup,style
 function movementIllustration(m,large=false){
  const art=classicArtwork(m),viewport=art&&classicArtViewport(art,large);if(!viewport)return '';
  const caption=message('Movement example'),reference=translateText(art.reference);
- return `<figure class="movement-demo classic-movement ${large?'large':''}" data-art-kind="illustration" data-classic-movement="${esc(m.id||'')}" data-movement="${esc(m.id||'')}" data-reference="${esc(art.reference)}" data-size="${large?'large':'small'}" role="img" aria-label="${esc(caption+' · '+reference)}">${large?`<figcaption data-no-i18n>${esc(caption)}${art.reference!==m.name?` · ${esc(reference)}`:''}</figcaption>`:''}${viewport}</figure>`;
+ return `<figure class="movement-demo classic-movement ${large?'large':''}" data-art-kind="illustration" data-classic-movement="${esc(m.id||'')}" data-movement="${esc(m.id||'')}" data-reference="${esc(art.reference)}" data-size="${large?'large':'small'}" role="img" aria-label="${esc(caption+' · '+reference)}">${large?`<figcaption data-no-i18n>${esc(caption)}${art.reference!==m.name?` · ${esc(reference)}`:''}</figcaption>`:''}${viewport}${large?poseCue(m.id):""}</figure>`;
+}
+
+// Compact technique cues for details that cannot be inferred from two stills.
+const poseCues = {
+ lunge:['Step back · alternate feet','Stap achteruit · wissel van been','Paso atrás · alterna las piernas'],
+ halo:['↻ Around your head · then ↺','↻ Rond je hoofd · daarna ↺','↻ Alrededor de la cabeza · luego ↺'],
+ tempo:['↓ 3 s','↓ 3 s','↓ 3 s'],
+ pausepush:['Ⅱ Pause at the bottom','Ⅱ Pauzeer onderin','Ⅱ Pausa abajo'],
+ 'lib-dumbbell-zottman-curl':['At the top ↻ palms down','Bovenaan ↻ handpalmen omlaag','Arriba ↻ palmas hacia abajo'],
+ 'lib-hollow-body-rocks':['↔ Rock from shoulders to hips','↔ Schommel van schouders naar heupen','↔ Balancéate de los hombros a las caderas'],
+ 'lib-paused-bodyweight-squat':['Ⅱ Pause at the bottom','Ⅱ Pauzeer onderin','Ⅱ Pausa abajo'],
+ 'lib-tempo-goblet-squat':['↓ 3 s','↓ 3 s','↓ 3 s'],
+ 'lib-paused-glute-bridge':['↑ Ⅱ 2 s','↑ Ⅱ 2 s','↑ Ⅱ 2 s'],
+ 'lib-paused-standing-calf-raise':['↑ Ⅱ 2 s','↑ Ⅱ 2 s','↑ Ⅱ 2 s'],
+ 'lib-slow-eccentric-calf-raise':['↓ 3 s','↓ 3 s','↓ 3 s'],
+ 'lib-step-jacks':['One foot stays down · step sideways','Houd één voet aan de grond · stap opzij','Un pie en el suelo · paso lateral'],
+ 'new-chinup':['Palms facing you','Handpalmen naar je toe','Palmas hacia ti'],
+ 'new-turkish':['Forearm → hand → knee → stand','Onderarm → hand → knie → staan','Antebrazo → mano → rodilla → de pie']
+};
+function poseCue(id){
+ const labels=poseCues[id];
+ if(!labels)return '';
+ const language=currentLanguage();
+ return '<span class="pose-cue" data-no-i18n>'+labels[language==='nl'?1:language==='es'?2:0]+'</span>';
+}
+Object.assign(poseCues,{
+ "hydrant": [
+  "Knee out to the side",
+  "Knie opzij",
+  "Rodilla hacia el lado"
+ ],
+ "lib-banded-quadruped-hip-abduction": [
+  "Knee out to the side",
+  "Knie opzij",
+  "Rodilla hacia el lado"
+ ],
+ "deadbug": [
+  "Left arm + right leg · switch",
+  "Linkerarm + rechterbeen · wissel",
+  "Brazo izquierdo + pierna derecha · cambia"
+ ],
+ "birddog": [
+  "Left arm + right leg · switch",
+  "Linkerarm + rechterbeen · wissel",
+  "Brazo izquierdo + pierna derecha · cambia"
+ ],
+ "lib-arnold-press": [
+  "Palms in → rotate out",
+  "Handpalmen naar je toe → draai naar buiten",
+  "Palmas hacia ti → gira hacia fuera"
+ ],
+ "lib-cable-external-rotation": [
+  "Far hand · rotate away from pulley",
+  "Verste hand · draai van de katrol af",
+  "Mano más alejada · gira alejándote de la polea"
+ ],
+ "lib-cable-reverse-grip-pushdown": [
+  "Palms up",
+  "Handpalmen omhoog",
+  "Palmas hacia arriba"
+ ],
+ "forearm-band-wrist-curl": [
+  "Palms up",
+  "Handpalmen omhoog",
+  "Palmas hacia arriba"
+ ],
+ "reversecurl": [
+  "Palms down",
+  "Handpalmen omlaag",
+  "Palmas hacia abajo"
+ ],
+ "lib-band-reverse-curl": [
+  "Palms down",
+  "Handpalmen omlaag",
+  "Palmas hacia abajo"
+ ],
+ "lib-cable-reverse-curl": [
+  "Palms down",
+  "Handpalmen omlaag",
+  "Palmas hacia abajo"
+ ],
+ "lib-barbell-reverse-curl": [
+  "Palms down",
+  "Handpalmen omlaag",
+  "Palmas hacia abajo"
+ ],
+ "forearm-band-wrist-extension": [
+  "Palms down",
+  "Handpalmen omlaag",
+  "Palmas hacia abajo"
+ ],
+ "lib-forward-lunges": [
+  "Step forward → return",
+  "Stap vooruit → terug",
+  "Paso adelante → vuelve"
+ ],
+ "lib-dumbbell-forward-lunges": [
+  "Step forward → return",
+  "Stap vooruit → terug",
+  "Paso adelante → vuelve"
+ ],
+ "lib-walking-lunges": [
+  "Step forward → back foot passes through",
+  "Stap vooruit → zet je achterste voet voorbij de voorste",
+  "Avanza → adelanta el pie de atrás"
+ ],
+ "lib-dumbbell-walking-lunges": [
+  "Step forward → back foot passes through",
+  "Stap vooruit → zet je achterste voet voorbij de voorste",
+  "Avanza → adelanta el pie de atrás"
+ ],
+ "dbreverselunge": [
+  "Step back → return",
+  "Stap achteruit → terug",
+  "Paso atrás → vuelve"
+ ],
+ "lib-kettlebell-reverse-lunge": [
+  "Step back → return",
+  "Stap achteruit → terug",
+  "Paso atrás → vuelve"
+ ],
+ "lib-sandbag-reverse-lunge": [
+  "Step back → return",
+  "Stap achteruit → terug",
+  "Paso atrás → vuelve"
+ ],
+ "doublekb-reverselunge": [
+  "Step back → return",
+  "Stap achteruit → terug",
+  "Paso atrás → vuelve"
+ ],
+ "lib-monster-walk": [
+  "↖ ↗ Diagonally forward",
+  "↖ ↗ Schuin vooruit",
+  "↖ ↗ En diagonal hacia delante"
+ ],
+ "lib-diagonal-backward-band-walk": [
+  "↙ ↘ Diagonally back",
+  "↙ ↘ Schuin achteruit",
+  "↙ ↘ En diagonal hacia atrás"
+ ],
+ "lib-kettlebell-suitcase-march": [
+  "Left knee ↑ → right knee ↑",
+  "Linkerknie ↑ → rechterknie ↑",
+  "Rodilla izquierda ↑ → derecha ↑"
+ ],
+ "lib-dumbbell-suitcase-march": [
+  "Left knee ↑ → right knee ↑",
+  "Linkerknie ↑ → rechterknie ↑",
+  "Rodilla izquierda ↑ → derecha ↑"
+ ],
+ "lib-high-knee-march": [
+  "Left knee ↑ → right knee ↑",
+  "Linkerknie ↑ → rechterknie ↑",
+  "Rodilla izquierda ↑ → derecha ↑"
+ ],
+ "lib-dumbbell-farmer-march": [
+  "Left knee ↑ → right knee ↑",
+  "Linkerknie ↑ → rechterknie ↑",
+  "Rodilla izquierda ↑ → derecha ↑"
+ ],
+ "lib-kettlebell-goblet-march": [
+  "Left knee ↑ → right knee ↑",
+  "Linkerknie ↑ → rechterknie ↑",
+  "Rodilla izquierda ↑ → derecha ↑"
+ ],
+ "lib-sandbag-bear-hug-march": [
+  "Left knee ↑ → right knee ↑",
+  "Linkerknie ↑ → rechterknie ↑",
+  "Rodilla izquierda ↑ → derecha ↑"
+ ],
+ "lib-band-resisted-march": [
+  "Left knee ↑ → right knee ↑",
+  "Linkerknie ↑ → rechterknie ↑",
+  "Rodilla izquierda ↑ → derecha ↑"
+ ],
+ "doublekb-farmermarch": [
+  "Left knee ↑ → right knee ↑",
+  "Linkerknie ↑ → rechterknie ↑",
+  "Rodilla izquierda ↑ → derecha ↑"
+ ],
+ "doublekb-rackmarch": [
+  "Left knee ↑ → right knee ↑",
+  "Linkerknie ↑ → rechterknie ↑",
+  "Rodilla izquierda ↑ → derecha ↑"
+ ],
+ "lateral-stepup": [
+  "Nearest foot first",
+  "Dichtstbijzijnde voet eerst",
+  "Primero el pie más cercano"
+ ],
+ "db-lateral-stepup": [
+  "Nearest foot first",
+  "Dichtstbijzijnde voet eerst",
+  "Primero el pie más cercano"
+ ],
+ "lib-reverse-crunch": [
+  "Curl pelvis off floor",
+  "Rol je bekken van de vloer",
+  "Eleva la pelvis del suelo"
+ ],
+ "lib-bent-knee-crunch": [
+  "Lift shoulder blades slightly",
+  "Til je schouderbladen iets op",
+  "Levanta un poco los omóplatos"
+ ],
+ "lib-wall-triceps-extensions": [
+  "Hands fixed · bend elbows",
+  "Handen stil · buig ellebogen",
+  "Manos fijas · flexiona los codos"
+ ],
+ "lib-band-pallof-press": [
+  "Keep chest forward",
+  "Houd je borst naar voren",
+  "Pecho al frente"
+ ],
+ "lib-cable-pallof-press": [
+  "Keep chest forward",
+  "Houd je borst naar voren",
+  "Pecho al frente"
+ ],
+ "dbseatedcalf": [
+  "Heels ↑ · toes down",
+  "Hielen ↑ · tenen aan de grond",
+  "Talones ↑ · dedos en el suelo"
+ ],
+ "lib-seated-kettlebell-calf-raise": [
+  "Heels ↑ · toes down",
+  "Hielen ↑ · tenen aan de grond",
+  "Talones ↑ · dedos en el suelo"
+ ],
+ "lib-single-leg-bent-knee-calf-raise": [
+  "Heels ↑ · toes down",
+  "Hielen ↑ · tenen aan de grond",
+  "Talones ↑ · dedos en el suelo"
+ ],
+ "lib-squat-to-calf-raise": [
+  "Heels ↑ · toes down",
+  "Hielen ↑ · tenen aan de grond",
+  "Talones ↑ · dedos en el suelo"
+ ],
+ "lib-alternating-dumbbell-curl": [
+  "Alternate arms",
+  "Wissel van arm",
+  "Alterna los brazos"
+ ],
+ "lib-alternating-dumbbell-overhead-press": [
+  "Alternate arms",
+  "Wissel van arm",
+  "Alterna los brazos"
+ ],
+ "doublekb-alternatingpress": [
+  "Alternate arms",
+  "Wissel van arm",
+  "Alterna los brazos"
+ ],
+ "lib-alternating-dumbbell-floor-press": [
+  "Alternate arms",
+  "Wissel van arm",
+  "Alterna los brazos"
+ ],
+ "lib-eccentric-push-ups": [
+  "Lower slowly → reset on knees",
+  "Zak langzaam → terug via je knieën",
+  "Baja despacio → vuelve de rodillas"
+ ],
+ "lib-staggered-push-ups": [
+  "One hand further forward",
+  "Eén hand verder naar voren",
+  "Una mano más adelantada"
+ ],
+ "lib-hand-release-push-ups": [
+  "Lift both hands briefly",
+  "Til beide handen kort op",
+  "Levanta ambas manos un instante"
+ ]
+});
+
+function poseSequence(frames){
+ const cells=frames.map(({sheet,box:[x,y,w,h]},i)=>
+  '<span class="classic-frame-canvas" data-stage="'+(i+1)+'"><span class="classic-frame-crop" style="inset:auto 0 0;aspect-ratio:'+w+'/'+h+';width:100%;max-width:'+Math.round(168*w/h)+'px"><img class="classic-art-image" alt="" src="'+sheet.src+'" style="width:'+sheet.width/w*100+'%;left:'+-x/w*100+'%;top:'+-y/h*100+'%"></span></span>');
+ return '<span class="classic-frame-grid pose-sequence" style="grid-template-columns:repeat('+Math.min(frames.length,frames.length===4?2:3)+',minmax(0,1fr))">'+cells.join('')+'</span>';
 }

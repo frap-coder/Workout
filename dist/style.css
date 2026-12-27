@@ -343,3 +343,9 @@ body .movement-coaching :is(ol,ul){padding-left:22px}
 .classic-frame-grid{position:relative;display:grid;width:100%;margin:auto}.classic-frame-canvas{position:relative;display:block;min-width:0}.classic-frame-crop{position:absolute;display:block;overflow:hidden}.classic-frame-crop .classic-art-image{position:absolute!important;height:auto!important;max-width:none!important;margin:0!important;display:block;pointer-events:none}.pose-choice-preview .classic-frame-grid{width:60px;max-width:60px}
 
 .classic-frame-canvas[data-stage]:not([data-stage=""])::after{content:attr(data-stage);position:absolute;left:2px;top:2px;display:grid;place-items:center;min-width:18px;height:18px;border:1px solid var(--line);border-radius:50%;background:#0d1629;color:var(--mint);font-size:10px;font-weight:800}
+
+.pose-cue{display:block;color:var(--mint);text-align:center;font-size:.88rem;font-weight:700;margin:8px auto 2px}
+.pose-sequence{gap:10px;align-items:end;max-width:440px}
+.pose-sequence .classic-frame-canvas{display:flex;align-items:end;justify-content:center;padding-top:22px}
+.pose-sequence .classic-frame-crop{position:relative;max-width:var(--pose-width,100%)}
+[data-movement="new-turkish"].large .classic-frame-grid{max-width:100%!important;gap:12px!important}
