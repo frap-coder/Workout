@@ -564,7 +564,7 @@ const EXPANDED_MOVES=[
  },
  {
   "id": "lib-dumbbell-tate-press",
-  "name": "Dumbbell Tate Press",
+  "name": "Elbows-Out Triceps Extension",
   "equipment": [
    "Dumbbells"
   ],
@@ -572,7 +572,7 @@ const EXPANDED_MOVES=[
   "reps": "10–15 reps",
   "description": "Lie on the floor with light weights over your chest. Bend elbows outward and extend with control.",
   "pattern": "elbow extension",
-  "tags": "Dumbbell Tate Press triceps elbow extension"
+  "tags": "Elbows-Out Triceps Extension triceps elbow extension"
  },
  {
   "id": "lib-dumbbell-neutral-grip-lying-extension",
