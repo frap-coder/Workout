@@ -77,6 +77,7 @@ function movementIllustration(m,large=false){
 
 // Compact technique cues for details that cannot be inferred from two stills.
 const poseCues = {
+ 'lib-band-romanian-deadlift':['The band stretches as you stand up.','De band rekt uit als je opstaat.','La banda se estira al incorporarte.'],
  lunge:['Step back · alternate feet','Stap achteruit · wissel van been','Paso atrás · alterna las piernas'],
  halo:['↻ Around your head · then ↺','↻ Rond je hoofd · daarna ↺','↻ Alrededor de la cabeza · luego ↺'],
  tempo:['↓ 3 s','↓ 3 s','↓ 3 s'],
