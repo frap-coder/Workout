@@ -36,7 +36,27 @@ document.addEventListener('click',async e=>{
  }
 });
 document.addEventListener('change',e=>{if(e.target.dataset.load!==undefined)saveDisplayLoad(Number(e.target.dataset.load),e.target.value);if(e.target.id==='backup-file')previewImport(e.target.files[0]);});
-// Keep the entire inline entry panel visible when a resized keyboard opens.
-function revealTrainingEntry(){const field=document.activeElement;if(field?.matches?.('.training-screen input[data-load]'))field.closest('.training-input-dock')?.scrollIntoView?.({block:'center'});}
+// Keep the load, count and buttons together, including after a keyboard resize.
+function alignLoggingControls(){
+ const dock=document.querySelector('.training-input-dock');
+ const fields=dock?.querySelector?.('.entry-fields'),buttons=dock?.querySelector?.('.rep-controls');
+ if(!fields||!buttons)return;
+ const viewport=window.visualViewport,top=viewport?.offsetTop||0;
+ const nav=document.querySelector('nav')?.getBoundingClientRect();
+ const limit=top+(viewport?.height||window.innerHeight);
+ const bottom=nav&&nav.width>window.innerWidth*.7&&nav.top>top?Math.min(limit,nav.top):limit;
+ const first=fields.getBoundingClientRect().top,last=buttons.getBoundingClientRect().bottom;
+ if(first>=top+4&&last<=bottom-4)return;
+ const margin=Math.max(0,(bottom-top-(last-first))/2);
+ window.scrollBy({top:first-top-margin,behavior:'instant'});
+}
+function revealTrainingEntry(){
+ if(document.activeElement?.matches?.('.training-screen input[data-load]'))alignLoggingControls();
+}
 document.addEventListener('focusin',e=>{if(e.target.matches?.('.training-screen input[data-load]'))setTimeout(revealTrainingEntry,150);});
 window.addEventListener('resize',()=>setTimeout(revealTrainingEntry,150));
+window.visualViewport?.addEventListener('resize',()=>setTimeout(revealTrainingEntry,150));
+document.addEventListener('click',e=>{
+ const action=e.target.closest?.('[data-action]')?.dataset.action;
+ if(['add-reps','undo-reps','repeat-set'].includes(action))alignLoggingControls();
+});

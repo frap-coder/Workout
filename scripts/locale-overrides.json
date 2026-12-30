@@ -2687,7 +2687,11 @@
     "retry-storage": "retry-storage",
     "save-empty": "save-empty",
     "switch": "switch",
-    "{total} {unit} total": "Totaal {total} {unit}"
+    "{total} {unit} total": "Totaal {total} {unit}",
+    ".entry-fields": ".entry-fields",
+    ".rep-controls": ".rep-controls",
+    "instant": "instant",
+    "nav": "nav"
   },
   "es": {
     "Instructions": "Instrucciones",
@@ -5032,6 +5036,10 @@
     "retry-storage": "retry-storage",
     "save-empty": "save-empty",
     "switch": "switch",
-    "{total} {unit} total": "Total de {total} {unit}"
+    "{total} {unit} total": "Total de {total} {unit}",
+    ".entry-fields": ".entry-fields",
+    ".rep-controls": ".rep-controls",
+    "instant": "instant",
+    "nav": "nav"
   }
 }
