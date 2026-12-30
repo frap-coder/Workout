@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capacitor starts Cordova's ConfigXmlParser, which resolves xml/config by
+     name via Resources.getIdentifier() after cap sync generates the file. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@xml/config" />
