@@ -33,8 +33,8 @@ function completeExerciseSet(i){
 }
 function switchActiveExercise(i){
  const s=activeSession();if(!s||s.finished||s.day!==day||!Number.isInteger(i)||i<0||i>4||i===(s.activeSlot||0))return false;
- const saved=recordExerciseSet(s.activeSlot||0,s);s.activeSlot=i;openAlts.clear();const committed=persist();render();
- if(saved&&committed)toast(translateText('Exercise saved.'));return true;
+ recordExerciseSet(s.activeSlot||0,s);s.activeSlot=i;openAlts.clear();persist();render();
+ return true;
 }
 function undoExerciseSet(i){
  const s=activeSession();if(!s||s.finished||s.day!==day)return;

@@ -382,3 +382,6 @@ body .movement-coaching :is(ol,ul){padding-left:22px}
 
 .move-selector button small{word-break:normal;overflow-wrap:normal;text-overflow:ellipsis}
 .training-screen .move-selector button{min-width:0}
+
+.move-selector button .logged-mark{font-size:.77em;color:var(--mint);margin-left:3px}
+body:has(.training-screen) #toast{top:calc(6px + env(safe-area-inset-top));bottom:auto}
