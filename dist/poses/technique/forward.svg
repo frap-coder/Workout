@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140">
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#61ddc8" d="M0 0L5 2.5L0 5Z"/></marker><path id="foot" d="M-6 10Q-13 -21 0 -21Q13 -21 6 10Z M-5 16h10v5h-10Z"/></defs>
+<g fill="none" stroke="#f1f5ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><use href="#foot" transform="translate(126 107) rotate(0)"/><use href="#foot" transform="translate(174 35) rotate(0)"/><path d="M156 108V42" stroke="#61ddc8" stroke-width="4" marker-end="url(#tip)"/><path d="M197 37V103" stroke="#61ddc8" stroke-width="4" marker-end="url(#tip)"/></g></svg>

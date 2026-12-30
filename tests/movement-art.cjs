@@ -47,5 +47,5 @@ function dimensions(bytes){
  }
  for(const style of ['a','b']){h.data['done20.illustrations']=style;for(const m of h.run('Object.values(MOVES).filter(m=>!m.retired&&!m.libraryAlias)')){h.context.id=m.id;assert(h.run('!!movementArt(MOVES[id],true)'),m.id+' '+style);}}
  assert.equal(h.run('classicArtwork(MOVES["new-turkish"]).sheet.frames[0].length'),6);assert.equal(h.run('classicArtwork(MOVES["new-turkish"]).sheet.wrapColumns'),2);
- console.log('PASS approved option 1, '+illustrated+' illustrated catalogue entries, all primary circuits, male/female sets, bitmap dimensions, offline coverage and complete written guidance.');
+ console.log('PASS approved option 1, '+illustrated+' catalogue entries with a pose or technique diagram, all primary circuits, male/female sets, bitmap dimensions, offline coverage and complete written guidance.');
 })().catch(error=>{console.error(error);process.exit(1);});

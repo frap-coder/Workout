@@ -46,6 +46,7 @@ jobs:
       - name: Run release checks
         run: |
           node tests/release.cjs
+          node tests/release-candidate.cjs
           node tests/offline-runtime.cjs
           node tests/library.cjs
           node tests/experience.cjs

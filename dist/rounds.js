@@ -27,18 +27,18 @@ function recordExerciseSet(i,s=activeSession()){
 }
 function completeExerciseSet(i){
  const s=activeSession();if(!recordExerciseSet(i,s))return false;
- s.activeSlot=(i+1)%5;openAlts.clear();persist();render();const progress=roundProgress(s);toast(progress.nextSlots===0&&progress.completed>0?completedRoundsText(progress.completed):message('{count} of 5 exercises in the next round',{count:progress.nextSlots}));
+ s.activeSlot=(i+1)%5;openAlts.clear();const committed=persist();render();if(!committed)return false;const progress=roundProgress(s);toast(progress.nextSlots===0&&progress.completed>0?completedRoundsText(progress.completed):message('{count} of 5 exercises in the next round',{count:progress.nextSlots}));
  const next=document.querySelector(`[data-action="active-move"][data-i="${s.activeSlot}"]`)||document.querySelector(`[data-action="add-reps"][data-i="${s.activeSlot}"][data-amount="1"]`);next?.focus?.();
  return true;
 }
 function switchActiveExercise(i){
  const s=activeSession();if(!s||s.finished||s.day!==day||!Number.isInteger(i)||i<0||i>4||i===(s.activeSlot||0))return false;
- const saved=recordExerciseSet(s.activeSlot||0,s);s.activeSlot=i;openAlts.clear();persist();render();
- if(saved)toast('Exercise saved.');return true;
+ const saved=recordExerciseSet(s.activeSlot||0,s);s.activeSlot=i;openAlts.clear();const committed=persist();render();
+ if(saved&&committed)toast(translateText('Exercise saved.'));return true;
 }
 function undoExerciseSet(i){
  const s=activeSession();if(!s||s.finished||s.day!==day)return;
- const index=s.completedSets?.findLastIndex(e=>e.slot===i)??-1;if(index<0)return;
+ const index=s.completedSets?.findLastIndex(e=>e.slot===i&&e.name===s.circuit[i]?.main?.name)??-1;if(index<0)return;
  s.completedSets.splice(index,1);persist();render();
 }
 function roundCounter(s){return `<span class="round-counter" aria-live="polite">${localizedText(completedRoundsText(roundProgress(s).completed))}</span>`;}
@@ -56,27 +56,34 @@ function roundOverview(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-action]');if(!b||b.disabled)return;if(b.dataset.action==='complete-set')completeExerciseSet(Number(b.dataset.i));if(b.dataset.action==='undo-set')undoExerciseSet(Number(b.dataset.i));});
 
-function lastConfirmedSet(m,s=activeSession()){
- const sessions=[s,...profile().history.slice().reverse()].filter(Boolean);
+function* confirmedSets(m,sessions){
  for(const session of sessions)for(const set of (session.completedSets||[]).slice().reverse()){
   if(set.name!==m.name)continue;const logs=set.logIds.map(id=>(session.repLog||[]).find(e=>e.id===id));
   if(logs.some(e=>!e)||logs.some(e=>e.unit!==unitFor(m)))continue;
   const amount=logs.reduce((n,e)=>n+e.amount,0),weight=logs[0].weightKg??null;
-  if(amount>0&&amount<=1000&&logs.every(e=>(e.weightKg??null)===weight))return {name:m.name,unit:unitFor(m),amount,weightKg:weight};
+  if(amount>0&&amount<=1000&&logs.every(e=>(e.weightKg??null)===weight))yield {name:m.name,unit:unitFor(m),amount,weightKg:weight};
  }
- return null;
+}
+function lastConfirmedSet(m,s=activeSession()){
+ const sessions=[s,...profile().history.slice().reverse()].filter(Boolean);
+ return confirmedSets(m,sessions).next().value||null;
 }
 
-function trainingInputDock(s,i){
- const m=reviewedMovement(s.circuit[i].main),count=repEntries(s).filter(e=>e.name===m.name&&e.unit===unitFor(m)).reduce((n,e)=>n+e.count,0);
- return `<section class="training-input-dock" aria-label="Training controls"><div class="entry-fields"><div>${loadField(m,i,s)}</div><div class="entry-total" aria-live="polite"><strong>${count}</strong><span>${unitFor(m)}</span></div></div>${repetitionControls(m,i,s)}</section>`;
+function matchesExerciseLog(s,i,e){
+ const m=s.circuit[i]?.main;
+ return !!m&&e.slot===i&&e.name===m.name&&e.unit===unitFor(m);
 }
-let trainingDockObserver=null;
-function syncTrainingDock(){
- if(typeof ResizeObserver==='undefined')return;
- trainingDockObserver?.disconnect();const dock=document.querySelector('.training-input-dock');
- const update=()=>document.documentElement.style.setProperty('--training-dock-space',dock?'0px':'0px');update();
- if(dock){trainingDockObserver=new ResizeObserver(update);trainingDockObserver.observe(dock);}
+function entryUnit(unit,n){return translateText(unit==='reps'&&n===1?'rep':unit);}
+function trainingInputDock(s,i){
+ const m=reviewedMovement(s.circuit[i].main),unit=unitFor(m);
+ const pending=pendingSetLogs(s,i),count=pending.reduce((n,e)=>n+e.amount,0);
+ const total=(s.repLog||[]).filter(e=>matchesExerciseLog(s,i,e)).reduce((n,e)=>n+e.amount,0);
+ const sets=(s.completedSets||[]).filter(e=>e.slot===i&&e.name===m.name).length;
+ const mixed=pending.some(e=>(e.weightKg??null)!==(m.weightKg??null));
+ return `<section class="training-input-dock" aria-label="Training controls"><div class="entry-fields"><div>${loadField(m,i,s)}</div><div class="entry-total" aria-live="polite"><small>Current set</small><strong>${count}</strong><span>${entryUnit(unit,count)}</span></div></div>${repetitionControls(m,i,s)}
+ <div class="entry-summary">${localizedText(message(!sets?'{total} {unit} total':sets===1?'1 set saved · {total} {unit} total':'{sets} sets saved · {total} {unit} total',{sets,total,unit:entryUnit(unit,total)}))}</div>
+ ${mixed?'<p class="small muted">Weight changed. Earlier entries keep their original weight.</p>':''}
+ ${previousPerformance(m)}</section>`;
 }
 function requestWorkoutSave(early){
  const s=activeSession();if(!s||s.finished)return;

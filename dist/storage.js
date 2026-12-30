@@ -93,7 +93,7 @@ function saveState(value,{backup=true}={}){
  try{const previous=localStorage.getItem(KEY);if(backup&&previous&&previous!==raw){try{validateState(parseSafeJSON(previous));localStorage.setItem(RECOVERY_KEY,previous);}catch{}}
  localStorage.setItem(KEY,raw);saved=true;storageHealth=storageDb?'Saved locally · recovery copy ready':'Saved locally · export a backup';
  }catch{storageHealth='Browser storage is full or unavailable. Export a backup now.';}
- mirrorState(raw);return saved;
+ if(saved)mirrorState(raw);return saved;
 }
 async function recoverStorage(){
  storageDb=await openStorageDb();let recovered=readStoredState();

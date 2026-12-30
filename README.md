@@ -2,6 +2,16 @@
 
 Local-first workout app for web and Android, available in three languages. Five movements per training session, a 20-minute target with optional overtime, rolling Push/Pull/Lower or fixed weekdays. No accounts, analytics, advertising SDKs, paid features.
 
+## Release 1.3.0
+
+- Log the current set next to the load. Switching exercises or finishing the workout commits pending entries. A round requires one set in each of the five positions.
+- Previous results show recorded loads separately. Personal bests compare confirmed sets at the same recorded load. History without set details remains available as totals.
+- An empty session requires confirmation. When storage fails, keep the app open and retry. Finishing advances the plan only after a successful write.
+- Exercise names stay in English. Localized search terms, exclusions, coaching and controls remain available. Technique diagrams show direction or equipment where the generic pose would be misleading.
+- On Android, Back closes a dialog or expanded panel first, then pauses a running workout. Another Back can move the app to the background.
+
+Run `node tests/release-candidate.cjs` to check saved sets, storage failures, comparisons, diagrams and language coverage. Before production, review the movements with a qualified trainer and run the physical-device checks in `RELEASE-1.3.0.md`.
+
 ## Run
 
 Serve `dist/` over HTTPS (or localhost for development) and open `index.html`. No build or dependency installation is needed. Service workers do not work from `file://` URLs.

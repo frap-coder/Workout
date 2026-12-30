@@ -349,3 +349,36 @@ body .movement-coaching :is(ol,ul){padding-left:22px}
 .pose-sequence .classic-frame-canvas{display:flex;align-items:end;justify-content:center;padding-top:22px}
 .pose-sequence .classic-frame-crop{position:relative;max-width:var(--pose-width,100%)}
 [data-movement="new-turkish"].large .classic-frame-grid{max-width:100%!important;gap:12px!important}
+
+/* Compact action glyphs keep their text and accessible names. */
+.quick-start{display:flex;list-style:none;padding:0;gap:8px;font-size:.85rem}
+.quick-start li{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere}
+.quick-start svg{display:block;color:var(--mint);margin:0 auto 6px}
+.technique-diagram{display:block;margin:auto;width:min(100%,290px)}
+.training-screen button,.training-screen summary,.workout-home button.guide-mini,.workout-home .examples-link,.training-screen .examples-link,.picker-top button[aria-label],.workout-home button[data-action="alt"]{min-height:48px;min-width:48px}
+.training-screen summary{align-content:center}
+.entry-summary{color:var(--muted);font-size:.85rem;text-align:center;padding:4px;overflow-wrap:anywhere}
+.training-screen .entry-total small{font-size:.8rem}
+:is([data-action="start"],[data-action="start"][data-label="Pause"],[data-action="reset"],[data-action="stop-workout"],[data-action="finish-workout"],[data-action="alt"],[data-action="picker-swap"],[data-action="repeat-set"],.round-counter,[data-action="undo-reps"],[data-action="undo-set"],[data-action="surprise-workout"],[data-action="surprise-slot"],.examples-link,.training-echo summary,.previous-inline summary)::before{content:"";display:inline-block;width:17px;height:17px;flex:0 0 17px;vertical-align:-3px;margin-inline-end:4px;background:currentColor;mask:var(--glyph) center/contain no-repeat;-webkit-mask:var(--glyph) center/contain no-repeat}
+[data-action="start"]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6 4v16l13-8Z'/%3E%3C/svg%3E")}
+[data-action="start"][data-label="Pause"]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M8 5v14M16 5v14'/%3E%3C/svg%3E")}
+[data-action="reset"]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 5v6h6M4 11a8 8 0 1 1 2 7'/%3E%3C/svg%3E")}
+[data-action="stop-workout"],[data-action="finish-workout"]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 5h14v14H5Z'/%3E%3C/svg%3E")}
+[data-action="alt"],[data-action="picker-swap"]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 7h17l-4-4M21 17H4l4 4'/%3E%3C/svg%3E")}
+[data-action="repeat-set"],.round-counter{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 10V7h16l-4-4M20 14v3H4l4 4'/%3E%3C/svg%3E")}
+[data-action="undo-reps"],[data-action="undo-set"]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M8 4L3 9l5 5M3 9h11a6 6 0 0 1 0 12'/%3E%3C/svg%3E")}
+[data-action="surprise-workout"],[data-action="surprise-slot"]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 6h3c6 0 6 12 12 12h3l-3-3M18 21l3-3M3 18h3q2 0 4-3M14 9q2-3 4-3h3l-3-3M18 9l3-3'/%3E%3C/svg%3E")}
+.examples-link{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 5h18v14H3ZM10 9v6l5-3Z'/%3E%3C/svg%3E")}
+.training-echo summary,.previous-inline summary{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 20h18M6 16v-5M12 16V4M18 16V8'/%3E%3C/svg%3E")}
+
+.training-screen .training-clock .timer-controls button,.training-screen .training-input-dock .rep-controls button,.home-start #start-btn,.workout-home .home-summary button,.compact-actions a.examples-link,.compact-actions button.change-exercise-link{min-height:48px}
+.training-screen .training-input-dock .rep-controls .undo-reps{font-size:0;color:var(--mint)}
+.training-screen .undo-reps::before{width:23px;height:23px;margin:0}
+.workout-home .home-start #start-btn{font-size:15px;padding-inline:5px}
+@media(max-width:480px){
+ .training-screen .timer-controls button::before{display:block;margin:0 auto 3px}
+ .training-screen .training-clock .timer-controls button{padding:5px 2px}
+}
+
+.move-selector button small{word-break:normal;overflow-wrap:normal;text-overflow:ellipsis}
+.training-screen .move-selector button{min-width:0}

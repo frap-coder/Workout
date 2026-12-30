@@ -342,7 +342,7 @@ const COACHING_RECIPES={
   "easier": "Use lighter resistance and keep a shorter controlled reach."
  },
  "standing-row": {
-  "start": "Face a secure band anchor or cable pulley at the height specified for this variant. Hold the attachment with a steady stance.",
+  "start": "Face a secure chest-height anchor or pulley and take a stable stance.",
   "steps": [
    "Pull the attachment toward your torso by drawing the elbows backward.",
    "Keep your hips facing forward and avoid leaning backward.",
@@ -565,7 +565,7 @@ const COACHING_RECIPES={
  "lying-extension": {
   "start": "Lie on the floor with knees bent and light resistance held above your chest. Keep the upper arms steady.",
   "steps": [
-   "Bend the elbows to lower the resistance beside or just behind your head as specified for this variant.",
+   "Bend your elbows and lower the weight slowly just behind your head.",
    "Keep wrists steady and move through a comfortable elbow range.",
    "Straighten the elbows to return above your chest under control."
   ],
@@ -771,7 +771,7 @@ const COACHING_RECIPES={
   "easier": "Keep the knees on the floor and practise gentle abdominal bracing."
  },
  "squat": {
-  "start": "Stand with feet about shoulder-width apart and a comfortable toe angle. Position any weight securely as described for this variant.",
+  "start": "Stand with feet about shoulder-width apart and a comfortable toe angle.",
   "steps": [
    "Bend the hips and knees together to lower into a comfortable squat.",
    "Keep the whole foot grounded and let knees follow the toes.",
@@ -797,7 +797,7 @@ const COACHING_RECIPES={
   "easier": "Use a higher secured seat and your hands for light assistance if needed."
  },
  "rdl": {
-  "start": "Stand with feet steady, knees softly bent and the weight in front of your thighs. Use the balance position specified for this variant.",
+  "start": "Stand with knees slightly bent and the weight close to your thighs.",
   "steps": [
    "Push the hips backward while the torso tips forward.",
    "Keep the weight close and stop before your back rounds.",
@@ -1176,7 +1176,7 @@ const COACHING_RECIPES={
  "lunge": {
   "start": "Stand tall with feet steady and any weight held securely. Keep a clear space in the direction of your step.",
   "steps": [
-   "Step and bend the knees through the direction and range described for this variant.",
+   "Bend both knees while keeping the front foot planted.",
    "Keep the working knee aligned with its toes and the trunk controlled.",
    "Push through the working foot to return, or continue forward for walking lunges; complete both legs."
   ],
@@ -1306,7 +1306,7 @@ const COACHING_RECIPES={
  "quadruped-extension": {
   "start": "Start on hands and knees with hands under shoulders and knees under hips. Position any loop band securely as specified.",
   "steps": [
-   "Move the working leg backward or upward through the small range described for this variant.",
+   "Lift the bent leg behind you without arching your back.",
    "Keep your pelvis level and your back steady.",
    "Return the knee slowly under the hip and complete the other side."
   ],
@@ -1460,7 +1460,7 @@ const COACHING_RECIPES={
   "easier": "Use lighter resistance or march without a band."
  },
  "march": {
-  "start": "Stand tall with space to lift each knee. Hold any weight in the secure position described for this variant.",
+  "start": "Stand tall with space to lift each knee.",
   "steps": [
    "Lift one knee through a manageable range.",
    "Keep your shoulders and hips level while breathing normally.",
@@ -1475,7 +1475,7 @@ const COACHING_RECIPES={
  "band-walk": {
   "start": "Place a light loop band securely above the knees and stand with feet apart enough to keep gentle tension.",
   "steps": [
-   "Take small steps in the direction specified for this variant.",
+   "Take small steps sideways.",
    "Keep the knees following the toes and your trunk steady.",
    "Bring the other foot along under control without letting the band pull the knees inward."
   ],
@@ -1567,7 +1567,7 @@ const COACHING_RECIPES={
   "start": "Stand in a clear space with a level surface and enough room to step back.",
   "steps": [
    "Bend at the hips and knees, place your hands on the floor and step back into a high plank.",
-   "Keep your trunk steady; this variant does not require a jump or push-up.",
+   "Keep your trunk steady. Skip the jump and push-up.",
    "Step the feet forward and stand under control."
   ],
   "mistakes": [
@@ -1694,7 +1694,7 @@ const COACHING_RECIPES={
   "easier": "Choose an incline close-grip push-up on a secured support."
  },
  "pullup": {
-  "start": "Use a secure pull-up bar and the grip described for this variant. Begin in a controlled hang with shoulders supported actively.",
+  "start": "Hang from a secure bar with active shoulders.",
   "steps": [
    "Draw the elbows down to pull your body upward.",
    "Bring the chin over the bar without craning the neck or swinging.",
@@ -1717,7 +1717,7 @@ const COACHING_RECIPES={
    "Do not grip with hands touching or use a load you cannot rack safely.",
    "Do not hold your breath or continue after you lose control of the movement."
   ],
-  "easier": "Use a lighter bar or a controlled close-grip push-up variant."
+  "easier": "Use a lighter bar or try close-grip push-ups."
  },
  "hanging-knee": {
   "start": "Hang from a secure bar with shoulders controlled and space to move your legs without hitting anything.",
@@ -1892,7 +1892,7 @@ const COACHING_RECIPES={
   "start": "Stand on the working foot near stable support with the other foot lifted comfortably. Hold any weight securely with a free hand available for balance.",
   "steps": [
    "Raise the heel of the standing foot through a controlled range.",
-   "Keep the ankle steady and use the knee position specified for this variant.",
+   "Keep your ankle steady and avoid locking your knee.",
    "Lower the heel slowly and complete the other leg."
   ],
   "mistakes": [
@@ -2087,10 +2087,140 @@ function editorialExerciseGuide(m){
  return recipe?{...recipe,cue:m.description,variant:m.description,source:'editorial-family',recipe:key}:null;
 }
 const guideById=new Map(EXERCISE_GUIDES.flatMap(([ids,cue,start,steps,mistakes,easier])=>ids.map(id=>[id,{cue,start,steps,mistakes,easier}])));
+const movementDetails={
+ "bandpush": {
+  "start": "Set two non-rolling dumbbells on a non-slip floor. Pin the band ends under your grips, with the band across your upper back below the neck. If anything slips, use regular push-ups."
+ },
+ "closepush": {
+  "start": "Start in a high plank with hands at shoulder width and elbows close to your sides."
+ },
+ "lib-staggered-push-ups": {
+  "start": "In a high plank, place one hand slightly ahead of the other. Switch positions each set."
+ },
+ "lib-hand-release-push-ups": {
+  "0": "Lower your chest to the floor, briefly lift both hands and place them back under your shoulders."
+ },
+ "tempo": {
+  "0": "Lower your chest in three seconds."
+ },
+ "pausepush": {
+  "0": "Lower your chest and pause just above the floor."
+ },
+ "lib-arnold-press": {
+  "0": "Press overhead while gradually turning your palms forward.",
+  "2": "Reverse the rotation as you lower the dumbbells to shoulder height.",
+  "start": "Stand tall with dumbbells in front of your shoulders, palms facing you."
+ },
+ "lib-barbell-floor-press": {
+  "start": "Lie on the floor inside a rack with safety arms set to catch the bar above your chest. Unrack with wrists over elbows."
+ },
+ "lib-dumbbell-scaption-raise": {
+  "0": "Raise your arms slightly forward of your sides, thumbs up.",
+  "start": "Stand tall with a light dumbbell in each hand and elbows slightly bent."
+ },
+ "doublekb-ohp": {
+  "0": "Press both kettlebells overhead together.",
+  "start": "Rest one kettlebell at each shoulder, wrists straight and elbows close to your body."
+ },
+ "doublekb-alternatingpress": {
+  "0": "Press one kettlebell overhead. Keep the other at your shoulder.",
+  "2": "Lower to your shoulder, then switch arms.",
+  "start": "Rest one kettlebell at each shoulder, wrists straight and elbows close to your body."
+ },
+ "doublekb-frontsquat": {
+  "start": "Rest one kettlebell at each shoulder, wrists straight and elbows close to your body."
+ },
+ "new-back-squat": {
+  "start": "Set safety arms just below squat depth. Rest the bar on your upper back, clear of your neck. Unrack and brace."
+ },
+ "new-front-squat": {
+  "start": "Set safety arms just below squat depth. Rest the bar on the front of your shoulders. Keep elbows high as you unrack and squat."
+ },
+ "lib-dumbbell-front-squat": {
+  "start": "Hold a dumbbell at each shoulder and plant both feet firmly."
+ },
+ "lib-kettlebell-sumo-squat": {
+  "start": "Take a wide stance, toes slightly out. Hold one weight securely with both hands between your thighs."
+ },
+ "lib-dumbbell-sumo-squat": {
+  "start": "Take a wide stance, toes slightly out. Hold one weight securely with both hands between your thighs."
+ },
+ "sumosquat": {
+  "start": "Stand with feet wide and toes slightly out."
+ },
+ "lib-paused-bodyweight-squat": {
+  "0": "Bend hips and knees, then pause briefly at a comfortable depth."
+ },
+ "kickstand": {
+  "start": "Hold the weight close to your thighs. Rest your back toes lightly on the floor with most of your weight on the front foot."
+ },
+ "lib-kettlebell-kickstand-romanian-deadlift": {
+  "start": "Hold the weight close to your thighs. Rest your back toes lightly on the floor with most of your weight on the front foot."
+ },
+ "lib-kettlebell-reverse-lunge": {
+  "start": "Hold the weight securely against your chest with both hands. Keep your feet stable."
+ },
+ "lib-sandbag-reverse-lunge": {
+  "start": "Hold the weight securely against your chest with both hands. Keep your feet stable."
+ },
+ "sandbag": {
+  "start": "Hold the weight securely against your chest with both hands. Keep your feet stable."
+ },
+ "lib-tempo-goblet-squat": {
+  "start": "Hold the weight securely against your chest with both hands. Keep your feet stable."
+ },
+ "dbreverselunge": {
+  "start": "Hold a weight in each hand by your sides. Make sure your path is clear."
+ },
+ "doublekb-reverselunge": {
+  "start": "Hold a weight in each hand by your sides. Make sure your path is clear."
+ },
+ "lib-dumbbell-forward-lunges": {
+  "start": "Hold a weight in each hand by your sides. Make sure your path is clear."
+ },
+ "lib-dumbbell-walking-lunges": {
+  "start": "Hold a weight in each hand by your sides. Make sure your path is clear."
+ },
+ "doublekb-calf": {
+  "start": "Hold a weight in each hand by your sides. Make sure your path is clear."
+ },
+ "lib-monster-walk": {
+  "0": "Take short diagonal steps forward, alternating feet.",
+  "2": "Maintain band tension between steps."
+ },
+ "lib-diagonal-backward-band-walk": {
+  "0": "Check behind you. Take short diagonal steps backward, alternating feet.",
+  "2": "Maintain band tension between steps."
+ },
+ "bandwalk": {
+  "0": "Take small steps sideways."
+ },
+ "new-pullup": {
+  "start": "Hang from a secure bar, palms facing away and hands just wider than shoulders. Keep shoulders active."
+ },
+ "new-chinup": {
+  "start": "Hang from a secure bar with palms facing you. Keep shoulders active."
+ },
+ "lib-band-resisted-march": {
+  "start": "Stand tall with a light loop band around the middle of both shoes."
+ },
+ "bandsquat": {
+  "start": "Stand securely on the band with its ends at shoulder height."
+ },
+ "lib-band-romanian-deadlift": {
+  "start": "Stand securely on the band and hold the ends in front of your thighs."
+ },
+ "lib-single-leg-bent-knee-calf-raise": {
+  "1": "Keep the working knee slightly bent and the ankle steady."
+ }
+};
 function exerciseGuideData(m){
  if(!m)return null;const known=MOVES[m.id]||Object.values(MOVES).find(x=>x.name===m.name);
  // Respect coaching edited by the user.
- return known&&(!m.description||m.description===known.description)?guideById.get(known.libraryAlias||known.id)||guideById.get(known.id)||editorialExerciseGuide(known):null;
+ const guide=known&&(!m.description||m.description===known.description)?guideById.get(known.libraryAlias||known.id)||guideById.get(known.id)||editorialExerciseGuide(known):null;
+ if(!guide)return null;
+ const detail=movementDetails[known.libraryAlias||known.id];
+ return detail?{...guide,start:detail.start||guide.start,steps:guide.steps.map((step,i)=>detail[i]||step)}:guide;
 }
 function quickMovementCue(m){return exerciseGuideData(m)?.cue||m?.description||'';}
 function movementGuide(m){
@@ -2108,4 +2238,4 @@ document.addEventListener('toggle',event=>{
  body.innerHTML=movementGuide(m);details.dataset.guideReady='true';translateDOM(body);
 },true);
 
-function examplesLink(m){return m?`<a class="examples-link" data-examples-name="${esc(m.name)}" href="https://www.google.com/search?tbm=vid&amp;q=${encodeURIComponent(m.name+' exercise technique')}" target="_blank" rel="noopener noreferrer" title="Search Google Videos for this exercise">${localizedText(({fr:'Vidéo',es:'Vídeo'})[currentLanguage()]||'Video')}</a>`:'';}
+function examplesLink(m){return m?`<a class="examples-link" data-examples-name="${esc(m.name)}" href="https://www.google.com/search?tbm=vid&amp;q=${encodeURIComponent(m.name+' exercise technique')}" target="_blank" rel="noopener noreferrer" title="Search Google Videos for this exercise">${localizedText(message('Instruction video'))}</a>`:'';}

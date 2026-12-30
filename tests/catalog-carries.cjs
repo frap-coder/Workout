@@ -12,7 +12,7 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
   for(let i=0;i<4;i++){
    families.push(run('movementFamily(circuit().find(r=>r.main.group==="core").main)[0]'));
    assert(run('circuit().every(r=>allowed(r.main)&&techniqueLevel(r.main)<=2)'));
-   run('start()');h.advance(1200000);run('finish(activeSession())');
+   run('start()');h.advance(1200000);run('addReps(0,5);finish(activeSession())');
   }
   assert.deepEqual(families.slice(1),['farmer','suitcase','march']);
  }

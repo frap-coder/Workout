@@ -36,7 +36,9 @@ const PRIVACY_COPY = {
 function privacyNotice(code){
  const lang=Object.hasOwn(PRIVACY_COPY,code)?code:'en';
  const [title,local,erase,video,services,contact,close]=PRIVACY_COPY[lang];
- return {lang,title,close,html:`<div data-no-i18n lang="${lang}" class="privacy-notice"><h2>${title}</h2><p class="small muted">Done in 20 · frap-coder · 2026-12-17</p>${[local,erase,video,services,contact].map(text=>`<p>${text}</p>`).join('')}</div>`};
+ const native=typeof isNativeApp==='function'&&isNativeApp();
+ const paragraphs=native?[local,erase.split('. ')[0]+'.',video,services.split('. ').at(-1),contact]:[local,erase,video,services,contact];
+ return {lang,title,close,html:`<div data-no-i18n lang="${lang}" class="privacy-notice"><h2>${title}</h2><p class="small muted">Done in 20 · frap-coder · 2026-12-17</p>${paragraphs.map(text=>`<p>${text}</p>`).join('')}</div>`};
 }
 function privacyButton(){
  const {title,lang}=privacyNotice(currentLanguage());

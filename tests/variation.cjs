@@ -25,7 +25,7 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
    assert.deepEqual(run('circuit()').map(r=>r.main.name),names,'preview remains stable');
    // Save real sessions, including zero-count exercises, to drive the next selection.
    run('start()');assert.deepEqual(run('currentCircuit()').map(r=>r.main.name),names);
-   h.advance(1200000);run('finish(activeSession())');previous=names;
+   h.advance(1200000);run('addReps(0,5);finish(activeSession())');previous=names;
   }
  }
  // Actual storage reload and backup import preserve the next selection.
@@ -36,7 +36,7 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
  assert.deepEqual(Array.from(run('plannedCircuit(0,decodeBackup(payload).profiles[0]).map(r=>r.main.name)')),Array.from(expected));
  // Custom routines remain fixed across completion and active circuits never reshuffle.
  run('profile().schedule[0].custom=clone(circuit());profile().session=null');
- const custom=run('circuit().map(r=>r.main.name)');run('start()');h.advance(1200000);run('finish(activeSession())');
+ const custom=run('circuit().map(r=>r.main.name)');run('start()');h.advance(1200000);run('addReps(0,5);finish(activeSession())');
  assert.deepEqual(run('circuit().map(r=>r.main.name)'),custom);
  run('profile().schedule[0].custom=null;profile().session=null;start()');
  const active=run('currentCircuit().map(r=>r.main.name)');

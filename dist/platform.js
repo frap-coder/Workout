@@ -6,7 +6,7 @@ function callNative(method,options={}){return globalThis.Capacitor.nativePromise
 function runtimeStatus(){if(isNativeApp())return '';return `${message(browserNavigator().onLine===false?'Offline':'Online')} · ${message(swRegistration?.waiting?(hasActive()?'Update ready · finish your session before installing':'Update ready · tap Install update'):offlineStatus)}`;}
 function offlineUpdateSettings(){return isNativeApp()?'<section class="section"><h2>Offline & updates</h2><p>The app files are included. Workouts work without an internet connection.</p><p class="small muted">App updates are delivered through Google Play. Video searches need internet.</p></section>':'<section class="section"><h2>Offline & updates</h2><p class="small" id="offline-detail">'+esc(runtimeStatus())+'</p><p class="small muted">Open once online and wait for “Offline copy ready” before training without a connection. Device storage can still be cleared by your browser.</p><button id="update-app-button" data-action="update-app" style="margin-top:16px">Check for updates</button></section>';}
 function paintRuntimeStatus(){
- const sound=document.querySelector('#sound-state'),enable=document.querySelector('#sound-enable');if(sound)sound.textContent=message(profile().preferences?.sound===false?'20-minute chime off':audioCtx?.state==='running'?'20-minute chime ready · keep the page open':'Tap to enable the 20-minute chime');if(enable)enable.hidden=profile().preferences?.sound===false||audioCtx?.state==='running';
+ const sound=document.querySelector('#sound-state'),enable=document.querySelector('#sound-enable');if(sound)sound.textContent=message(profile().preferences?.sound===false?'20-minute chime off':audioCtx?.state==='running'?'20-minute chime ready · keep the app open':'Tap to enable the 20-minute chime');if(enable)enable.hidden=profile().preferences?.sound===false||audioCtx?.state==='running';
  const status=document.querySelector('#runtime-status');if(status){status.hidden=isNativeApp();status.textContent=runtimeStatus();}
  const wake=document.querySelector('#wake-status');if(wake)wake.textContent=message(wakeStatus);
  const offline=document.querySelector('#offline-detail');if(offline)offline.textContent=runtimeStatus();
@@ -58,16 +58,18 @@ globalThis.workoutHandleBack=()=>{
  const modal=document.querySelector('#modal');if(modal?.open){modal.close();return true;}
  if(profile().onboardingComplete===false)return false;
  if(tab!=='Workout'){tab='Workout';setupDraft=null;render();return true;}
- if(focusMode){focusMode=false;render();return true;}
+ const panel=document.querySelector('.training-screen details[open]');
+ if(panel?.open){panel.open=false;panel.querySelector('summary')?.focus();return true;}
+ if(hasActive()&&activeSession().running){day=activeSession().day;start();return true;}
  persist();return false;
 };
 document.addEventListener('click',event=>{
  if(!isNativeApp())return;const link=event.target.closest?.('a[href]');if(!link)return;
  const url=new URL(link.href,location.href);if(url.protocol!=='https:'||url.origin===location.origin)return;
- event.preventDefault();callNative('openExternal',{url:url.href}).catch(()=>toast('Could not open the browser.'));
+ event.preventDefault();callNative('openExternal',{url:url.href}).catch(()=>toast('Could not open the video search.'));
 },true);
 
 // Android copy describes local app storage; website-only controls stay in the web build.
 function appDataFooter(){return isNativeApp()?'<span>Saved on this device · <button class="text-button" data-action="about-app">About & data</button></span>':'<span>Saved on this browser · <button class="text-button" data-action="export-backup">Back up data</button> · <button class="text-button" data-action="about-app">About & data</button></span>';}
 function nativeDataSettings(){return '<section class="section"><h2>Your data</h2><p>Your plan, equipment, weights and workout history are saved on this device. There is no account or automatic synchronization.</p><p class="small muted">Uninstalling the app or clearing its data removes your saved workouts.</p><button class="danger-button" data-action="delete-data">Delete all local data</button></section>';}
-function showNativeAbout(){modal(`<h2>About Done in 20</h2><p data-no-i18n class="small muted">Done in 20 · v${APP_VERSION}</p><p>20-minute circuits with your own equipment, exercise choices and rep tracking. Choose your app language in Settings.</p><h3>Your data</h3><p>Your plan, equipment, weights and workout history are saved on this device. There is no account or automatic synchronization.</p><p>Uninstalling the app or clearing its data removes your saved workouts.</p><p>The app contains no advertising or analytics SDK. Your workout history is not automatically uploaded.</p><p>You can delete your local data in Settings. Enable sound and keep the app open for the chime. A closed or suspended app cannot guarantee an alarm.</p><p>${privacyButton()}</p><button class="primary" data-action="close">Close</button>`);document.querySelector('#modal').setAttribute('aria-label',translateText('About Done in 20'));}
+function showNativeAbout(){modal(`<h2>About Done in 20</h2><p data-no-i18n class="small muted">Done in 20 · v${APP_VERSION}</p><h3>Your data</h3><p>Your plan, equipment, weights and workout history are saved on this device. There is no account or automatic synchronization.</p><p>Uninstalling the app or clearing its data removes your saved workouts.</p><p>${privacyButton()}</p><button class="primary" data-action="close">Close</button>`);document.querySelector('#modal').setAttribute('aria-label',translateText('About Done in 20'));}

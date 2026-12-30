@@ -12,7 +12,7 @@ const BRAND_COPY={
 };
 const LANGUAGE_KEY='daily-reps-language';
 let rememberedLanguage='en';try{const saved=localStorage.getItem(LANGUAGE_KEY);if(Object.hasOwn(APP_LANGUAGES,saved))rememberedLanguage=saved;}catch{}
-const fitnessFamilyLabels=new Set(Object.values(MOVEMENT_FAMILIES).map(f=>f.label));
+const fitnessFamilyLabels=new Set([...Object.values(MOVEMENT_FAMILIES).map(f=>f.label),...Object.values(MOVES).map(m=>m.name)]);
 const translatedNodes=new WeakMap(),translatedAttributes=new WeakMap(),searchSources=new WeakMap(),phraseMatchers={};
 function currentLanguage(){return Object.hasOwn(APP_LANGUAGES,state.language)?state.language:rememberedLanguage;}
 function languageLocale(){return LANGUAGE_LOCALES[currentLanguage()];}
@@ -37,11 +37,33 @@ function translateText(value){
  // Include translated phrases as protected matches. Repainting an already translated
  // status must never translate words inside that phrase a second time.
  if(!cache.matcher){
-  const keys=[...new Set([...Object.keys(pack),...Object.values(pack)])].filter(k=>typeof k==='string'&&/[A-Za-z]/.test(k)&&k.length>1&&!['en','nl','es','Done in 20'].includes(k)&&!fitnessFamilyLabels.has(k));
-  const escape=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  cache.matcher=new RegExp(keys.sort((a,b)=>b.length-a.length).map(k=>(/^[\p{L}\p{N}_]/u.test(k)?'(?<![\\p{L}\\p{N}_-])':'')+escape(k)+(/[\p{L}\p{N}_]$/u.test(k)?'(?![\\p{L}\\p{N}_-])':'')).join('|'),'gu');
+  // Prefix lookup avoids compiling a multi-megabyte expression on mobile.
+  const root=cache.matcher=new Map();
+  for(const key of new Set([...Object.keys(pack),...Object.values(pack),...fitnessFamilyLabels])){
+   if(typeof key!=='string'||key.length<2||!/[A-Za-z]/.test(key)||['en','nl','es','Done in 20'].includes(key))continue;
+   let branch=root;
+   for(const letter of key){
+    if(!branch.has(letter))branch.set(letter,new Map());
+    branch=branch.get(letter);
+   }
+   branch.value=fitnessFamilyLabels.has(key)?key:pack[key]??key;
+  }
  }
- return text.replace(cache.matcher,word=>pack[word]??word);
+ const letters=Array.from(text),word=/[\p{L}\p{N}_]/u,bound=/[\p{L}\p{N}_-]/u;
+ let output='';
+ for(let i=0;i<letters.length;){
+  let branch=cache.matcher,end=i+1,result=letters[i];
+  if(!word.test(letters[i])||!bound.test(letters[i-1]||'')){
+   for(let j=i;j<letters.length;j++){
+    branch=branch.get(letters[j]);if(!branch)break;
+    if(branch.value&&(!word.test(letters[j])||!bound.test(letters[j+1]||''))){
+     end=j+1;result=branch.value;
+    }
+   }
+  }
+  output+=result;i=end;
+ }
+ return output;
 }
 function translateDOM(root=document.body){
  if(!root||!document.createTreeWalker)return;
