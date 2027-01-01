@@ -12,9 +12,25 @@ for(const [lang,width,height]of [['nl',360,640],['nl',390,400],['nl',570,1280],.
  if(lang==='nl')await p.screenshot({path:`/tmp/automatic-sets-${width}x${height}.png`});
  await p.locator('[data-action="active-move"][data-i="1"]').tap();assert.equal(await p.evaluate(()=>roundProgress(activeSession()).counts[0]),1);
  assert.equal(await p.locator('[data-action="active-move"][data-i="0"] .logged-mark').count(),1);
- assert(!await p.locator('#toast').isVisible());await p.locator('[data-action="active-move"][data-i="1"]').tap();await p.locator('[data-action="active-move"][data-i="0"]').tap();await p.locator('[data-action="active-move"][data-i="1"]').tap();assert.equal(await p.evaluate(()=>activeSession().completedSets.length),1,'same/empty navigation never creates extra sets');
+ assert(!await p.locator('#toast').isVisible());
+ const select=n=>p.locator(`[data-action="active-move"][data-i="${n}"]`).tap();
+ const shown=()=>p.locator('.entry-total strong').textContent();
+ assert.equal(await shown(),'0');
+ await select(1);await select(0);await select(0);
+ assert.equal(await shown(),'10','A saved set remains visible until all five slots are complete');
+ assert.equal(await p.locator('.entry-total small').innerText(),{nl:'Deze ronde',en:'This round',es:'Esta ronda'}[lang]);
+ assert.equal(await p.locator('.round-amount').innerText(),'10×');
+ if(lang==='nl'&&width===360){
+  await p.reload();await p.locator('.training-screen').waitFor();
+  assert.equal(await shown(),'10');
+  assert.equal(await p.locator('#load-0').inputValue(),'6');
+ }
+ await select(1);
+ assert.equal(await p.evaluate(()=>activeSession().completedSets.length),1,'same/empty navigation never creates extra sets');
  for(let i=1;i<5;i++){await p.locator(`[data-action="add-reps"][data-i="${i}"][data-amount="5"]`).tap();await p.locator('[data-action="next-move"]').tap();}
  assert.equal(await p.locator('.logged-mark').count(),0);
+ assert.equal(await p.locator('.round-amount').count(),0);
+ assert.equal(await shown(),'0','Clear only after the fifth exercise has been saved');
  const roundLabel={nl:'Ronde',en:'Round',es:'Ronda'}[lang];
  assert.equal(await p.locator('.round-counter strong').innerText(),roundLabel+' 2 · 0/5');
  assert.equal(await p.evaluate(()=>roundProgress(activeSession()).completed),1);assert.equal(await p.evaluate(()=>countTotal(repEntries(activeSession()),'sec')),5);await p.reload();await p.locator('.training-screen').waitFor();assert.equal(await p.evaluate(()=>roundProgress(activeSession()).completed),1);

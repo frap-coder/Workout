@@ -390,3 +390,11 @@ body:has(.training-screen) #toast{top:calc(6px + env(safe-area-inset-top));botto
 .training-screen .round-counter strong{font-size:14px;line-height:1.4;color:var(--mint);margin-right:10px}
 .training-screen .round-counter>span{margin-left:auto}
 .training-screen .round-counter::before{color:var(--mint)}
+
+.move-selector button .slot-status{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%;line-height:1.2}
+.move-selector button .round-amount{font-size:11px;color:var(--mint);margin-left:3px;overflow-wrap:anywhere}
+@media(max-width:370px){
+ .training-screen .move-selector button{padding-inline:2px}
+ .move-selector button .slot-status{font-size:14px}
+ .move-selector button .logged-mark,.move-selector button .round-amount{margin-left:2px}
+}

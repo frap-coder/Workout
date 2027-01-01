@@ -13,6 +13,16 @@ function roundProgress(s){
  const completed=Math.min(...counts),nextSlots=counts.filter(n=>n>completed).length;
  return {tracked,counts,completed,nextSlots,partial:!!s?.roundsPartial};
 }
+// Read the saved set for this round without returning it to the pending queue.
+// A slot can be ahead by several sets, so select by round, not by recency.
+function currentRoundLogs(s,i,progress=roundProgress(s)){
+ if(progress.counts[i]<=progress.completed)return [];
+ const set=s.completedSets.filter(set=>set.slot===i)[progress.completed];
+ if(!set||set.name!==s.circuit[i]?.main?.name)return [];
+ const ids=new Set(set.logIds);
+ return (s.repLog||[]).filter(log=>ids.has(log.id)&&matchesExerciseLog(s,i,log));
+}
+function setAmount(logs){return logs.reduce((n,log)=>n+log.amount,0);}
 function pendingSetLogs(s,i){
  if(!s||s.roundTrackingVersion!==1)return [];
  const used=new Set([...(s.roundIgnoredLogIds||[]),...(s.completedSets||[]).flatMap(e=>e.logIds)]),m=s.circuit?.[i]?.main;
@@ -79,11 +89,14 @@ function matchesExerciseLog(s,i,e){
 function entryUnit(unit,n){return translateText(unit==='reps'&&n===1?'rep':unit);}
 function trainingInputDock(s,i){
  const m=reviewedMovement(s.circuit[i].main),unit=unitFor(m);
- const pending=pendingSetLogs(s,i),count=pending.reduce((n,e)=>n+e.amount,0);
+ const pending=pendingSetLogs(s,i);
+ const shown=pending.length?pending:currentRoundLogs(s,i);
+ const reviewing=!pending.length&&shown.length>0;
+ const count=setAmount(shown);
  const total=(s.repLog||[]).filter(e=>matchesExerciseLog(s,i,e)).reduce((n,e)=>n+e.amount,0);
  const sets=(s.completedSets||[]).filter(e=>e.slot===i&&e.name===m.name).length;
- const mixed=pending.some(e=>(e.weightKg??null)!==(m.weightKg??null));
- return `<section class="training-input-dock" aria-label="Training controls"><div class="entry-fields"><div>${loadField(m,i,s)}</div><div class="entry-total" aria-live="polite"><small>Current set</small><strong>${count}</strong><span>${entryUnit(unit,count)}</span></div></div>${repetitionControls(m,i,s)}
+ const mixed=shown.some(e=>(e.weightKg??null)!==(m.weightKg??null));
+ return `<section class="training-input-dock" aria-label="Training controls"><div class="entry-fields"><div>${loadField(m,i,s)}</div><div class="entry-total" aria-live="polite"><small>${reviewing?'This round':'Current set'}</small><strong>${count}</strong><span>${entryUnit(unit,count)}</span></div></div>${repetitionControls(m,i,s)}
  <div class="entry-summary">${localizedText(message(!sets?'{total} {unit} total':sets===1?'1 set saved · {total} {unit} total':'{sets} sets saved · {total} {unit} total',{sets,total,unit:entryUnit(unit,total)}))}</div>
  ${mixed?'<p class="small muted">Weight changed. Earlier entries keep their original weight.</p>':''}
  ${previousPerformance(m)}</section>`;

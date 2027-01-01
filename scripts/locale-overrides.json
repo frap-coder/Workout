@@ -2693,7 +2693,8 @@
     "instant": "instant",
     "nav": "nav",
     "Round {round} · {count}/5": "Ronde {round} · {count}/5",
-    "Completed in round {round}": "Afgerond in ronde {round}"
+    "Completed in round {round}": "Afgerond in ronde {round}",
+    "This round": "Deze ronde"
   },
   "es": {
     "Instructions": "Instrucciones",
@@ -5044,6 +5045,7 @@
     "instant": "instant",
     "nav": "nav",
     "Round {round} · {count}/5": "Ronda {round} · {count}/5",
-    "Completed in round {round}": "Completado en la ronda {round}"
+    "Completed in round {round}": "Completado en la ronda {round}",
+    "This round": "Esta ronda"
   }
 }

@@ -41,4 +41,19 @@ multi.run('addReps(0,5);switchActiveExercise(1);switchActiveExercise(0);addReps(
 assert.equal(ticks(multi),1);
 for(let i=1;i<5;i++)multi.run(`addReps(${i},5);switchActiveExercise(${(i+1)%5})`);
 assert.equal(ticks(multi),1);assert(multi.run('workout()').includes('Round 6 · 1/5'));
+// Review a timed exercise after a switch, including an extra set one round ahead.
+const review=harness();await review.run('bootReady');
+review.run('profile().onboardingComplete=true;tab="Workout";day=nextWorkoutIndex();start();activeSession().circuit[0].main=clone(MOVES.plank);addReps(0,20);addReps(0,10);switchActiveExercise(1);switchActiveExercise(0)');
+assert.match(review.run('trainingInputDock(activeSession(),0)'),/This round<\/small><strong>30<\/strong>/);
+assert.match(review.run('workout()'),/class="round-amount">30s/);
+review.run('switchActiveExercise(1);switchActiveExercise(0);addReps(0,15);switchActiveExercise(1);switchActiveExercise(0)');
+assert.equal(review.run('activeSession().completedSets.length'),2);
+assert.equal(review.run('setAmount(currentRoundLogs(activeSession(),0))'),30);
+assert.equal(review.run('pendingSetLogs(activeSession(),0).length'),0);
+review.run('switchActiveExercise(1);for(let n=1;n<5;n++){addReps(n,5);switchActiveExercise((n+1)%5)}');
+assert.equal(review.run('setAmount(currentRoundLogs(activeSession(),0))'),15);
+assert.match(review.run('trainingInputDock(activeSession(),0)'),/This round<\/small><strong>15<\/strong>/);
+review.run('undoReps(0)');
+assert.equal(review.run('setAmount(currentRoundLogs(activeSession(),0))'),0);
+assert.equal(review.run('roundProgress(activeSession()).completed'),1);
 console.log('PASS rounds: explicit sets, duplicate protection, undo reps/set, uneven slots, 3-round total, reload, finish/history, legacy unknown/partial and invalid backup rejection');})();
