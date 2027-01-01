@@ -41,7 +41,10 @@ function undoExerciseSet(i){
  const index=s.completedSets?.findLastIndex(e=>e.slot===i&&e.name===s.circuit[i]?.main?.name)??-1;if(index<0)return;
  s.completedSets.splice(index,1);persist();render();
 }
-function roundCounter(s){return `<span class="round-counter" aria-live="polite">${localizedText(completedRoundsText(roundProgress(s).completed))}</span>`;}
+function roundCounter(s,progress=roundProgress(s)){
+ const current=message('Round {round} · {count}/5',{round:progress.completed+1,count:progress.nextSlots});
+ return `<span class="round-counter" aria-live="polite" aria-atomic="true"><strong data-no-i18n>${esc(current)}</strong>${localizedText(completedRoundsText(progress.completed))}</span>`;
+}
 function exerciseSetControls(s,i){
  if(!s||s.finished)return '';
  const r=roundProgress(s),pending=pendingSetLogs(s,i).length>0;

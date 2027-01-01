@@ -17,4 +17,28 @@ assert(run('progress().includes("round-overview")'));assert(run('savedRoundsCapt
 run('state.profiles[0].history.at(-1).completedRounds=-1');assert.throws(()=>run('validateState(state)'));
 // Pre-update active sessions: preserve reps, do not invent historical rounds.
 const old=harness();await old.run('bootReady');old.run('profile().onboardingComplete=true;day=nextWorkoutIndex();start();addReps(0,5);delete activeSession().roundTrackingVersion;delete activeSession().completedSets;delete activeSession().roundIgnoredLogIds;delete activeSession().roundsPartial');const oldReload=harness({'daily-reps-engine-v2':old.run('JSON.stringify(state)')});await oldReload.run('bootReady');assert.equal(oldReload.run('countTotal(repEntries(activeSession()))'),5);assert(oldReload.run('roundProgress(activeSession()).partial'));assert(!oldReload.run('completeExerciseSet(0)'));oldReload.run('undoReps(0)');assert(oldReload.run('validateState(state)'));oldReload.run('addReps(0,3)');assert(oldReload.run('completeExerciseSet(0)'));assert(oldReload.run('validateState(state)'));
+// Each tick belongs to the current round, including after reload and undo.
+const multi=harness();await multi.run('bootReady');
+multi.run('profile().onboardingComplete=true;tab="Workout";day=nextWorkoutIndex();start()');
+const ticks=ctx=>(ctx.run('workout()').match(/class="logged-mark"/g)||[]).length;
+for(let round=1;round<=4;round++){
+ for(let i=0;i<5;i++){
+  assert.equal(ticks(multi),i);
+  assert(multi.run('workout()').includes(`Round ${round} · ${i}/5`));
+  if(i===2&&round===2){
+   const resumed=harness({'daily-reps-engine-v2':multi.run('JSON.stringify(state)')});
+   await resumed.run('bootReady');assert.equal(ticks(resumed),2);
+   assert(resumed.run('workout()').includes('Completed in round 2'));
+  }
+  multi.run(`addReps(${i},5);switchActiveExercise(${(i+1)%5})`);
+ }
+ assert.equal(ticks(multi),0);
+}
+multi.run('undoReps(4)');assert.equal(ticks(multi),4);
+multi.run('switchActiveExercise(4);addReps(4,5);switchActiveExercise(0)');
+assert.equal(ticks(multi),0);
+multi.run('addReps(0,5);switchActiveExercise(1);switchActiveExercise(0);addReps(0,5);switchActiveExercise(1)');
+assert.equal(ticks(multi),1);
+for(let i=1;i<5;i++)multi.run(`addReps(${i},5);switchActiveExercise(${(i+1)%5})`);
+assert.equal(ticks(multi),1);assert(multi.run('workout()').includes('Round 6 · 1/5'));
 console.log('PASS rounds: explicit sets, duplicate protection, undo reps/set, uneven slots, 3-round total, reload, finish/history, legacy unknown/partial and invalid backup rejection');})();

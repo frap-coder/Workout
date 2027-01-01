@@ -875,7 +875,7 @@
     "Sit near the front of a sturdy seat with feet planted. Lean forward slightly, push through your feet to stand fully, then sit down with control. One stand and return is one rep.": "Ga vooraan op een stevige stoel zitten met beide voeten plat op de grond. Leun iets voorover en duw je voeten in de grond om helemaal rechtop te komen. Ga daarna beheerst weer zitten. Eén keer opstaan en terugzitten telt als één herhaling.",
     "Set a secured adjustable bench to a modest incline (about 15–30 degrees). Sit with dumbbells on your thighs and position them above your upper chest as you lie back. Plant your feet, lower with wrists above elbows, then press up without bouncing. Use weights you can safely position and put down.": "Zet een stevige verstelbare trainingsbank op ongeveer 15–30 graden. Ga zitten met de dumbbells op je bovenbenen en breng ze boven je borst terwijl je achterover gaat liggen. Houd je voeten op de grond. Laat de gewichten rustig zakken met je polsen boven je ellebogen en druk ze weer omhoog. Kies een gewicht dat je veilig kunt oppakken en neerzetten.",
     "Secure an incline bench inside a rack with safety arms set to catch the bar below your controlled range. Unrack above your upper chest, lower without bouncing and press up. Keep your feet planted and use a spotter where appropriate.": "Zet een schuine trainingsbank stevig in een rack. Stel de veiligheidsarmen zo in dat ze de stang net onder je bewegingsbereik opvangen. Til de stang uit de steunen, laat hem gecontroleerd naar je bovenborst zakken en druk omhoog zonder te veren. Houd je voeten op de grond en gebruik waar nodig een spotter.",
-    "Lie on a firm exercise bench with feet planted and light dumbbells above your chest. Keep elbows softly bent as you open your arms, stopping at a comfortable chest stretch. Bring the weights back above your chest without changing the elbow bend or bouncing.": "Ga op een stevige trainingsbank liggen met je voeten op de grond en lichte dumbbells boven je borst. Houd je ellebogen licht gebogen en open je armen tot een comfortabele rek op je borst. Breng de gewichten terug boven je borst zonder de hoek van je ellebogen te veranderen. Beweeg rustig en forceer de diepte niet.",
+    "Lie on a firm exercise bench with feet planted and light dumbbells above your chest. Keep elbows softly bent as you open your arms, stopping at a comfortable chest stretch. Bring the weights back above your chest without changing the elbow bend or bouncing.": "Ga op een stevige bank liggen met je voeten op de grond. Houd de dumbbells boven je borst. Open je armen in een boog tot je een lichte rek voelt. Breng de gewichten rustig terug met je ellebogen licht gebogen.",
     "Use stable parallel bars. Support your weight with arms straight, bend your elbows to lower through a comfortable range, then press back up. Keep shoulders controlled and avoid dropping into the bottom. Choose a supported push-up if you cannot perform controlled reps.": "Steun met gestrekte armen op stevige dipsteunen. Buig je ellebogen en laat je lichaam rustig zakken tot een diepte die je beheerst. Druk jezelf weer omhoog. Houd controle over je schouders en zak niet met een ruk naar beneden. Kies een push-up tegen een verhoging als gecontroleerde dips nog niet lukken.",
     "Fix one end of the bar securely in a purpose-built landmine attachment. Stand in a split stance facing the free end and hold it near one shoulder. Brace and press forward and upward along the bar’s arc, then lower slowly. Complete both sides; do not wedge a loose bar into a wall.": "Zet één uiteinde van de halterstang vast in een geschikte landmine-adapter. Ga in splitstand staan met het vrije uiteinde bij één schouder. Span je romp aan, duw de stang schuin omhoog en laat hem rustig terugkomen. Doe beide kanten. Klem een losse stang niet in een hoek van de muur.",
     "Use a secure pull-up bar with an overhand grip just outside shoulder width. Start from a controlled hang, draw elbows down and pull until your chin clears the bar without craning your neck. Lower under control. Avoid kipping or swinging; choose pulldowns if a controlled rep is not yet available.": "Pak een stevige optrekstang bovenhands vast, iets breder dan je schouders. Trek vanuit een beheerste hang je ellebogen naar beneden tot je kin boven de stang komt. Laat jezelf gecontroleerd zakken. Zwaai niet en steek je kin niet naar voren. Kies een lat pulldown als een volledige herhaling nog niet lukt.",
@@ -2226,7 +2226,7 @@
     "Step the feet forward and stand under control.": "Stap met de voeten naar voren en sta onder controle.",
     "Step to one side and bend that knee while sitting your hips back.": "Stap opzij en buig die knie terwijl je je heupen naar achteren duwt.",
     "Step to the other side and tap the opposite foot behind.": "Stap naar de andere kant en tik met de andere voet naar achteren.",
-    "Stop at a comfortable chest stretch without changing the elbow bend.": "Stop met een comfortabele borststrekking zonder de elleboogbuiging te veranderen.",
+    "Stop at a comfortable chest stretch without changing the elbow bend.": "Stop zodra je een lichte rek in je borst voelt. Houd je ellebogen in dezelfde hoek.",
     "Stop at or below shoulder height with shoulders relaxed.": "Stop op of onder schouderhoogte met ontspannen schouders.",
     "Stop at or below shoulder height without leaning backward.": "Stop op of onder schouderhoogte zonder achterover te leunen.",
     "Stop before snapping the elbow straight and keep shoulders relaxed.": "Strek je elleboog niet met een klap tot het uiterste en houd je schouders ontspannen.",
@@ -2691,7 +2691,9 @@
     ".entry-fields": ".entry-fields",
     ".rep-controls": ".rep-controls",
     "instant": "instant",
-    "nav": "nav"
+    "nav": "nav",
+    "Round {round} · {count}/5": "Ronde {round} · {count}/5",
+    "Completed in round {round}": "Afgerond in ronde {round}"
   },
   "es": {
     "Instructions": "Instrucciones",
@@ -4191,7 +4193,7 @@
     "Step the feet forward and stand under control.": "Lleva los pies hacia delante y ponte de pie de forma controlada.",
     "Step to one side and bend that knee while sitting your hips back.": "Da un paso hacia un lado y dobla la rodilla mientras sientas las caderas hacia atrás.",
     "Step to the other side and tap the opposite foot behind.": "Da un paso hacia el otro lado y golpea el pie opuesto detrás.",
-    "Stop at a comfortable chest stretch without changing the elbow bend.": "Detente en un estiramiento cómodo del pecho sin cambiar la flexión del codo.",
+    "Stop at a comfortable chest stretch without changing the elbow bend.": "Detente cuando sientas un estiramiento suave en el pecho. Mantén el mismo ángulo en los codos.",
     "Stop at or below shoulder height with shoulders relaxed.": "Detente a la altura de los hombros o por debajo de ellos con los hombros relajados.",
     "Stop at or below shoulder height without leaning backward.": "Detente a la altura de los hombros o por debajo de ella sin inclinarse hacia atrás.",
     "Stop before snapping the elbow straight and keep shoulders relaxed.": "Detente antes de bloquear el codo de golpe y mantén los hombros relajados.",
@@ -5040,6 +5042,8 @@
     ".entry-fields": ".entry-fields",
     ".rep-controls": ".rep-controls",
     "instant": "instant",
-    "nav": "nav"
+    "nav": "nav",
+    "Round {round} · {count}/5": "Ronda {round} · {count}/5",
+    "Completed in round {round}": "Completado en la ronda {round}"
   }
 }

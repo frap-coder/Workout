@@ -385,3 +385,8 @@ body .movement-coaching :is(ol,ul){padding-left:22px}
 
 .move-selector button .logged-mark{font-size:.77em;color:var(--mint);margin-left:3px}
 body:has(.training-screen) #toast{top:calc(6px + env(safe-area-inset-top));bottom:auto}
+
+.training-screen .round-counter{display:flex;align-items:center;flex-wrap:wrap;row-gap:3px}
+.training-screen .round-counter strong{font-size:14px;line-height:1.4;color:var(--mint);margin-right:10px}
+.training-screen .round-counter>span{margin-left:auto}
+.training-screen .round-counter::before{color:var(--mint)}

@@ -425,9 +425,9 @@ Object.assign(poseCues,{
   "Gira las palmas hacia delante al subir"
  ],
  "new-db-bench-fly": [
-  "On a bench · open in an arc, then close",
-  "Op een bank · open in een boog en sluit weer",
-  "En banco · abre en arco y vuelve a cerrar"
+  "Keep a slight bend in your elbows throughout",
+  "Houd je ellebogen steeds licht gebogen",
+  "Mantén los codos ligeramente flexionados"
  ],
  "lib-barbell-floor-press": [
   "Arms touch the floor → press the bar up",

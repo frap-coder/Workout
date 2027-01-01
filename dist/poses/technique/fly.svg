@@ -1,3 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140">
-<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#61ddc8" d="M0 0L5 2.5L0 5Z"/></marker><path id="db" d="M-22 0h44M-16 -10v20M-22 -6V6M16 -10v20M22 -6V6"/></defs>
-<g fill="none" stroke="#f1f5ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M100 121V110H200V121M106 122V129M194 122V129M117 102Q150 76 183 102"/><use href="#db" transform="translate(45 76) rotate(90)"/><use href="#db" transform="translate(255 76) rotate(90)"/><path d="M57 69Q79 20 132 22" stroke="#61ddc8" stroke-width="4" marker-end="url(#tip)"/><path d="M243 69Q221 20 168 22" stroke="#61ddc8" stroke-width="4" marker-end="url(#tip)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 202">
+  <title>Dumbbell Bench Fly</title>
+  <defs>
+    <linearGradient id="top" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#349e94"/><stop offset="1" stop-color="#6af4d3"/>
+    </linearGradient>
+    <g id="bell" stroke="#0d1629" stroke-width="2">
+      <rect x="-3" y="-19" width="6" height="38" rx="2" fill="#c2d4e9"/>
+      <rect x="-12" y="-19" width="24" height="9" rx="3" fill="#ecf6ff"/>
+      <rect x="-12" y="10" width="24" height="9" rx="3" fill="#ecf6ff"/>
+      <rect x="-7" y="-22" width="14" height="4" rx="2" fill="#8fa9c6" stroke="none"/>
+      <rect x="-7" y="18" width="14" height="4" rx="2" fill="#8fa9c6" stroke="none"/>
+    </g>
+    <g id="leg" stroke="#0d1629" stroke-width="3" stroke-linejoin="round">
+      <path d="M168 125 142 96Q133 84 124 91Q117 96 114 114L101 169 116 171 137 123 149 142Z" fill="#788faa"/>
+      <path d="M105 159 99 171 86 177Q81 186 91 186H116L118 165Z" fill="#eff5ff"/>
+      <path d="M89 181H115M102 171l6 2" fill="none" stroke="#798faa"/>
+    </g>
+    <g id="raised" fill="#2c455d" stroke="#8db0ca" stroke-width="2.5">
+      <path d="M137 119Q127 113 133 92L141 71Q143 59 150 51L160 31 170 34 161 66 158 76 156 112Z"/>
+      <use href="#bell" transform="translate(165 27)"/>
+      <rect x="155" y="20" width="16" height="15" rx="6"/>
+    </g>
+    <g id="arc" fill="none" stroke="#61ddc8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M42 77 Q74 33 130 27" stroke-width="4"/>
+      <path d="m116 20 15 7-12 11" stroke-width="4"/>
+      <path d="m44 61-3 17 16-5" stroke-width="4"/>
+    </g>
+    <g id="open" stroke="#0d1629" stroke-width="2.7" fill="#f3f7ff" stroke-linejoin="round">
+      <path d="M155 115Q145 103 126 109L87 119Q75 113 63 110L35 103 31 116Q65 136 84 138L124 138Q148 139 155 127Z"/>
+      <path d="M36 112Q69 127 84 129L126 126 145 120Q147 133 123 136L86 136Q71 135 35 115Z" fill="#b9cce0" stroke="none"/>
+      <path d="M87 119q-4 5-2 10" fill="none" stroke="#859bb3" stroke-width="2"/>
+      <use href="#bell" transform="translate(27 107) rotate(19)"/>
+      <path d="M36 105 27 99Q20 97 19 105L20 111 32 116 40 112Z"/>
+      <path d="m25 104 5 2m-6 2 5 2" fill="none" stroke="#839bb1" stroke-width="1.5"/>
+    </g>
+    <g id="stand" stroke="#0d1629" stroke-width="3">
+      <path d="M168 160H192V189H168Z" fill="#859fba"/>
+      <rect x="135" y="183" width="90" height="11" rx="4" fill="#738da9"/>
+      <rect x="140" y="145" width="80" height="23" rx="6" fill="#3c526d" stroke="#90a8c4" stroke-width="2"/>
+      <path d="M144 159H216" stroke="#20354f"/>
+    </g>
+  </defs>
+  <ellipse cx="180" cy="189" rx="110" ry="7" fill="#060d1b"/>
+  <use href="#leg"/><use href="#leg" transform="translate(360) scale(-1 1)"/>
+  <use href="#stand"/>
+  <use href="#raised"/><use href="#raised" transform="translate(360) scale(-1 1)"/>
+  <use href="#arc"/><use href="#arc" transform="translate(360) scale(-1 1)"/>
+  <use href="#open"/><use href="#open" transform="translate(360) scale(-1 1)"/>
+  <path d="M135 107Q151 100 180 100T225 107L230 134 203 147H157L130 134Z" fill="url(#top)" stroke="#0d1629" stroke-width="3"/>
+  <path d="M144 108Q139 122 143 139M216 108Q221 122 217 139" fill="none" stroke="#28897c" stroke-width="3"/>
+  <path d="M157 128Q155 117 168 115L176 107Q180 104 184 107L192 115Q205 117 203 128L205 140Q200 157 180 157T155 140Z" fill="#eef5ff" stroke="#0d1629" stroke-width="3"/>
+  <path d="M157 134Q166 123 178 129Q193 124 203 134Q206 152 184 155Q158 157 157 134Z" fill="#354760" stroke="#152439" stroke-width="2"/>
+  <path d="M168 122h6m12 0h6M177 115q3-4 6 0" fill="none" stroke="#5a708c" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
