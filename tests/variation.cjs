@@ -10,6 +10,13 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
    const rows=run('circuit()'),names=rows.map(r=>r.main.name);
    assert.equal(new Set(names).size,5);
    assert(run('circuit().every(r=>allowed(r.main))'));
+   if(type==='Lower'){
+    assert.equal(rows[3].main.group,n%2?'calves':'hips');
+    assert.equal(rows[4].main.group,'core');
+    assert(!['farmer','suitcase','march'].includes(run('movementFamily(circuit()[4].main)[0]')));
+    assert(run('directCore(surpriseRows(circuit(),profile(),4,()=>.99)[4].main)'));
+    if(previous)assert.notEqual(names[4],previous[4]);
+   }
    if(equipment.includes('Dumbbells')||equipment.includes('Kettlebells')){
     if(type==='Pull'){
      assert.equal(rows[1].main.group,'core');
@@ -42,6 +49,17 @@ const assert=require('node:assert/strict'),{harness}=require('./release.cjs');
  const active=run('currentCircuit().map(r=>r.main.name)');
  run('profile().history.push(clone(profile().history.at(-1)))');
  assert.deepEqual(run('currentCircuit().map(r=>r.main.name)'),active);
+ // The headline follows the actual exercises, including exclusions and old custom plans.
+ run('profile().session=null;profile().schedule=[{type:"Lower"},{type:"Pull"},{type:"Legs"}];day=0;profile().history=[];chooseLanguage("nl")');
+ assert(run('focusMuscles("Lower").includes("Benen, bilspieren en core")'));
+ assert(run('focusMuscles("Pull",circuit(1)).includes("Rug, biceps en core")'));
+ assert(run('directCore(circuit(2)[4].main)'));
+ assert(run('workoutGroups().includes("calves")&&workoutGroups().includes("hips")'));
+ run('profile().bans=["group:hips"]');assert.equal(run('circuit()[3].main.group'),'calves');
+ run('profile().bans=["group:core"]');assert.equal(run('circuit().map(r=>r.main.group).join()'),'squat,hinge,glutes,hips,calves');
+ run('profile().schedule[0].custom=clone(circuit());profile().bans=[]');
+ assert.equal(run('circuit()[4].main.group'),'calves');
+ assert(!run('focusMuscles("Lower").includes("core")'));
  // Restrictive filters still win over variety, even when only one option remains per slot.
  run('profile().session=null;profile().schedule=[{type:"Full Body",custom:null}];profile().bans=Object.values(MOVES).filter(m=>!circuit().some(r=>r.main.name===m.name)).map(m=>"move:"+m.id)');
  assert(run('circuit().every(r=>r.main&&allowed(r.main))'));

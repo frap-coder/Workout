@@ -9,8 +9,8 @@ import subprocess
 parser = argparse.ArgumentParser()
 parser.add_argument('--release', action='store_true')
 parser.add_argument('--signing-file', type=Path)
-parser.add_argument('--version-code', type=int, default=11)
-parser.add_argument('--version-name', default='1.3.2')
+parser.add_argument('--version-code', type=int, default=12)
+parser.add_argument('--version-name', default='1.3.3')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent.parent
 env = os.environ.copy()

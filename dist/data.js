@@ -85,7 +85,7 @@ TYPES.splice(0,TYPES.length,'Push','Pull','Lower','Rest');
 move('halo','Kettlebell Halo',['Kettlebells'],'shoulder','6 / direction','Hold a light kettlebell by the horns with both hands. Slowly circle it around your head, keeping your ribs down and your neck still. Alternate directions. One complete circle counts as one rep.');
 PRESETS.Push[1].splice(1,0,'halo');
 
-// Lower: squat, hinge, hip extension, lateral hip work, then calves/core.
+// Lower alternates hip and calf work before the core exercise.
 move('hipthrust','Dumbbell Hip Thrust',['Dumbbells'],'glutes','12–15 reps','Rest your upper back on a stable, secured bench or sofa. Pad the dumbbell across your hips. Lift until your hips are level, without arching your back.');
 move('bwhipthrust','Bodyweight Hip Thrust',['Bodyweight'],'glutes','15 reps','Rest your upper back on a stable, secured bench or sofa. Keep feet planted and lift your hips with control. Use a floor bridge if no stable support is available.');
 move('kbbridge','Kettlebell Glute Bridge',['Kettlebells'],'glutes','12–15 reps','Lie on the floor. Hold a padded kettlebell securely across your hips and lift with control.');
@@ -120,7 +120,7 @@ move('dbskull','Dumbbell Lying Triceps Extensions',['Dumbbells'],'triceps','10�
 move('dbextension','Dumbbell Overhead Triceps Extension',['Dumbbells'],'triceps','10–12 reps','Hold one dumbbell with both hands. Bend and extend elbows without arching your back.');
 move('reversecurl','Dumbbell Reverse Curls',['Dumbbells'],'biceps','10–12 reps','Use light weights with palms facing down. Keep elbows still and lower slowly.');
 move('concentration','Dumbbell Concentration Curls',['Dumbbells'],'biceps','10 / side','Sit on a stable seat. Support your elbow against your inner thigh and curl slowly.');
-PRESETS.Lower=[['dbsquat','goblet','sandbag','bandsquat','squat'],['rdl','barrdl','sandrdl','kbrdl','good','bodyhinge'],['hipthrust','kbbridge','sandbridge','bandbridge','bwhipthrust','bridge'],['bandwalk','sideleg','clamshell','standhip'],['calf','vup','hollow','plank']];
+PRESETS.Lower=[['dbsquat','goblet','sandbag','bandsquat','squat'],['rdl','barrdl','sandrdl','kbrdl','good','bodyhinge'],['hipthrust','kbbridge','sandbridge','bandbridge','bwhipthrust','bridge'],['bandwalk','sideleg','clamshell','standhip'],['lib-reverse-crunch','plank','lib-side-plank','deadbug','hollow']];
 FOCUS.Lower='Legs, glutes, hips & core';
 move('deadbug','Dead Bugs',['Bodyweight'],'core','10 / side','Lie on your back with arms raised and knees bent. Slowly extend the opposite arm and leg while keeping your lower back steady.');
 move('birddog','Bird Dogs',['Bodyweight'],'core','10 / side','From hands and knees, extend the opposite arm and leg. Keep your hips level and return slowly.');
@@ -135,8 +135,9 @@ move('seatedcalf','Seated Calf Raises',['Bodyweight'],'calves','15–20 reps','S
 move('dbseatedcalf','Seated Dumbbell Calf Raises',['Dumbbells'],'calves','15–20 reps','Sit with knees bent. Rest padded dumbbells just above your knees, hold them still and raise your heels.');
 move('kneecalf','Bent-Knee Calf Raises',['Bodyweight'],'calves','15 reps','Hold a wall. Keep knees slightly bent as you lift and lower your heels.');
 PRESETS.Push=[['dbpress','kbpress','pushup','kneepush'],['ohp','seated','kbohp','barohp','pike'],['squeezepress','kbpress','tempo','pausepush','pushup'],['lateral','halo','wallslide'],['dbextension','kbtri','pushdown','bandtri','closepush']];
-PRESETS.Lower[4]=['calf','singlecalf','dbcalf','kbcalf','seatedcalf'];
-FOCUS.Push='Chest, shoulders & triceps';FOCUS.Lower='Legs, glutes, hips & calves';
+const LOWER_CALVES=['calf','singlecalf','dbcalf','kbcalf','seatedcalf'];
+PRESETS.Legs=PRESETS.Lower;
+FOCUS.Push='Chest, shoulders & triceps';FOCUS.Lower=FOCUS.Legs='Legs, glutes and core';
 const PATTERN_GROUPS={
  'horizontal press':['dbpress','kbpress','pushup','kneepush','bandpush','tempo','pausepush','squeezepress'],
  'overhead press':['ohp','seated','kbohp','barohp','pike'],

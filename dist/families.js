@@ -24,21 +24,34 @@ function pullLabel(m){
  const labels=pullLabels[pullRole(m)];
  return labels?.[['en','nl','es'].indexOf(currentLanguage())]||labels?.[0];
 }
+function isLower(type){return type==='Lower'||type==='Legs';}
+function directCore(m){return m.group==='core'&&!['farmer','suitcase','march'].includes(movementFamily(m)[0]);}
+function lowerSlots(p,occurrence,manageable){
+ const slots=PRESETS.Lower.slice();
+ const available=group=>libraryForGroup(group).some(m=>manageable(m)&&allowed(m,p)&&(group!=='core'||directCore(m)));
+ // Keep the original leg circuit if the user has excluded all suitable core exercises.
+ if(!available('core'))slots[4]=LOWER_CALVES;
+ else if((occurrence%2||!available('hips'))&&available('calves'))slots[3]=LOWER_CALVES;
+ return slots;
+}
 function plannedCircuit(d,p){
  const plan=p.schedule[d];if(!plan||plan.type==='Rest')return [];const used=new Set(),families=[];
  // History makes the next selection different while previews/reloads stay stable.
  // Only comparable workouts affect the rotation; saved custom routines keep priority.
  const lastUsed=new Map();let occurrence=0;
  for(const h of p.history||[])if(h.type===plan.type){occurrence++;for(const e of h.repEntries||[])lastUsed.set(e.name,occurrence);}
- const rows=PRESETS[plan.type].map((ids,i)=>{
+ const exp=p.experience||'intermediate',cap=exp==='beginner'?2:exp==='intermediate'?3:5;
+ const manageable=m=>techniqueLevel(m)<=cap&&(m.loadDependent||exp!=='beginner'||m.challenge<=2);
+ const lower=isLower(plan.type);
+ const slots=lower?lowerSlots(p,occurrence,manageable):PRESETS[plan.type];
+ const rows=slots.map((ids,i)=>{
   const custom=plan.custom?.[i],group=moveGroup(custom?.main)||MOVES[ids[0]].group;
-  if(!custom&&group==='core'&&p.experience==='beginner')ids=['deadbug','plank','birddog'];
+  if(!custom&&!lower&&group==='core'&&p.experience==='beginner')ids=['deadbug','plank','birddog'];
   const base=ids.map(id=>MOVES[id]).filter(Boolean),preferred=new Set(base.map(m=>movementFunction(m)));
   let candidates=Object.values(MOVES).filter(m=>m.group===group&&!m.retired&&!m.libraryAlias&&allowed(m,p)&&!used.has(m.name));
   if(custom){const chosen=[custom.main,custom.alt].map(reviewedMovement).filter(m=>m&&allowed(m,p)&&!used.has(m.name));candidates=[...chosen,...candidates];}
   else{
-   const exp=p.experience||'intermediate',cap=exp==='beginner'?2:exp==='intermediate'?3:5;
-   const manageable=candidates.filter(m=>techniqueLevel(m)<=cap&&(m.loadDependent||exp!=='beginner'||m.challenge<=2));candidates=manageable;
+   candidates=candidates.filter(manageable);
    // Keep the primary training function when available (e.g. a loaded row,
    // rather than rotating to a back-control drill simply because it is unused).
    const primary=movementFunction(base[0]);
@@ -51,7 +64,11 @@ function plannedCircuit(d,p){
    // Rotate core work through regular trunk work, farmer, suitcase and marches.
    // Filters still win, and saved custom circuits bypass this automatic choice.
    const coreFamily=[null,'farmer','suitcase','march'][occurrence%4];
-   if(group==='core'&&coreFamily&&candidates.some(m=>movementFamily(m)[0]===coreFamily)){
+   if(lower&&group==='core'){
+    candidates=candidates.filter(directCore);
+    preferred.clear();
+    for(const m of base)preferred.add(movementFunction(m));
+   }else if(group==='core'&&coreFamily&&candidates.some(m=>movementFamily(m)[0]===coreFamily)){
     preferred.clear();preferred.add(coreFamily);
    }
    if(group==='biceps'){
@@ -91,6 +108,7 @@ function surpriseRows(rows,p=profile(),slot=null,rng=Math.random){
   const current=rows[i].main;if(!current)continue;
   const occupied=new Set(next.filter((_,n)=>n!==i).map(r=>r.main?.name));
   let candidates=Object.values(MOVES).filter(m=>!m.retired&&!m.libraryAlias&&m.group===moveGroup(current)&&allowed(m,p)&&techniqueLevel(m)<=cap&&(p.experience!=='beginner'||m.loadDependent||m.challenge<=2)&&!occupied.has(m.name)&&m.name!==current.name);
+  if(isLower(p.schedule[day]?.type)&&moveGroup(current)==='core')candidates=candidates.filter(directCore);
   // Do not trade a unique pulling pattern for another row on surprise.
   if(p.schedule[day]?.type==='Pull'&&pullRole(current)){
    const sameRole=candidates.filter(m=>pullRole(m)===pullRole(current));
